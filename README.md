@@ -7,7 +7,7 @@ ECMWF front data for Sierra Hotel. The website itself is not deployed from here.
 | Live worker: one complete ECMWF run to checked front bundles on GitHub Pages | `run_pipeline.py`, `ifs_prepare.py`, `ifs_build.js`, `publish.js` | Schedule off until stage 1 |
 | Front engine, identical to the website's | `ofd_v31.js` | Do not edit |
 | Experimental display filter SYN-0.1 | `synfilter.js` | Thresholds not validated |
-| Fixed case library, saved on the branch `case-library` | `cases.json`, `build_library.py` | Stage 0 |
+| Fixed case library, saved on the branch `case-library` | `cases.json`, `build_library.py`, `mirror.py` | Stage 0 |
 | Scoring against forecasters' fronts | `wpc.js`, `score.js` | Stage 0 |
 | Checks | `selftest.js` (known answers), `regress.js` + `baseline.json` (exact reproduction) | Stage 0 |
 
