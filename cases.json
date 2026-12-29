@@ -1,0 +1,428 @@
+{
+ "note": "Fixed validation cases. 'named' = notable events (dates recalled from memory; confirm the regime against a professional chart). 'systematic' = one date per month chosen by rule, not by weather, so scores are not cherry-picked. Step 0 is the analysis. Thresholds may only be tuned on split 'tune'; 'test' is for final scores.",
+ "cases": [
+  {
+   "id": "eowyn",
+   "date": "20250124",
+   "time": 0,
+   "regime": "deep Atlantic depression (Storm Eowyn)",
+   "step": 0,
+   "kind": "named",
+   "split": "tune"
+  },
+  {
+   "id": "eowyn_occ",
+   "date": "20250124",
+   "time": 12,
+   "regime": "mature occluded cyclone (Eowyn, later stage)",
+   "step": 0,
+   "kind": "named",
+   "split": "tune"
+  },
+  {
+   "id": "darragh",
+   "date": "20241207",
+   "time": 12,
+   "regime": "deep Atlantic depression (Storm Darragh)",
+   "step": 0,
+   "kind": "named",
+   "split": "test"
+  },
+  {
+   "id": "amy",
+   "date": "20251003",
+   "time": 12,
+   "regime": "autumn depression (Storm Amy)",
+   "step": 0,
+   "kind": "named",
+   "split": "tune"
+  },
+  {
+   "id": "bert",
+   "date": "20241123",
+   "time": 12,
+   "regime": "depression with frontal wave / warm-sector rain (Storm Bert)",
+   "step": 0,
+   "kind": "named",
+   "split": "test"
+  },
+  {
+   "id": "arctic_nov24",
+   "date": "20241121",
+   "time": 0,
+   "regime": "winter Arctic outbreak (northerly before Bert)",
+   "step": 0,
+   "kind": "named",
+   "split": "test"
+  },
+  {
+   "id": "arctic_jan25",
+   "date": "20250109",
+   "time": 0,
+   "regime": "winter Arctic outbreak / cold spell",
+   "step": 0,
+   "kind": "named",
+   "split": "tune"
+  },
+  {
+   "id": "gloom",
+   "date": "20241106",
+   "time": 12,
+   "regime": "blocking anticyclone (anticyclonic gloom)",
+   "step": 0,
+   "kind": "named",
+   "split": "tune"
+  },
+  {
+   "id": "boris",
+   "date": "20240914",
+   "time": 0,
+   "regime": "Mediterranean / Vb low (Storm Boris)",
+   "step": 0,
+   "kind": "named",
+   "split": "tune"
+  },
+  {
+   "id": "dana",
+   "date": "20241029",
+   "time": 12,
+   "regime": "Mediterranean cut-off low (Valencia DANA)",
+   "step": 0,
+   "kind": "named",
+   "split": "test"
+  },
+  {
+   "id": "heat_jul25",
+   "date": "20250701",
+   "time": 12,
+   "regime": "summer thermal boundary (heatwave edge)",
+   "step": 0,
+   "kind": "named",
+   "split": "test"
+  },
+  {
+   "id": "heat_break",
+   "date": "20250702",
+   "time": 12,
+   "regime": "summer heat breakdown, cold front",
+   "step": 0,
+   "kind": "named",
+   "split": "test"
+  },
+  {
+   "id": "m202403",
+   "date": "20240305",
+   "time": 0,
+   "step": 0,
+   "kind": "systematic",
+   "split": "tune",
+   "regime": ""
+  },
+  {
+   "id": "m202404",
+   "date": "20240420",
+   "time": 0,
+   "step": 0,
+   "kind": "systematic",
+   "split": "test",
+   "regime": ""
+  },
+  {
+   "id": "m202405",
+   "date": "20240505",
+   "time": 12,
+   "step": 0,
+   "kind": "systematic",
+   "split": "tune",
+   "regime": ""
+  },
+  {
+   "id": "m202406",
+   "date": "20240620",
+   "time": 12,
+   "step": 0,
+   "kind": "systematic",
+   "split": "test",
+   "regime": ""
+  },
+  {
+   "id": "m202407",
+   "date": "20240705",
+   "time": 0,
+   "step": 0,
+   "kind": "systematic",
+   "split": "test",
+   "regime": ""
+  },
+  {
+   "id": "m202408",
+   "date": "20240820",
+   "time": 0,
+   "step": 0,
+   "kind": "systematic",
+   "split": "tune",
+   "regime": ""
+  },
+  {
+   "id": "m202409",
+   "date": "20240905",
+   "time": 12,
+   "step": 0,
+   "kind": "systematic",
+   "split": "test",
+   "regime": ""
+  },
+  {
+   "id": "m202410",
+   "date": "20241020",
+   "time": 12,
+   "step": 0,
+   "kind": "systematic",
+   "split": "tune",
+   "regime": ""
+  },
+  {
+   "id": "m202411",
+   "date": "20241105",
+   "time": 0,
+   "step": 0,
+   "kind": "systematic",
+   "split": "tune",
+   "regime": ""
+  },
+  {
+   "id": "m202412",
+   "date": "20241220",
+   "time": 0,
+   "step": 0,
+   "kind": "systematic",
+   "split": "test",
+   "regime": ""
+  },
+  {
+   "id": "m202501",
+   "date": "20250105",
+   "time": 12,
+   "step": 0,
+   "kind": "systematic",
+   "split": "tune",
+   "regime": ""
+  },
+  {
+   "id": "m202502",
+   "date": "20250220",
+   "time": 12,
+   "step": 0,
+   "kind": "systematic",
+   "split": "test",
+   "regime": ""
+  },
+  {
+   "id": "m202503",
+   "date": "20250305",
+   "time": 0,
+   "step": 0,
+   "kind": "systematic",
+   "split": "test",
+   "regime": ""
+  },
+  {
+   "id": "m202504",
+   "date": "20250420",
+   "time": 0,
+   "step": 0,
+   "kind": "systematic",
+   "split": "tune",
+   "regime": ""
+  },
+  {
+   "id": "m202505",
+   "date": "20250505",
+   "time": 12,
+   "step": 0,
+   "kind": "systematic",
+   "split": "test",
+   "regime": ""
+  },
+  {
+   "id": "m202506",
+   "date": "20250620",
+   "time": 12,
+   "step": 0,
+   "kind": "systematic",
+   "split": "tune",
+   "regime": ""
+  },
+  {
+   "id": "m202507",
+   "date": "20250705",
+   "time": 0,
+   "step": 0,
+   "kind": "systematic",
+   "split": "tune",
+   "regime": ""
+  },
+  {
+   "id": "m202508",
+   "date": "20250820",
+   "time": 0,
+   "step": 0,
+   "kind": "systematic",
+   "split": "test",
+   "regime": ""
+  },
+  {
+   "id": "m202509",
+   "date": "20250905",
+   "time": 12,
+   "step": 0,
+   "kind": "systematic",
+   "split": "tune",
+   "regime": ""
+  },
+  {
+   "id": "m202510",
+   "date": "20251020",
+   "time": 12,
+   "step": 0,
+   "kind": "systematic",
+   "split": "test",
+   "regime": ""
+  },
+  {
+   "id": "m202511",
+   "date": "20251105",
+   "time": 0,
+   "step": 0,
+   "kind": "systematic",
+   "split": "test",
+   "regime": ""
+  },
+  {
+   "id": "m202512",
+   "date": "20251220",
+   "time": 0,
+   "step": 0,
+   "kind": "systematic",
+   "split": "tune",
+   "regime": ""
+  },
+  {
+   "id": "m202601",
+   "date": "20260105",
+   "time": 12,
+   "step": 0,
+   "kind": "systematic",
+   "split": "test",
+   "regime": ""
+  },
+  {
+   "id": "m202602",
+   "date": "20260220",
+   "time": 12,
+   "step": 0,
+   "kind": "systematic",
+   "split": "tune",
+   "regime": ""
+  },
+  {
+   "id": "m202603",
+   "date": "20260305",
+   "time": 0,
+   "step": 0,
+   "kind": "systematic",
+   "split": "tune",
+   "regime": ""
+  },
+  {
+   "id": "m202604",
+   "date": "20260420",
+   "time": 0,
+   "step": 0,
+   "kind": "systematic",
+   "split": "test",
+   "regime": ""
+  },
+  {
+   "id": "m202605",
+   "date": "20260505",
+   "time": 12,
+   "step": 0,
+   "kind": "systematic",
+   "split": "tune",
+   "regime": ""
+  },
+  {
+   "id": "m202606",
+   "date": "20260620",
+   "time": 12,
+   "step": 0,
+   "kind": "systematic",
+   "split": "test",
+   "regime": ""
+  },
+  {
+   "id": "m202607",
+   "date": "20260705",
+   "time": 0,
+   "step": 0,
+   "kind": "systematic",
+   "split": "test",
+   "regime": ""
+  },
+  {
+   "id": "m202608",
+   "date": "20260820",
+   "time": 0,
+   "step": 0,
+   "kind": "systematic",
+   "split": "tune",
+   "regime": ""
+  },
+  {
+   "id": "m202609",
+   "date": "20260905",
+   "time": 12,
+   "step": 0,
+   "kind": "systematic",
+   "split": "test",
+   "regime": ""
+  },
+  {
+   "id": "m202610",
+   "date": "20261020",
+   "time": 12,
+   "step": 0,
+   "kind": "systematic",
+   "split": "tune",
+   "regime": ""
+  },
+  {
+   "id": "m202611",
+   "date": "20261105",
+   "time": 0,
+   "step": 0,
+   "kind": "systematic",
+   "split": "tune",
+   "regime": ""
+  },
+  {
+   "id": "m202612",
+   "date": "20261220",
+   "time": 0,
+   "step": 0,
+   "kind": "systematic",
+   "split": "test",
+   "regime": ""
+  },
+  {
+   "id": "current_18dec",
+   "date": "20261216",
+   "time": 0,
+   "step": 60,
+   "regime": "current case (already built)",
+   "kind": "frozen",
+   "split": "tune"
+  }
+ ]
+}

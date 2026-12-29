@@ -1,0 +1,38 @@
+# Sierra Hotel - IFS SYNOPTIC worker on GitHub Actions, published to GitHub Pages (branch gh-pages).
+# Tries every hour in the windows after the 00 and 12 UTC runs; does nothing (about 1 min) when the newest
+# complete run is already live. A failed or incomplete run never replaces the live data.
+name: ifs-synoptic
+on:
+  # Live schedule: switched on in stage 1.
+  # schedule:
+  #   - cron: "17 6-11 * * *"
+  #   - cron: "17 18-23 * * *"
+  workflow_dispatch: {}
+concurrency: { group: ifs-synoptic, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Current publication (keeps the last complete run)
+        uses: actions/checkout@v4
+        with: { ref: gh-pages, path: site }
+        continue-on-error: true
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: pip install ecmwf-opendata eccodes cfgrib xarray numpy
+      - id: build
+        run: mkdir -p site/ifs && rm -rf site/.git && python3 run_pipeline.py --out site/ifs --work work
+      - name: Publish (single commit, no history growth)
+        if: steps.build.outputs.published == 'true'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          force_orphan: true
+          enable_jekyll: false
+          commit_message: "IFS run ${{ steps.build.outputs.run }}"

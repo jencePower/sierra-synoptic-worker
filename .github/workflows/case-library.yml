@@ -1,0 +1,40 @@
+# Fixed validation cases -> branch case-library. Existing files are never replaced.
+# On a push that changes the case list: ECMWF fields only. Started by hand: also the NOAA WPC bulletins (forecasters' fronts).
+name: case-library
+on:
+  push:
+    branches: [main]
+    paths: [cases.json, build_library.py, .github/workflows/case-library.yml]
+  workflow_dispatch: {}
+concurrency: { group: case-library, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: case-library, path: lib }
+        continue-on-error: true
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: pip install ecmwf-opendata eccodes cfgrib xarray numpy matplotlib contourpy
+      - run: node selftest.js
+      - run: python3 build_library.py lib ${{ github.event_name == 'workflow_dispatch' && '--bulletins' || '' }}
+      - name: Reproduction check and scores
+        if: always()
+        run: |
+          mkdir -p lib
+          node regress.js lib > lib/regress.txt 2>&1 || true
+          node score.js lib --split tune --json lib/scores_tune.json > lib/scores_log.txt 2>&1 || true
+          cat lib/regress.txt lib/scores_log.txt
+      - name: Save the library (also when some cases failed)
+        if: always()
+        run: |
+          cd lib && rm -rf .git && git init -q -b case-library
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Case library ${{ github.run_id }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" case-library
