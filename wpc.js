@@ -10,6 +10,6 @@ function parse(text){const out=[];let cur=null,feat=null;
     let k=0;if(KEY[w[0]]){done();feat={type:KEY[w[0]],pts:[]};k=1;}else if(OTHER.includes(w[0])){done();feat={other:true};k=1;}
     if(feat&&feat.pts)for(;k<w.length;k++)if(/^\d{7}$/.test(w[k])){const la=+w[k].slice(0,3)/10,lo=-(+w[k].slice(3)/10);feat.pts.push([lo<-180?lo+360:lo,la]);}}
   if(cur)done();return out.filter(b=>b.features.length);}
-// the bulletin valid at an ISO time; the last one wins (corrections are issued later)
-function at(text,iso){const d=new Date(iso),v=[d.getUTCMonth()+1,d.getUTCDate(),d.getUTCHours()].map(x=>String(x).padStart(2,'0')).join('');return parse(text).filter(b=>b.valid===v).pop()||null;}
+// the bulletin valid at an ISO time; the first one wins: the archive lists the newest issue first, so that is the corrected version
+function at(text,iso){const d=new Date(iso),v=[d.getUTCMonth()+1,d.getUTCDate(),d.getUTCHours()].map(x=>String(x).padStart(2,'0')).join('');return parse(text).find(b=>b.valid===v)||null;}
 module.exports={parse,at};

@@ -3,6 +3,7 @@ const W=require('./wpc.js'),S=require('./score.js'),{synFilter}=require('./synfi
 const T=`ASUS02 KWBC 120725\nCODSUS\n\nCODED SURFACE FRONTAL POSITIONS\nVALID 120606Z\nCOLD 4000900 3900910\n$$\nASUS02 KWBC 121325\nVALID 120612Z\nHIGHS 1036 4391169 1037\n4051079 LOWS 998 4500800\nSTNRY 4000950 4000900\n4000850\nTROF 3500900 3400900\nCOLD WK 4000850 3800870 3600900\nOCFNT 4500800 4300790\nWARM 5001850 5101810\n$$\n`;
 const b=W.at(T,'2026-12-06T12:00Z');assert.equal(W.parse(T).length,2);assert.deepEqual(b.features.map(f=>f.type),['stat','trof','cold','occl','warm']);
 assert.deepEqual(b.features[0].pts,[[-95,40],[-90,40],[-85,40]]);assert.deepEqual(b.features[2].pts[2],[-90,36]);assert.equal(b.features[4].pts[0][0],175);assert.equal(W.at(T,'2026-12-06T18:00Z'),null);
+assert.equal(W.at('VALID 120612Z\nCOLD 4000900 3900910\nVALID 120612Z\nWARM 4000900 3900910\n','2026-12-06T12:00Z').features[0].type,'cold');
 assert.equal(W.parse('VALID 120612Z\nCOLD 4090 3991\n').length,0); // low-resolution version ignored
 const ok=()=>true,L=(la,t)=>({type:t,pts:[[-100,la],[-95,la],[-90,la]]}),D=(la,t)=>({pts:L(la).pts,cls:[t,t,t]});
 let r=S.summary([S.score([D(40,'cold')],[L(40,'cold')],ok)]);assert.equal(r.R100.CSI,1);assert.equal(r.type.cold.CSI,1);assert.equal(r.median_offset_km,0);

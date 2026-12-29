@@ -18,7 +18,25 @@ def sha(b): return hashlib.sha256(b).hexdigest()
 def bulletin(valid):
     """every CODSUS product issued in the 6 h after the analysis time; score.js picks the matching VALID line"""
     q = dict(pil="CODSUS", fmt="text", limit=99, sdate=valid.strftime("%Y-%m-%dT%H:%MZ"), edate=(valid + datetime.timedelta(hours=6)).strftime("%Y-%m-%dT%H:%MZ"))
-    with urllib.request.urlopen(IEM + "?" + urllib.parse.urlencode(q), timeout=60) as r: return r.read()
+    for a in range(5):
+        try:
+            with urllib.request.urlopen(IEM + "?" + urllib.parse.urlencode(q), timeout=60) as r: return r.read()
+        except Exception:
+            if a == 4: raise
+            time.sleep(5 * (a + 1))
+
+TERRAIN = datetime.datetime(2025, 1, 24, 0)
+def const(run, target):
+    """terrain height and land mask of the run. ECMWF's archive has no surface geopotential before late 2024: then the height
+    comes from the run of 24 Jan 2025 (same 0.25 deg grid; terrain is a fixed field, small differences between model versions possible)."""
+    try: MI.fields(run, 0, "sfc", RP.CONST, target); return "own run"
+    except ValueError as e:
+        if "['z']" not in str(e): raise
+    import eccodes as ec
+    MI.fields(TERRAIN, 0, "sfc", ["z"], target + ".z"); MI.fields(run, 0, "sfc", [p for p in RP.CONST if p != "z"], target)
+    with open(target + ".z", "rb") as i, open(target, "ab") as o:
+        g = ec.codes_grib_new_from_file(i); ec.codes_set(g, "dataDate", int(run.strftime("%Y%m%d"))); ec.codes_set(g, "dataTime", run.hour * 100); ec.codes_write(g, o); ec.codes_release(g)
+    return "run of 2025-01-24"
 
 def build(c, L, want_b, lib):
     """one case -> (report line, {relative path: bytes})"""
@@ -28,13 +46,14 @@ def build(c, L, want_b, lib):
         try:
             with tempfile.TemporaryDirectory() as d:
                 f = lambda n: os.path.join(d, n)
-                MI.fields(run, step, "pl", RP.PL, f("pl"), 850); MI.fields(run, step, "sfc", RP.SFC, f("sfc")); MI.fields(run, 0, "sfc", RP.CONST, f("const"))
+                MI.fields(run, step, "pl", RP.PL, f("pl"), 850); MI.fields(run, step, "sfc", RP.SFC, f("sfc")); r["terrain"] = const(run, f("const"))
                 RP.grib_check(f("pl"), RP.PL, run, step); RP.grib_check(f("sfc"), RP.SFC, run, step); RP.grib_check(f("const"), RP.CONST, run, 0)
                 r["download_s"] = round(time.time() - t0); got = {}
                 for R in todo:
                     p = subprocess.run([sys.executable, os.path.join(HERE, "ifs_prepare.py"), f("pl"), f("sfc"), f("const"), R, f("prep")], capture_output=True, text=True)
                     if p.returncode: raise RuntimeError(p.stderr[-300:])
-                    got["%s/%s.prep.json.gz" % (c["id"], R)] = gzip.compress(open(f("prep"), "rb").read(), 9, mtime=0)
+                    J = json.load(open(f("prep"))); J["meta"]["terrain_from"] = r["terrain"]
+                    got["%s/%s.prep.json.gz" % (c["id"], R)] = gzip.compress(json.dumps(J, separators=(",", ":")).encode(), 9, mtime=0)
                 new.update(got)
         except Exception as e: r["fields"] = "FAILED: " + str(e)[:300]
     rel = c["id"] + "/wpc.txt"
