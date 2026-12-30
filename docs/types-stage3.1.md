@@ -16,7 +16,7 @@ Lead: speed of the detected line along its own normal toward the warmer air, cen
 Types were least reliable where the front weakens slowly (F/G -0.15 to -0.05 per 3 h: 58-59 % right) and best where it strengthens (69-76 %). Used as evidence, no vote.
 
 ## Why fewer warm fronts are recognised
-The existing method calls 59 % of forecasters' stationary fronts "warm" on the development set. That finds most warm fronts, but on the 68 new dates only 38 % of what it calls warm is warm.
+The existing method calls about half of forecasters' stationary fronts "warm" (52 % on the development set, 50 % on the new dates). That finds most warm fronts, but on the 68 new dates only 38 % of what it calls warm is warm.
 1. Slow warm fronts: the line hardly moves while the wind blows strongly up over it. They fall inside the 5 kt band and become stationary.
 2. All methods agree on "cold" near cyclone centres, where the nearest forecaster line may be another front. No rule on 850 hPa speeds can fix these.
 
