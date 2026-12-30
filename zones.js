@@ -8,6 +8,7 @@
    Pairs    at every point (~35 km) of a front, a section to its neighbour: does G relax in between, does the warm side point the same
             way, what theta_w step does each front own, do TFP/ABZ hold, does each have its own pressure trough or shear line.
    Rank     seven physical criteria, each a win when better by 10 %; more wins = primary; equal = the warm edge (where fronts are drawn).
+            With evidence this close (one win) a front that continues beyond the other stays, the piece beside it is the candidate.
    Duplicate only when ALL tests hold (see `dup` below). Distance and parallelism alone never decide.
    Unsupported: a thermal boundary with neither pressure trough nor cyclonic shear along it. It is real air-mass structure at 850 hPa,
             but not a surface front; the experimental product leaves it out, Front Lab still shows it. */
@@ -69,7 +70,10 @@ function zoneAnalyse(fronts,A,X,K,opt){
     const s=w.reduce((q,x)=>q+x[1],0);return{w,score:s,first:s>0||(s===0&&r.warmer)};};
   const pairs=[];for(let i=0;i<F.length;i++)for(let j=i+1;j<F.length;j++){const a=rel(F[i],F[j]),b=rel(F[j],F[i]);if(!a&&!b)continue;
     /* S = the candidate that would have to go: the lower ranked one */
-    const ra=a&&rank(F[i],F[j],a),rb=b&&rank(F[j],F[i],b);const iFirst=ra?ra.first:!rb.first,P=iFirst?F[i]:F[j],S=iFirst?F[j]:F[i],r=iFirst?(b||a):(a||b),rk=iFirst?rb||ra:ra||rb,own=iFirst?!!b:!!a;
+    const ra=a&&rank(F[i],F[j],a),rb=b&&rank(F[j],F[i],b);let iFirst=ra?ra.first:!rb.first;
+    /* evidence nearly equal (one win at most) and only the lower ranked one continues beyond the other: the continuous front stays */
+    {const lo=iFirst?b:a,hi=iFirst?a:b,sc=Math.abs((ra||rb).score);if(sc<=1&&lo&&hi&&lo.freeKm>=o.dupFreeKm&&hi.freeKm<o.dupFreeKm&&hi.overlap>=o.dupOverlap)iFirst=!iFirst;}
+    const P=iFirst?F[i]:F[j],S=iFirst?F[j]:F[i],r=iFirst?(b||a):(a||b),rk=iFirst?rb||ra:ra||rb,own=iFirst?!!b:!!a;
     const p={prim:P.i,sec:S.i,r,wins:rk.w,winSec:own?rk.score:-rk.score,why:[]},pc=x=>Math.round(100*x)+" %",f1=x=>x===x&&x!=null?x.toFixed(1):"?";
     const f=[];/* tests against "duplicate" */
     if(!own)f.push("candidate has no section of its own to the primary");
