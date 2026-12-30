@@ -10,6 +10,7 @@ ECMWF front data for Sierra Hotel. The website itself is not deployed from here.
 | Experimental display filter SYN-0.1 | `synfilter.js` | Thresholds not validated |
 | Zones: groups fronts into baroclinic zones, compares neighbours, ZONE-AWARE product (experimental) | `zones.js`, `zonetrack.js` | Stage 2, developer mode |
 | Types: movement, tendency and wind diagnostics, combined type, front tracks, significance score (experimental) | `types.js`, `typing.js` | Stage 3, developer mode |
+| Continuity along the detector's own line, smoothing for drawing (experimental) | `geometry.js` | Stage 4, developer mode |
 | Comparison of every new product with the SYN-0.1 baseline | `compare.js` | Benchmark run 2026-12-30 00Z, branch `benchmark-2026123000` |
 | Fixed case library, saved on the branch `case-library` | `cases.json`, `build_library.py`, `mirror.py` | Stage 0 |
 | Scoring against forecasters' fronts | `wpc.js`, `score.js` | Stage 0 |
@@ -39,4 +40,4 @@ ECMWF front data for Sierra Hotel. The website itself is not deployed from here.
 - The engine finds 850 hPa fronts and forecasters draw surface fronts, so some offset is expected.
 - European charts go in `<case>/chart_EU.json` or `chart_NAT.json`; the format is at the top of `score.js`.
 
-More detail: `docs/synoptic-engine-3.1.md`, `docs/zones-stage2.md`, `docs/types-stage3.md`. Data © ECMWF, CC BY 4.0.
+More detail: `docs/synoptic-engine-3.1.md`, `docs/zones-stage2.md`, `docs/types-stage3.md`, `docs/types-stage3.1.md`, `docs/geometry-stage4.md`. Data © ECMWF, CC BY 4.0.
