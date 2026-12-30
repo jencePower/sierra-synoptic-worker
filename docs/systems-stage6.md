@@ -29,7 +29,7 @@ Vorticity and trough carry nearly all the skill (AUC .85); thermal evidence alon
 * Support 3 h before and after is a confidence level, not a condition.
 * Warm sector: two fronts whose warm sides face each other across one air mass (theta_w falls <= 2 K between them), at least three rings of 50 km.
 * Triple point: first place outside the occlusion where such fronts are <= 600 km apart. Never constructed when they are absent.
-* Warm seclusion: closed warm core at the centre. Flagged for only 1 low in 60 on the test dates; not validated.
+* Warm seclusion: closed warm core at the centre. Flagged for only 1 of 64 lows on the test dates; not validated.
 
 Weights fitted on 177 development dates, frozen in 92c2fd9, then scored once on `fresh6` (33 dates, 32 with a usable bulletin).
 
@@ -73,6 +73,6 @@ North Atlantic +33 h: none. +45 h: C4 (997 hPa, deepening) supported, 100 km. +4
 
 ## 7. Limits
 * Few cases: 18 stretches on the reserved dates. All ranges are wide.
-* Recall is low by design and by nature: one occluded low in three or four over North America is not even a closed low in the smoothed model field.
+* Recall is low by design and by nature: over North America 40 to 50 % of the analysed occluded lows are not a closed low in the smoothed model field, so they cannot be diagnosed at all.
 * Bent-back fronts and seclusions have no reference in the bulletins; the separation rests on thermal contrast only.
 * Europe unvalidated.
