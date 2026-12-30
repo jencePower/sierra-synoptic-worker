@@ -21,4 +21,7 @@ const o={schema:1,complete:true,kind:'sierra-synoptic-vertical',version:M.versio
 const Q=ML.consolidate(M,a,S.PRM),above=q=>{if(q.src!=='925'||q.f<0)return-1;const m=M.low.pts[q.f][q.n];return m.j!=null?m.j:-1;};
 o.mlf={version:Q.version,opt:Q.opt,lines:Q.lines.flatMap(l=>crop(l.id,l.pts,l.pts.map(q=>q.c||'u'),{o:l.pts.map(q=>q.o).join(''),src:l.pts.map(q=>q.src==='agl'?'h':'9').join(''),f:l.pts.map(q=>q.src==='925'?q.f:-1),up:l.pts.map(above)})),
   elevated:Q.elevated.flatMap(l=>crop(l.id,l.pts,l.cls,{}).map(x=>Object.assign(x,{f:l.f,from:l.from,up:l.up})))};
+/* cyclones and occlusions (SYS-0.1): a failure leaves only this part out */
+try{const SY=require('./systems.js'),LS={deep:'D',low:'L',elevated:'E',single:'S',terrain:'T',amb:'A','amb-up':'B'},fr=Object.fromEntries(ML.LV3.map(k=>[k,M.D[k].fronts.map((f,i)=>({pts:f.pts,st:k==='850'?M.cls850[i].map(c=>LS[c]).join(''):''}))])),OB=ML.objects(fr,M.links),deep=OB.list.filter(x=>ML.structure(x.m,fr)==='deep').flatMap(x=>x.m.filter(m=>m[0]!=='700').flatMap(([k,i])=>fr[k][i].pts.map(q=>q.p)));
+  o.sys=SY.pack(SY.diagnose(M,L.fields.msl,deep),M,Q.lines,inD);}catch(e){console.error('systems: '+(e&&e.message||e));}
 const body=JSON.stringify(o);fs.writeFileSync(of,body);console.log(JSON.stringify({bytes:body.length,fronts:Object.fromEntries(Object.entries(lev).map(([k,v])=>[k,v.length])),links:links.length,sfc:o.sfc.length}));
