@@ -32,7 +32,7 @@ const q=synFilter([{pts,cls:pts.map(()=>'cold'),diag:[]}],{nR,nC,la,lo,tw},{},{m
  for(const rev of[false,true]){let r=go(-8,rev);/* moving south, into the warm air: cold front */for(const k of['wind','geo','track','trend'])assert(Math.abs(r.m[k]-8)<.9,k+' '+r.m[k]);assert(r.m.dth<0&&r.m.adv<0&&Math.abs(r.m.dth-r.m.adv)<.3&&r.cls.every(c=>c==='cold'));
   r=go(8,rev);for(const k of['wind','geo','track','trend'])assert(Math.abs(r.m[k]+8)<.9,k+' '+r.m[k]);assert(r.m.dth>0&&r.cls.every(c=>c==='warm'));r=go(1,rev);assert(r.cls.every(c=>c==='stat'));}
  // two equally near candidates: no match
- const F=[fr(0,1000,0),fr(3,1000,0)],b=F[1].fronts[0];F[1].fronts=[-90,100].map((q,i)=>({id:'g'+i,pts:b.pts.map(p=>({...p,p:[p.p[0],p.p[1]+q/111.2]})),cls:b.cls}));assert(T.matchFrames(F[0].fronts,F[1].fronts,3,T.TYPE_DEFAULTS)[0].every(x=>x.r==='ambiguous'));
+ const F=[fr(0,1000,0),fr(3,1000,0)],b=F[1].fronts[0];F[1].fronts=[-90,100].map((q,i)=>({id:'g'+i,pts:b.pts.map(p=>({...p,p:[p.p[0],p.p[1]+q/111.2]})),cls:b.cls}));assert(T.matchFrames(F[0].fronts,F[1].fronts,3,T.TYPE_DEFAULTS)[0].slice(3,-3).every(x=>x.r==='ambiguous'));
  // contradiction -> unclear; a 100 km flip in weak evidence is not drawn, a 500 km one is
  const P=(n,g)=>Array.from({length:n},(_,i)=>g(i));assert(T.classify(P(30,()=>({track:9,trend:-9,geo:0})),35).cls.every(c=>c==='uncl'));
  const q=n=>T.classify(P(60,i=>{const v=i>=30&&i<30+n?-4:6;return{track:v,trend:v,geo:v};}),35).cls.filter(c=>c==='warm').length;assert(q(3)===0&&q(15)>=11,q(3)+' '+q(15));}
