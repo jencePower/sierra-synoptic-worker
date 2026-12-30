@@ -4,7 +4,7 @@ name: case-library
 on:
   push:
     branches: [main]
-    paths: [cases.json, build_library.py, mirror.py, .github/workflows/case-library.yml]
+    paths: [cases.json, build_library.py, mirror.py, selftest.js, .github/workflows/case-library.yml]
   workflow_dispatch: {}
 concurrency: { group: case-library, cancel-in-progress: false }
 permissions: { contents: write }
