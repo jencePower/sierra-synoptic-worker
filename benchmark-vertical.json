@@ -1,0 +1,775 @@
+[
+ {
+  "step": 33,
+  "baseline": {
+   "fronts": 16,
+   "length_km": 19133,
+   "isolated": [
+    "f30"
+   ],
+   "parallel": []
+  },
+  "surface": {
+   "fronts": 21,
+   "length_km": 15921,
+   "isolated": [
+    "s11",
+    "s15",
+    "s16",
+    "h8"
+   ],
+   "parallel": [
+    "s2|s1",
+    "s4|s5",
+    "s9|s10",
+    "h1|h1",
+    "h2|s9"
+   ]
+  },
+  "rows": [
+   {
+    "id": "f3",
+    "km": 578,
+    "kept": "partly",
+    "share": 0.75,
+    "shift": 60,
+    "structure": "amb",
+    "why": "925 hPa boundary not clear or without trough/shear"
+   },
+   {
+    "id": "f7",
+    "km": 1446,
+    "kept": "counterpart",
+    "share": 1,
+    "shift": 26,
+    "structure": "low",
+    "why": ""
+   },
+   {
+    "id": "f9",
+    "km": 1813,
+    "kept": "counterpart",
+    "share": 1,
+    "shift": 51,
+    "structure": "low",
+    "why": ""
+   },
+   {
+    "id": "f10",
+    "km": 894,
+    "kept": "partly",
+    "share": 0.7,
+    "shift": 69,
+    "structure": "amb-up",
+    "why": "925 hPa boundary not clear or without trough/shear"
+   },
+   {
+    "id": "f11",
+    "km": 832,
+    "kept": "partly",
+    "share": 0.56,
+    "shift": 211,
+    "structure": "low",
+    "why": "925 hPa counterpart shorter or without trough/shear"
+   },
+   {
+    "id": "f14",
+    "km": 1257,
+    "kept": "none",
+    "share": 0,
+    "shift": null,
+    "structure": "amb",
+    "why": "925 hPa boundary not clear or without trough/shear"
+   },
+   {
+    "id": "f15",
+    "km": 992,
+    "kept": "counterpart",
+    "share": 1,
+    "shift": 49,
+    "structure": "low",
+    "why": ""
+   },
+   {
+    "id": "f17",
+    "km": 419,
+    "kept": "none",
+    "share": 0,
+    "shift": null,
+    "structure": "single",
+    "why": "no boundary at 925 hPa below it"
+   },
+   {
+    "id": "f18",
+    "km": 410,
+    "kept": "none",
+    "share": 0,
+    "shift": null,
+    "structure": "elevated",
+    "why": "no boundary at 925 hPa below it"
+   },
+   {
+    "id": "f19",
+    "km": 1243,
+    "kept": "counterpart",
+    "share": 1,
+    "shift": 22,
+    "structure": "deep",
+    "why": ""
+   },
+   {
+    "id": "f20",
+    "km": 3259,
+    "kept": "counterpart",
+    "share": 0.96,
+    "shift": 72,
+    "structure": "deep",
+    "why": ""
+   },
+   {
+    "id": "f21",
+    "km": 410,
+    "kept": "counterpart",
+    "share": 1,
+    "shift": 133,
+    "structure": "amb-up",
+    "why": ""
+   },
+   {
+    "id": "f26",
+    "km": 505,
+    "kept": "partly",
+    "share": 0.53,
+    "shift": 141,
+    "structure": "amb",
+    "why": "925 hPa boundary not clear or without trough/shear"
+   },
+   {
+    "id": "f27",
+    "km": 2756,
+    "kept": "partly",
+    "share": 0.58,
+    "shift": 54,
+    "structure": "deep",
+    "why": "925 hPa counterpart shorter or without trough/shear"
+   },
+   {
+    "id": "f29",
+    "km": 1892,
+    "kept": "partly",
+    "share": 0.33,
+    "shift": 198,
+    "structure": "single",
+    "why": "no boundary at 925 hPa below it"
+   },
+   {
+    "id": "f30",
+    "km": 426,
+    "kept": "none",
+    "share": 0,
+    "shift": null,
+    "structure": "single",
+    "why": "no boundary at 925 hPa below it"
+   }
+  ],
+  "added": [
+   {
+    "id": "s1",
+    "km": 966
+   },
+   {
+    "id": "s2",
+    "km": 512
+   },
+   {
+    "id": "s11",
+    "km": 203
+   },
+   {
+    "id": "s15",
+    "km": 250
+   },
+   {
+    "id": "s16",
+    "km": 355
+   },
+   {
+    "id": "h1",
+    "km": 240
+   },
+   {
+    "id": "h1",
+    "km": 173
+   }
+  ]
+ },
+ {
+  "step": 45,
+  "baseline": {
+   "fronts": 16,
+   "length_km": 19188,
+   "isolated": [],
+   "parallel": []
+  },
+  "surface": {
+   "fronts": 18,
+   "length_km": 14971,
+   "isolated": [
+    "s0",
+    "h9"
+   ],
+   "parallel": [
+    "s8|s6",
+    "s9|s10",
+    "s14|s15"
+   ]
+  },
+  "rows": [
+   {
+    "id": "f1",
+    "km": 507,
+    "kept": "counterpart",
+    "share": 1,
+    "shift": 21,
+    "structure": "amb",
+    "why": ""
+   },
+   {
+    "id": "f2",
+    "km": 669,
+    "kept": "counterpart",
+    "share": 1,
+    "shift": 128,
+    "structure": "deep",
+    "why": ""
+   },
+   {
+    "id": "f3",
+    "km": 980,
+    "kept": "none",
+    "share": 0.14,
+    "shift": 245,
+    "structure": "low",
+    "why": "925 hPa counterpart shorter or without trough/shear"
+   },
+   {
+    "id": "f4",
+    "km": 876,
+    "kept": "counterpart",
+    "share": 0.93,
+    "shift": 78,
+    "structure": "amb-up",
+    "why": ""
+   },
+   {
+    "id": "f5",
+    "km": 1085,
+    "kept": "none",
+    "share": 0,
+    "shift": null,
+    "structure": "amb",
+    "why": "925 hPa boundary not clear or without trough/shear"
+   },
+   {
+    "id": "f7",
+    "km": 521,
+    "kept": "partly",
+    "share": 0.41,
+    "shift": 185,
+    "structure": "elevated",
+    "why": "no boundary at 925 hPa below it"
+   },
+   {
+    "id": "f10",
+    "km": 1072,
+    "kept": "partly",
+    "share": 0.56,
+    "shift": 106,
+    "structure": "amb",
+    "why": "925 hPa boundary not clear or without trough/shear"
+   },
+   {
+    "id": "f12",
+    "km": 1379,
+    "kept": "counterpart",
+    "share": 0.93,
+    "shift": 107,
+    "structure": "amb",
+    "why": ""
+   },
+   {
+    "id": "f13",
+    "km": 2957,
+    "kept": "counterpart",
+    "share": 1,
+    "shift": 78,
+    "structure": "deep",
+    "why": ""
+   },
+   {
+    "id": "f16",
+    "km": 708,
+    "kept": "none",
+    "share": 0,
+    "shift": null,
+    "structure": "amb-up",
+    "why": "925 hPa boundary not clear or without trough/shear"
+   },
+   {
+    "id": "f17",
+    "km": 3582,
+    "kept": "partly",
+    "share": 0.59,
+    "shift": 47,
+    "structure": "deep",
+    "why": "925 hPa counterpart shorter or without trough/shear"
+   },
+   {
+    "id": "f18",
+    "km": 606,
+    "kept": "none",
+    "share": 0,
+    "shift": null,
+    "structure": "amb-up",
+    "why": "925 hPa boundary not clear or without trough/shear"
+   },
+   {
+    "id": "f20",
+    "km": 1240,
+    "kept": "counterpart",
+    "share": 1,
+    "shift": 21,
+    "structure": "low",
+    "why": ""
+   },
+   {
+    "id": "f22",
+    "km": 722,
+    "kept": "none",
+    "share": 0,
+    "shift": null,
+    "structure": "single",
+    "why": "no boundary at 925 hPa below it"
+   },
+   {
+    "id": "f25",
+    "km": 1753,
+    "kept": "partly",
+    "share": 0.71,
+    "shift": 159,
+    "structure": "single",
+    "why": "no boundary at 925 hPa below it"
+   },
+   {
+    "id": "f26",
+    "km": 532,
+    "kept": "none",
+    "share": 0,
+    "shift": null,
+    "structure": "single",
+    "why": "no boundary at 925 hPa below it"
+   }
+  ],
+  "added": [
+   {
+    "id": "s0",
+    "km": 453
+   },
+   {
+    "id": "h2",
+    "km": 187
+   },
+   {
+    "id": "h3",
+    "km": 245
+   },
+   {
+    "id": "h7",
+    "km": 791
+   }
+  ]
+ },
+ {
+  "step": 48,
+  "baseline": {
+   "fronts": 19,
+   "length_km": 23554,
+   "isolated": [
+    "f22"
+   ],
+   "parallel": []
+  },
+  "surface": {
+   "fronts": 22,
+   "length_km": 16722,
+   "isolated": [
+    "s0",
+    "s14",
+    "s15",
+    "s18",
+    "h17"
+   ],
+   "parallel": [
+    "s4|s1",
+    "s10|s9",
+    "h8|s9"
+   ]
+  },
+  "rows": [
+   {
+    "id": "f0",
+    "km": 1307,
+    "kept": "partly",
+    "share": 0.29,
+    "shift": 57,
+    "structure": "amb",
+    "why": "925 hPa boundary not clear or without trough/shear"
+   },
+   {
+    "id": "f2",
+    "km": 631,
+    "kept": "counterpart",
+    "share": 1,
+    "shift": 39,
+    "structure": "deep",
+    "why": ""
+   },
+   {
+    "id": "f4",
+    "km": 859,
+    "kept": "counterpart",
+    "share": 0.89,
+    "shift": 71,
+    "structure": "amb",
+    "why": ""
+   },
+   {
+    "id": "f5",
+    "km": 1074,
+    "kept": "counterpart",
+    "share": 1,
+    "shift": 41,
+    "structure": "low",
+    "why": ""
+   },
+   {
+    "id": "f8",
+    "km": 569,
+    "kept": "partly",
+    "share": 0.33,
+    "shift": 232,
+    "structure": "single",
+    "why": "no boundary at 925 hPa below it"
+   },
+   {
+    "id": "f9",
+    "km": 809,
+    "kept": "counterpart",
+    "share": 1,
+    "shift": 43,
+    "structure": "deep",
+    "why": ""
+   },
+   {
+    "id": "f11",
+    "km": 793,
+    "kept": "none",
+    "share": 0,
+    "shift": null,
+    "structure": "terrain",
+    "why": "925 hPa below ground"
+   },
+   {
+    "id": "f15",
+    "km": 4421,
+    "kept": "counterpart",
+    "share": 0.96,
+    "shift": 76,
+    "structure": "deep",
+    "why": ""
+   },
+   {
+    "id": "f16",
+    "km": 1161,
+    "kept": "partly",
+    "share": 0.5,
+    "shift": 49,
+    "structure": "single",
+    "why": "no boundary at 925 hPa below it"
+   },
+   {
+    "id": "f18",
+    "km": 1337,
+    "kept": "counterpart",
+    "share": 1,
+    "shift": 27,
+    "structure": "low",
+    "why": ""
+   },
+   {
+    "id": "f19",
+    "km": 1868,
+    "kept": "counterpart",
+    "share": 1,
+    "shift": 50,
+    "structure": "deep",
+    "why": ""
+   },
+   {
+    "id": "f20",
+    "km": 599,
+    "kept": "none",
+    "share": 0,
+    "shift": null,
+    "structure": "single",
+    "why": "no boundary at 925 hPa below it"
+   },
+   {
+    "id": "f21",
+    "km": 706,
+    "kept": "none",
+    "share": 0,
+    "shift": null,
+    "structure": "amb-up",
+    "why": "925 hPa boundary not clear or without trough/shear"
+   },
+   {
+    "id": "f22",
+    "km": 466,
+    "kept": "none",
+    "share": 0,
+    "shift": null,
+    "structure": "single",
+    "why": "no boundary at 925 hPa below it"
+   },
+   {
+    "id": "f23",
+    "km": 1202,
+    "kept": "partly",
+    "share": 0.47,
+    "shift": 95,
+    "structure": "amb",
+    "why": "925 hPa boundary not clear or without trough/shear"
+   },
+   {
+    "id": "f24",
+    "km": 2714,
+    "kept": "partly",
+    "share": 0.69,
+    "shift": 97,
+    "structure": "deep",
+    "why": "925 hPa counterpart shorter or without trough/shear"
+   },
+   {
+    "id": "f25",
+    "km": 463,
+    "kept": "partly",
+    "share": 0.64,
+    "shift": 158,
+    "structure": "single",
+    "why": "no boundary at 925 hPa below it"
+   },
+   {
+    "id": "f26",
+    "km": 1884,
+    "kept": "partly",
+    "share": 0.75,
+    "shift": 137,
+    "structure": "single",
+    "why": "no boundary at 925 hPa below it"
+   },
+   {
+    "id": "f27",
+    "km": 691,
+    "kept": "none",
+    "share": 0,
+    "shift": null,
+    "structure": "single",
+    "why": "no boundary at 925 hPa below it"
+   }
+  ],
+  "added": [
+   {
+    "id": "s0",
+    "km": 480
+   },
+   {
+    "id": "h2",
+    "km": 190
+   },
+   {
+    "id": "h3",
+    "km": 217
+   }
+  ]
+ },
+ {
+  "step": 66,
+  "baseline": {
+   "fronts": 14,
+   "length_km": 21789,
+   "isolated": [
+    "f8"
+   ],
+   "parallel": []
+  },
+  "surface": {
+   "fronts": 16,
+   "length_km": 16481,
+   "isolated": [
+    "h0",
+    "h7"
+   ],
+   "parallel": [
+    "s1|s2",
+    "h2|s10"
+   ]
+  },
+  "rows": [
+   {
+    "id": "f1",
+    "km": 1562,
+    "kept": "counterpart",
+    "share": 1,
+    "shift": 42,
+    "structure": "deep",
+    "why": ""
+   },
+   {
+    "id": "f3",
+    "km": 1126,
+    "kept": "counterpart",
+    "share": 0.84,
+    "shift": 85,
+    "structure": "amb",
+    "why": ""
+   },
+   {
+    "id": "f4",
+    "km": 727,
+    "kept": "counterpart",
+    "share": 1,
+    "shift": 19,
+    "structure": "deep",
+    "why": ""
+   },
+   {
+    "id": "f6",
+    "km": 841,
+    "kept": "counterpart",
+    "share": 1,
+    "shift": 41,
+    "structure": "low",
+    "why": ""
+   },
+   {
+    "id": "f8",
+    "km": 422,
+    "kept": "partly",
+    "share": 0.57,
+    "shift": 186,
+    "structure": "amb-up",
+    "why": "925 hPa boundary not clear or without trough/shear"
+   },
+   {
+    "id": "f9",
+    "km": 1357,
+    "kept": "partly",
+    "share": 0.76,
+    "shift": 40,
+    "structure": "deep",
+    "why": "925 hPa counterpart shorter or without trough/shear"
+   },
+   {
+    "id": "f10",
+    "km": 687,
+    "kept": "none",
+    "share": 0,
+    "shift": null,
+    "structure": "elevated",
+    "why": "no boundary at 925 hPa below it"
+   },
+   {
+    "id": "f11",
+    "km": 1011,
+    "kept": "partly",
+    "share": 0.7,
+    "shift": 82,
+    "structure": "amb",
+    "why": "925 hPa boundary not clear or without trough/shear"
+   },
+   {
+    "id": "f12",
+    "km": 1598,
+    "kept": "counterpart",
+    "share": 1,
+    "shift": 69,
+    "structure": "low",
+    "why": ""
+   },
+   {
+    "id": "f13",
+    "km": 5520,
+    "kept": "counterpart",
+    "share": 0.97,
+    "shift": 45,
+    "structure": "deep",
+    "why": ""
+   },
+   {
+    "id": "f17",
+    "km": 1843,
+    "kept": "partly",
+    "share": 0.5,
+    "shift": 33,
+    "structure": "single",
+    "why": "no boundary at 925 hPa below it"
+   },
+   {
+    "id": "f18",
+    "km": 1487,
+    "kept": "none",
+    "share": 0.18,
+    "shift": 247,
+    "structure": "amb",
+    "why": "925 hPa boundary not clear or without trough/shear"
+   },
+   {
+    "id": "f21",
+    "km": 2543,
+    "kept": "partly",
+    "share": 0.45,
+    "shift": 35,
+    "structure": "amb-up",
+    "why": "925 hPa boundary not clear or without trough/shear"
+   },
+   {
+    "id": "f23",
+    "km": 1064,
+    "kept": "none",
+    "share": 0,
+    "shift": null,
+    "structure": "single",
+    "why": "no boundary at 925 hPa below it"
+   }
+  ],
+  "added": [
+   {
+    "id": "s0",
+    "km": 670
+   },
+   {
+    "id": "s6",
+    "km": 504
+   },
+   {
+    "id": "h0",
+    "km": 201
+   },
+   {
+    "id": "h7",
+    "km": 330
+   }
+  ]
+ }
+]
