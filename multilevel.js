@@ -55,4 +55,10 @@ function memory(prev,cur,T){if(!prev)return null;const m={};for(const k of LV3){
 /* structure of an object. fr[850][i].st: D deep, L linked down, E nothing at 925 but linked up, S 850 only, T 925 below ground, A/B partner below unclear */
 function structure(m,fr){const h=k=>m.some(x=>x[0]===k),st=m.filter(x=>x[0]==='850').map(x=>fr['850'][x[1]].st||'').join(''),n=c=>[...st].filter(x=>c.includes(x)).length/Math.max(1,st.length);
   return h('925')?(h('850')&&h('700')?'deep':h('700')?'ambiguous':'shallow'):!h('850')?'elevated':n('ES')>=.5?'elevated':'ambiguous';}
-module.exports={structure,memory,consolidate,weakSections,objects,trackObjects,beside,near,MDEF,LV3};
+/* consistency of one published .vert file: list of problems. publish.js leaves a faulty file out instead of stopping the forecast.
+   A detected point may be missing from the level lists only where the map edge cut its front down to a single point. */
+function check(v){const bad=[],key=q=>q[0]+','+q[1],set=k=>new Set(v.lev[k].flatMap(l=>l.pts.map(key))),at={9:set('925'),h:set('agl')},f8=set('850');
+  for(const l of v.mlf.lines){const miss=l.pts.filter((q,n)=>(l.o[n]==='d'||l.o[n]==='s')&&!at[l.src[n]].has(key(q)));if(miss.length>1||miss.length&&![l.pts[0],l.pts[l.pts.length-1]].includes(miss[0]))bad.push('surface line '+l.id+' has unmarked points that were not detected');}
+  for(const l of v.mlf.elevated)if(l.pts.some(q=>!f8.has(key(q))))bad.push('elevated front '+l.id+' is not an 850 hPa detection');
+  if(!v.objects)bad.push('no object ids');else{const o=new Set(v.objects.map(x=>x.oid));if(o.size!==v.objects.length||LV3.some(k=>v.lev[k].some(l=>!o.has(l.oid))))bad.push('object ids');}return bad;}
+module.exports={check,structure,memory,consolidate,weakSections,objects,trackObjects,beside,near,MDEF,LV3};
