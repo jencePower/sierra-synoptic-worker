@@ -1,5 +1,5 @@
 {
- "note": "Fixed validation cases. 'named' = notable events (dates recalled from memory; confirm the regime against a professional chart). 'systematic' = one date per month chosen by rule, not by weather, so scores are not cherry-picked. Step 0 is the analysis. Thresholds may only be tuned on split 'tune'; 'test' is for final scores. 'benchmark' = IFS run 2026-12-30 00Z, kept for comparing every engine revision with the SYN-0.1 baseline; never used for tuning. The complete run is on branch benchmark-2026123000. 'fresh31' (12th of each month) = one-time validation of stage 3.1; 'fresh4' (27th) = one-time validation of stage 4. Chosen by rule before any result was seen. From stage 3.1 on, 'tune' and 'test' together are the development set.",
+ "note": "Fixed validation cases. 'named' = notable events (dates recalled from memory; confirm the regime against a professional chart). 'systematic' = one date per month chosen by rule, not by weather, so scores are not cherry-picked. Step 0 is the analysis. Thresholds may only be tuned on split 'tune'; 'test' is for final scores. 'benchmark' = IFS run 2026-12-30 00Z, kept for comparing every engine revision with the SYN-0.1 baseline; never used for tuning. The complete run is on branch benchmark-2026123000. 'fresh31' (12th of each month) = one-time validation of stage 3.1; 'fresh4' (27th) = one-time validation of stage 4. Chosen by rule before any result was seen. From stage 3.1 on, 'tune' and 'test' together are the development set. 'fresh5' (3rd of each month) = one-time validation of stage 5 (vertical structure); 'fresh6' (18th) = held back for stage 6, not to be looked at before.",
  "cases": [
   {
    "id": "eowyn",
@@ -1106,6 +1106,656 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
+   "regime": ""
+  },
+  {
+   "id": "d202404",
+   "date": "20240403",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202404",
+   "date": "20240418",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202405",
+   "date": "20240503",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202405",
+   "date": "20240518",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202406",
+   "date": "20240603",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202406",
+   "date": "20240618",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202407",
+   "date": "20240703",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202407",
+   "date": "20240718",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202408",
+   "date": "20240803",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202408",
+   "date": "20240818",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202409",
+   "date": "20240903",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202409",
+   "date": "20240918",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202410",
+   "date": "20241003",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202410",
+   "date": "20241018",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202411",
+   "date": "20241103",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202411",
+   "date": "20241118",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202412",
+   "date": "20241203",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202412",
+   "date": "20241218",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202501",
+   "date": "20250103",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202501",
+   "date": "20250118",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202502",
+   "date": "20250203",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202502",
+   "date": "20250218",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202503",
+   "date": "20250303",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202503",
+   "date": "20250318",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202504",
+   "date": "20250403",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202504",
+   "date": "20250418",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202505",
+   "date": "20250503",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202505",
+   "date": "20250518",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202506",
+   "date": "20250603",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202506",
+   "date": "20250618",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202507",
+   "date": "20250703",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202507",
+   "date": "20250718",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202508",
+   "date": "20250803",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202508",
+   "date": "20250818",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202509",
+   "date": "20250903",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202509",
+   "date": "20250918",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202510",
+   "date": "20251018",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202511",
+   "date": "20251103",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202511",
+   "date": "20251118",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202512",
+   "date": "20251203",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202512",
+   "date": "20251218",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202601",
+   "date": "20260103",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202601",
+   "date": "20260118",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202602",
+   "date": "20260203",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202602",
+   "date": "20260218",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202603",
+   "date": "20260303",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202603",
+   "date": "20260318",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202604",
+   "date": "20260403",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202604",
+   "date": "20260418",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202605",
+   "date": "20260503",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202605",
+   "date": "20260518",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202606",
+   "date": "20260603",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202606",
+   "date": "20260618",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202607",
+   "date": "20260703",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202607",
+   "date": "20260718",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202608",
+   "date": "20260803",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202608",
+   "date": "20260818",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202609",
+   "date": "20260903",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202609",
+   "date": "20260918",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202610",
+   "date": "20261003",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202610",
+   "date": "20261018",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202611",
+   "date": "20261103",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202611",
+   "date": "20261118",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "d202612",
+   "date": "20261203",
+   "time": 12,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh5",
+   "levels": true,
+   "regime": ""
+  },
+  {
+   "id": "e202612",
+   "date": "20261218",
+   "time": 0,
+   "step": 0,
+   "kind": "fresh",
+   "split": "fresh6",
+   "levels": true,
    "regime": ""
   }
  ]

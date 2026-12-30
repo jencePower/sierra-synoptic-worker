@@ -56,23 +56,28 @@ def build(c, L, want_b, lib):
                     got["%s/%s.prep.json.gz" % (c["id"], R)] = gzip.compress(json.dumps(J, separators=(",", ":")).encode(), 9, mtime=0)
                 new.update(got)
         except Exception as e: r["fields"] = "FAILED: " + str(e)[:300]
-    # the two following 3-hour steps (front movement, theta_w tendency) and 925/700 hPa + surface fields of the middle one
-    ex = [(h, R) for h in (3, 6) for R in ("NAM", "NAT") if c["kind"] != "benchmark" and "%s/%s.next%d.json.gz" % (c["id"], R, h) not in L["files"]]
-    if ex:
+    # the two following 3-hour steps (front movement, theta_w tendency) and, where wanted, 925/700 hPa + surface fields of all three steps
+    lvl = c["kind"] in ("named", "systematic", "frozen") or c.get("levels"); F_ = lambda R, h, e: "%s/%s.next%d.%s.gz" % (c["id"], R, h, e)
+    ex = [(h, R) for h in (3, 6) for R in ("NAM", "NAT") if c["kind"] != "benchmark" and F_(R, h, "json") not in L["files"]]
+    lv = [(h, R) for h in (0, 3, 6) for R in ("NAM", "NAT") if lvl and F_(R, h, "lev") not in L["files"]]
+    if ex or lv:
         try:
             with tempfile.TemporaryDirectory() as d:
-                f = lambda n: os.path.join(d, n); const(run, f("const")); got = {}
-                for h in sorted({h for h, _ in ex}):
-                    st = step + h; MI.fields(run, st, "pl", RP.PL, f("pl"), 850); MI.fields(run, st, "sfc", RP.SFC, f("sfc")); RP.grib_check(f("pl"), RP.PL, run, st); RP.grib_check(f("sfc"), RP.SFC, run, st)
-                    if h == 3 and not fresh:
+                f = lambda n: os.path.join(d, n); got = {}
+                if ex: const(run, f("const"))
+                for h in sorted({h for h, _ in ex + lv}):
+                    st = step + h; MI.fields(run, st, "sfc", RP.SFC, f("sfc")); RP.grib_check(f("sfc"), RP.SFC, run, st)
+                    if any(q[0] == h for q in lv):
                         import ifs_levels as LV
                         RP.get(run, st, RP.WLEV, f("lev")); F = LV.read([f("sfc"), f("lev")])
-                    for R in [r2 for h2, r2 in ex if h2 == h]:
-                        p = subprocess.run([sys.executable, os.path.join(HERE, "ifs_prepare.py"), f("pl"), f("sfc"), f("const"), R, f("prep")], capture_output=True, text=True)
-                        if p.returncode: raise RuntimeError(p.stderr[-300:])
-                        J = json.load(open(f("prep"))); J.pop("leg"); J.pop("disp"); got["%s/%s.next%d.json.gz" % (c["id"], R, h)] = gzip.compress(json.dumps(J, separators=(",", ":")).encode(), 9, mtime=0)
-                        if h == 3 and not fresh:
-                            LV.write(F, R, dict(kind="sierra-ifs-levels", run=run.strftime("%Y-%m-%dT%H:%MZ"), step_h=st), f("lv")); got["%s/%s.next3.lev.gz" % (c["id"], R)] = open(f("lv"), "rb").read()
+                        for R in [r2 for h2, r2 in lv if h2 == h]:
+                            LV.write(F, R, dict(kind="sierra-ifs-levels", run=run.strftime("%Y-%m-%dT%H:%MZ"), step_h=st), f("lv")); got[F_(R, h, "lev")] = open(f("lv"), "rb").read()
+                    if any(q[0] == h for q in ex):
+                        MI.fields(run, st, "pl", RP.PL, f("pl"), 850); RP.grib_check(f("pl"), RP.PL, run, st)
+                        for R in [r2 for h2, r2 in ex if h2 == h]:
+                            p = subprocess.run([sys.executable, os.path.join(HERE, "ifs_prepare.py"), f("pl"), f("sfc"), f("const"), R, f("prep")], capture_output=True, text=True)
+                            if p.returncode: raise RuntimeError(p.stderr[-300:])
+                            J = json.load(open(f("prep"))); J.pop("leg"); J.pop("disp"); got[F_(R, h, "json")] = gzip.compress(json.dumps(J, separators=(",", ":")).encode(), 9, mtime=0)
                 new.update(got); r["next"] = "ok"
         except Exception as e: r["next"] = "FAILED: " + str(e)[:300]
     rel = c["id"] + "/wpc.txt"
