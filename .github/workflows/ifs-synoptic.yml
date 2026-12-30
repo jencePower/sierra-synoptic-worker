@@ -8,7 +8,7 @@ on:
     - cron: "17 18-23 * * *"
   push:
     branches: [main]
-    paths: [run_pipeline.py, ifs_build.js, ifs_levels.py, publish.js, .github/workflows/ifs-synoptic.yml]
+    paths: [run_pipeline.py, ifs_build.js, ifs_levels.py, publish.js, zones.js, zonetrack.js, .github/workflows/ifs-synoptic.yml]
   workflow_dispatch: {}
 concurrency: { group: ifs-synoptic, cancel-in-progress: false }
 permissions: { contents: write }

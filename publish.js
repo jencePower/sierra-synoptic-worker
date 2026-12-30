@@ -2,6 +2,8 @@
 // usage: node publish.js pubdir RUNID [--frozen] [--stats f.json] [--expect 49] [--regions NAT,EU,NAM]
 const fs=require('fs'),path=require('path'),crypto=require('crypto');const av=process.argv.slice(2),[pub,run]=av,frozen=av.includes('--frozen'),opt=k=>{const i=av.indexOf('--'+k);return i<0?null:av[i+1];};
 const dir=path.join(pub,run),regions={},ser={};let init=null;const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+// zone IDs that persist through the run: a zone keeps its number while it overlaps its predecessor by 30 % of the smaller one
+const {track}=require('./zonetrack.js');track(dir);
 for(const f of fs.readdirSync(dir).filter(f=>/^[A-Z]+_f\d{3}\.json$/.test(f)).sort()){const body=fs.readFileSync(path.join(dir,f),'utf8');let b;try{b=JSON.parse(body);}catch(e){throw new Error('corrupt '+f);}
   const m=b.meta;if(b.schema!==1||b.complete!==true||!b.grid||!b.products)throw new Error('incomplete '+f);if(init&&m.init!==init)throw new Error('mixed runs in '+run);init=m.init;
   if(init.replace(/\D/g,'').slice(0,10)!==run)throw new Error(f+' is from run '+init);if(Date.parse(m.valid)!==Date.parse(m.init)+m.step_h*36e5)throw new Error('valid time of '+f);
@@ -10,7 +12,7 @@ for(const f of fs.readdirSync(dir).filter(f=>/^[A-Z]+_f\d{3}\.json$/.test(f)).so
   (regions[R]=regions[R]||{steps:[]}).steps.push(e);
   const S=ser[R]=ser[R]||{schema:1,kind:'sierra-synoptic-ifs-series',complete:true,run:init,region:R,about:'display fields and SYNOPTIC fronts of all steps of one run; everything else is in the step files',lats:b.grid.lats,lons:b.grid.lons,elev:b.grid.elev,steps:[]};
   if(JSON.stringify([S.lats,S.lons])!==JSON.stringify([b.grid.lats,b.grid.lons]))throw new Error('grid changes in '+f);
-  const {provenance,engine_params,filter_params,...mm}=m;S.steps.push({meta:mm,time:b.grid.time[0],vars:b.grid.vars,syn:b.products.syn.map(({syn,...l})=>l)});}
+  const {provenance,engine_params,filter_params,...mm}=m;S.steps.push({meta:mm,time:b.grid.time[0],vars:b.grid.vars,syn:b.products.syn.map(({syn,...l})=>l),zone:b.products.zone});}
 const want=opt('regions')?opt('regions').split(','):Object.keys(regions),n=+opt('expect')||0;if(!want.length)throw new Error('no step files');
 for(const R of want)if(!regions[R]||(n&&regions[R].steps.length!==n))throw new Error('region '+R+' has '+(regions[R]?regions[R].steps.length:0)+' of '+n+' steps');
 for(const R in ser){const b=JSON.stringify(ser[R]),f=R+'_series.json';fs.writeFileSync(path.join(dir,f),b);regions[R].series={file:run+'/'+f,bytes:Buffer.byteLength(b),sha256:sha(b)};}

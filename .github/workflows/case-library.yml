@@ -1,5 +1,5 @@
 # Fixed validation cases -> branch case-library. Existing files are never replaced.
-# On a push that changes the case list: ECMWF fields only. Started by hand: also the NOAA WPC bulletins (forecasters' fronts).
+# Fetches the ECMWF fields and the NOAA WPC bulletins (forecasters' fronts) of every case that is still missing.
 name: case-library
 on:
   push:
@@ -23,7 +23,7 @@ jobs:
         with: { node-version: "20" }
       - run: pip install ecmwf-opendata eccodes cfgrib xarray numpy matplotlib contourpy
       - run: node selftest.js
-      - run: python3 build_library.py lib ${{ github.event_name == 'workflow_dispatch' && '--bulletins' || '' }}
+      - run: python3 build_library.py lib --bulletins
       - name: Reproduction check and scores
         if: always()
         run: |

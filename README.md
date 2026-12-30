@@ -8,6 +8,8 @@ ECMWF front data for Sierra Hotel. The website itself is not deployed from here.
 | Independent check of the feed: one run, one valid time, fronts reproduced | `verify_feed.js` | Runs after every publication |
 | Front engine, identical to the website's | `ofd_v31.js` | Do not edit |
 | Experimental display filter SYN-0.1 | `synfilter.js` | Thresholds not validated |
+| Zones: groups fronts into baroclinic zones, compares neighbours, ZONE-AWARE product (experimental) | `zones.js`, `zonetrack.js` | Stage 2, developer mode |
+| Comparison of every new product with the SYN-0.1 baseline | `compare.js` | Benchmark run 2026-12-30 00Z, branch `benchmark-2026123000` |
 | Fixed case library, saved on the branch `case-library` | `cases.json`, `build_library.py`, `mirror.py` | Stage 0 |
 | Scoring against forecasters' fronts | `wpc.js`, `score.js` | Stage 0 |
 | Checks | `selftest.js` (known answers), `regress.js` + `baseline.json` (exact reproduction) | Stage 0 |

@@ -1,5 +1,5 @@
 {
- "note": "Fixed validation cases. 'named' = notable events (dates recalled from memory; confirm the regime against a professional chart). 'systematic' = one date per month chosen by rule, not by weather, so scores are not cherry-picked. Step 0 is the analysis. Thresholds may only be tuned on split 'tune'; 'test' is for final scores.",
+ "note": "Fixed validation cases. 'named' = notable events (dates recalled from memory; confirm the regime against a professional chart). 'systematic' = one date per month chosen by rule, not by weather, so scores are not cherry-picked. Step 0 is the analysis. Thresholds may only be tuned on split 'tune'; 'test' is for final scores. 'benchmark' = IFS run 2026-12-30 00Z, kept for comparing every engine revision with the SYN-0.1 baseline; never used for tuning. The complete run is on branch benchmark-2026123000.",
  "cases": [
   {
    "id": "eowyn",
@@ -423,6 +423,78 @@
    "regime": "current case (already built)",
    "kind": "frozen",
    "split": "tune"
+  },
+  {
+   "id": "bench30_f000",
+   "date": "20261230",
+   "time": 0,
+   "step": 0,
+   "kind": "benchmark",
+   "split": "benchmark",
+   "regime": "permanent frontal benchmark, IFS run 2026-12-30 00Z"
+  },
+  {
+   "id": "bench30_f003",
+   "date": "20261230",
+   "time": 0,
+   "step": 3,
+   "kind": "benchmark",
+   "split": "benchmark",
+   "regime": "permanent frontal benchmark, IFS run 2026-12-30 00Z"
+  },
+  {
+   "id": "bench30_f006",
+   "date": "20261230",
+   "time": 0,
+   "step": 6,
+   "kind": "benchmark",
+   "split": "benchmark",
+   "regime": "permanent frontal benchmark, IFS run 2026-12-30 00Z"
+  },
+  {
+   "id": "bench30_f009",
+   "date": "20261230",
+   "time": 0,
+   "step": 9,
+   "kind": "benchmark",
+   "split": "benchmark",
+   "regime": "permanent frontal benchmark, IFS run 2026-12-30 00Z"
+  },
+  {
+   "id": "bench30_f033",
+   "date": "20261230",
+   "time": 0,
+   "step": 33,
+   "kind": "benchmark",
+   "split": "benchmark",
+   "regime": "permanent frontal benchmark, IFS run 2026-12-30 00Z"
+  },
+  {
+   "id": "bench30_f045",
+   "date": "20261230",
+   "time": 0,
+   "step": 45,
+   "kind": "benchmark",
+   "split": "benchmark",
+   "regime": "permanent frontal benchmark, IFS run 2026-12-30 00Z"
+  },
+  {
+   "id": "bench30_f048",
+   "date": "20261230",
+   "time": 0,
+   "step": 48,
+   "kind": "benchmark",
+   "split": "benchmark",
+   "regime": "permanent frontal benchmark, IFS run 2026-12-30 00Z"
+  },
+  {
+   "id": "bench30_f066",
+   "date": "20261230",
+   "time": 0,
+   "step": 66,
+   "kind": "benchmark",
+   "split": "benchmark",
+   "regime": "permanent frontal benchmark, IFS run 2026-12-30 00Z"
   }
  ]
 }

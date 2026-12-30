@@ -14,4 +14,14 @@ r=S.summary([S.score([D(40,'cold')],[L(40,'cold'),{type:'cold',pts:[[-100,30],[-
 const nR=41,nC=61,la=i=>60-i*.5,lo=j=>j*.5,tw=new Float64Array(nR*nC);for(let i=0;i<nR;i++)for(let j=0;j<nC;j++)tw[i*nC+j]=280-la(i)*1.0;
 const pts=[];for(let k=0;k<=8;k++){const a=Math.PI*k/8;pts.push({p:[15+1.1*Math.cos(a),50+.75*Math.sin(a)],nx:0,ny:-1});}
 const q=synFilter([{pts,cls:pts.map(()=>'cold'),diag:[]}],{nR,nC,la,lo,tw},{},{minLenKm:100}).records[0];assert(q.m.len_km<300&&q.m.len_after_km===q.m.len_km&&/not testable/.test(q.reasons[0]),JSON.stringify(q.reasons));
+// zones: synthetic west-east fronts in a theta_w profile that only depends on latitude (km north of 45N)
+{const {zoneAnalyse}=require('./zones.js');const sim=(prof,lines,dyn=1)=>{const nR=81,nC=121,la=i=>65-i*.5,lo=j=>j*.5,N=nR*nC,A={nR,nC,la,lo},y=i=>(la(i)-45)*111.2;for(const k of['tw','G','ABZ','TFP','tx','ty'])A[k]=new Float64Array(N);const X={LAPP:new Float64Array(N),ZETA:new Float64Array(N)};
+  for(let i=0;i<nR;i++)for(let j=0;j<nC;j++){const k=i*nC+j,d=(prof(y(i)+5)-prof(y(i)-5))/1e4;A.tw[k]=prof(y(i));A.ty[k]=d;A.G[k]=Math.abs(d)||1e-12;A.ABZ[k]=A.G[k]*1.1;A.TFP[k]=-2e-11;X.LAPP[k]=X.ZETA[k]=dyn?1e-10:-1e-10;}
+  const fr=lines.map(([km,x0,x1])=>{const pts=[];for(let x=x0;x<=x1;x+=.45)pts.push({p:[x,45+km/111.2],nx:0,ny:Math.sign(prof(km+20)-prof(km-20))});return{pts,cls:pts.map(()=>'cold'),len:(x1-x0)*78};});return zoneAnalyse(fr,A,X,{K1:-1.5e-11,K2:7.3e-6});};
+ const step=(c,w,h)=>y=>-h/2*Math.tanh((y-c)/w),sum=(...f)=>y=>290+f.reduce((a,g)=>a+g(y),0);let q;
+ q=sim(sum(step(0,150,14)),[[-150,10,45],[-40,14,30]]);assert(q.pairs[0].verdict==='duplicate'&&q.suppressed.join()==='f1',JSON.stringify(q.pairs[0]));               // one zone, short line beside a long one
+ q=sim(sum(step(0,150,14)),[[-150,10,45],[-40,38,55]]);assert(q.suppressed.length===0,'extends beyond its partner: must stay');
+ q=sim(sum(step(150,60,7),step(-150,60,7)),[[-210,10,45],[90,12,40]]);assert(q.pairs[0].verdict==='distinct'&&!q.suppressed.length&&q.zones.length===2,JSON.stringify(q.pairs[0]));  // two zones 300 km apart
+ q=sim(sum(step(80,40,6),y=>-step(-80,40,6)(y)),[[40,10,45],[-40,12,40]]);assert(q.pairs[0].verdict==='tongue'&&!q.suppressed.length,JSON.stringify(q.pairs[0]));               // narrow warm sector, 80 km between the fronts
+ q=sim(sum(step(0,150,14)),[[-150,10,45]],0);assert(q.fronts[0].role==='unsupported'&&q.suppressed.length===1);}
 console.log('selftest ok');
