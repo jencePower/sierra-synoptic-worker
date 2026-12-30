@@ -24,4 +24,16 @@ const q=synFilter([{pts,cls:pts.map(()=>'cold'),diag:[]}],{nR,nC,la,lo,tw},{},{m
  q=sim(sum(step(150,60,7),step(-150,60,7)),[[-210,10,45],[90,12,40]]);assert(q.pairs[0].verdict==='distinct'&&!q.suppressed.length&&q.zones.length===2,JSON.stringify(q.pairs[0]));  // two zones 300 km apart
  q=sim(sum(step(80,40,6),y=>-step(-80,40,6)(y)),[[40,10,45],[-40,12,40]]);assert(q.pairs[0].verdict==='tongue'&&!q.suppressed.length,JSON.stringify(q.pairs[0]));               // narrow warm sector, 80 km between the fronts
  q=sim(sum(step(0,150,14)),[[-150,10,45]],0);assert(q.fronts[0].role==='unsupported'&&q.suppressed.length===1);}
+// types: a west-east boundary, warm air to the south, moving with a uniform wind: every method must give its speed with the right sign
+{const T=require('./types.js');const fr=(h,c,v,w)=>{const nR=81,nC=81,la=i=>60-i*.5,lo=j=>j*.5,N=nR*nC,mk=()=>new Float64Array(N),A={nR,nC,la,lo,mx:new Float64Array(nR),my:111200,tw:mk(),G:mk(),tx:mk(),ty:mk(),U:mk(),V:mk()},f=y=>290-8*Math.tanh((y-c)/200);
+   for(let i=0;i<nR;i++){A.mx[i]=111200*Math.cos(la(i)*Math.PI/180);for(let j=0;j<nC;j++){const k=i*nC+j,y=(la(i)-40)*111.2;A.tw[k]=f(y);A.ty[k]=(f(y+1)-f(y-1))/2e3;A.G[k]=Math.abs(A.ty[k]);A.V[k]=v;}}
+   const pts=[];for(let x=8;x<=32;x+=.45)pts.push({p:[x,40+(c-150)/111.2],nx:0,ny:-1});if(w)pts.reverse();return{h,A,Ug:A.U,Vg:A.V,fronts:[{id:'f0',pts,cls:pts.map(()=>'stat')}]};};
+ const go=(v,rev)=>{const d=v*10.8,F=[0,1,2].map(i=>fr(3*i,1000+i*d,v,rev)),D=T.diagnose(F,1).pts[0],m=D[20];return{m,cls:T.classify(D,38).cls};};
+ for(const rev of[false,true]){let r=go(-8,rev);/* moving south, into the warm air: cold front */for(const k of['wind','geo','track','trend'])assert(Math.abs(r.m[k]-8)<.9,k+' '+r.m[k]);assert(r.m.dth<0&&r.m.adv<0&&Math.abs(r.m.dth-r.m.adv)<.3&&r.cls.every(c=>c==='cold'));
+  r=go(8,rev);for(const k of['wind','geo','track','trend'])assert(Math.abs(r.m[k]+8)<.9,k+' '+r.m[k]);assert(r.m.dth>0&&r.cls.every(c=>c==='warm'));r=go(1,rev);assert(r.cls.every(c=>c==='stat'));}
+ // two equally near candidates: no match
+ const F=[fr(0,1000,0),fr(3,1000,0)],b=F[1].fronts[0];F[1].fronts=[-90,100].map((q,i)=>({id:'g'+i,pts:b.pts.map(p=>({...p,p:[p.p[0],p.p[1]+q/111.2]})),cls:b.cls}));assert(T.matchFrames(F[0].fronts,F[1].fronts,3,T.TYPE_DEFAULTS)[0].every(x=>x.r==='ambiguous'));
+ // contradiction -> unclear; a 100 km flip in weak evidence is not drawn, a 500 km one is
+ const P=(n,g)=>Array.from({length:n},(_,i)=>g(i));assert(T.classify(P(30,()=>({track:9,trend:-9,geo:0})),35).cls.every(c=>c==='uncl'));
+ const q=n=>T.classify(P(60,i=>{const v=i>=30&&i<30+n?-4:6;return{track:v,trend:v,geo:v};}),35).cls.filter(c=>c==='warm').length;assert(q(3)===0&&q(15)>=11,q(3)+' '+q(15));}
 console.log('selftest ok');

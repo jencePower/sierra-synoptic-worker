@@ -6,7 +6,7 @@
 // Only where 850 hPa is above ground and the point is well inside the analysed area.
 const fs=require('fs'),path=require('path'),zlib=require('zlib'),OFD=require('./ofd_v31.js'),{synFilter}=require('./synfilter.js'),WPC=require('./wpc.js');
 const PRM={st:0.5,f:1,dA:0.5,sigma:Math.sqrt(1.55*1.55-0.5*0.5/12),K1:-1.5e-11,K2:7.3e-6,minLen:250,joinKm:170,clsThr:1.5,occl:false};
-const R_KM=[100,250],AREA={NAM:[-122,-68,27,51],NAT:[-58,4,31,61],EU:[-17,25,35,65]},DS=25;
+const R_KM=[50,100,150,250],AREA={NAM:[-122,-68,27,51],NAT:[-58,4,31,61],EU:[-17,25,35,65]},DS=25;
 const gcd=(a,b)=>OFD.gcd(a[0],a[1],b[0],b[1]);
 function samples(fr,ok){const out=[];for(const f of fr)for(let i=1;i<f.pts.length;i++){const a=f.pts[i-1],b=f.pts[i],d=gcd(a,b),n=Math.max(1,Math.round(d/DS));
   for(let k=0;k<n;k++){const t=(k+.5)/n,p=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];if(ok(p))out.push({p,w:d/n,type:f.cls?f.cls[t<.5?i-1:i]:f.type});}}return out;}
