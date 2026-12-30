@@ -4,12 +4,22 @@ ECMWF front data for Sierra Hotel. The website itself is not deployed from here.
 
 | Part | Files | Status |
 |---|---|---|
-| Live worker: one complete ECMWF run to checked front bundles on GitHub Pages | `run_pipeline.py`, `ifs_prepare.py`, `ifs_build.js`, `publish.js` | Schedule off until stage 1 |
+| Live worker: every complete 00 and 12 UTC ECMWF run to checked front bundles (branch `gh-pages`) | `run_pipeline.py`, `mirror.py`, `ifs_prepare.py`, `ifs_build.js`, `ifs_levels.py`, `publish.js` | Live (stage 1) |
+| Independent check of the feed: one run, one valid time, fronts reproduced | `verify_feed.js` | Runs after every publication |
 | Front engine, identical to the website's | `ofd_v31.js` | Do not edit |
 | Experimental display filter SYN-0.1 | `synfilter.js` | Thresholds not validated |
 | Fixed case library, saved on the branch `case-library` | `cases.json`, `build_library.py`, `mirror.py` | Stage 0 |
 | Scoring against forecasters' fronts | `wpc.js`, `score.js` | Stage 0 |
 | Checks | `selftest.js` (known answers), `regress.js` + `baseline.json` (exact reproduction) | Stage 0 |
+
+## Live feed
+`https://raw.githubusercontent.com/jencePower/sierra-synoptic-worker/gh-pages/ifs/latest.json`
+
+- Lists the run, every step file with size and SHA-256, one series file per region (what the website loads first) and the 925/700 hPa and surface level files.
+- Steps 0-144 h by 3 h, regions NAT, EU and NAM. The two newest runs are kept.
+- Native 0.25 deg fields, averaged 2x2 to 0.5 deg for the detector. No other model or resolution is ever used.
+- A run is published only when every step is downloaded, checked and verified. Otherwise the last good forecast stays.
+- GitHub's raw file host is fine for testing. Before a public launch, move the feed to GitHub Pages or another proper host.
 
 ## Case library
 **Actions → case-library → Run workflow** downloads every case in `cases.json` that is still missing, plus the matching NOAA WPC bulletins (US forecasters' fronts), and scores the `tune` cases. A push that changes the case list fetches the ECMWF fields only.

@@ -1,98 +1,131 @@
 #!/usr/bin/env python3
-"""Sierra Hotel - IFS SYNOPTIC worker (one complete ECMWF IFS run -> verified, atomically published front bundles).
+"""Sierra Hotel - live IFS worker: one complete ECMWF IFS run -> verified front bundles, published all at once.
 
-  python3 run_pipeline.py --out site/ifs                  # newest complete 00/12 UTC run, steps 0-144 h by 3
-  python3 run_pipeline.py --out site/ifs --grib-dir DIR    # offline: use already downloaded GRIBs (tests)
+  python3 run_pipeline.py --check --feed URL             # is there a newer complete 00/12 UTC run than the feed's? (writes need=true/false)
+  python3 run_pipeline.py --out site/ifs                 # newest complete 00/12 UTC run, steps 0-144 h by 3
+  python3 run_pipeline.py --out site/ifs --run 2026121600 --steps 60      # tests
 
-Reliability rules
-  * a run is only published when EVERY step of EVERY region downloaded, decoded, validated and built;
-    otherwise nothing changes and the previous complete run stays live (exit code != 0 -> CI marks it red)
-  * each GRIB is checked: expected messages, one dataDate/time (= the run), the right step, 1440x721 grid
-  * downloads retry with back-off; files are written to *.part and renamed only when complete
-  * latest.json is written last (tmp + rename) by publish.js and lists bytes + sha256 for every file
-  * retention: the newest KEEP complete runs are kept, older run folders are deleted
-  * no fallback to any other model, run or resolution
-"""
-import os, sys, json, time, shutil, argparse, subprocess, datetime
-HERE = os.path.dirname(os.path.abspath(__file__))
-STEPS = list(range(0, 145, 3)); REGIONS = ["NAT", "EU"]; KEEP = 2
+Rules
+  * native 0.25 deg fields only (1440x721), averaged 2x2 to 0.5 deg for the detector; no other model, run or resolution is ever used
+  * every GRIB message is checked: same run, same step, same valid time, right level, decodes, plausible values
+  * a run is published only when EVERY step of EVERY region is downloaded, checked, built and verified. Otherwise the program
+    stops with an error, the output folder stays as it was and the previous run remains the published forecast
+  * latest.json is written last (publish.js); the newest KEEP runs are kept"""
+import os, sys, json, time, shutil, argparse, subprocess, datetime, hashlib, urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+STEPS = list(range(0, 145, 3)); REGIONS = ["NAT", "EU", "NAM"]; KEEP = 2
 PL = ["t", "q", "u", "v", "gh"]; SFC = ["msl", "sp"]; CONST = ["z", "lsm"]
+W850 = [("pl", p, 850) for p in PL]; WSFC = [("sfc", p, None) for p in SFC]; WCONST = [("sfc", p, None) for p in CONST]
+WLEV = [("pl", p, l) for l in (925, 700) for p in PL + ["w"]] + [("pl", "w", 850)] + [("sfc", p, None) for p in ("2t", "2d", "10u", "10v")]
+SANE = {"t": (180, 330), "msl": (86000, 110000), "sp": (45000, 110000), "q": (-1e-3, .05), "u": (-150, 150), "v": (-150, 150), "gh": (-1500, 4000), "w": (-60, 60), "2t": (170, 340), "2d": (150, 320), "10u": (-100, 100), "10v": (-100, 100)}
 
 def log(*a): print(time.strftime("%H:%M:%S"), *a, flush=True)
+def output(**kw):
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f: f.writelines("%s=%s\n" % x for x in kw.items())
 
 def grib_check(path, want_params, run, step):
+    """used by build_library.py"""
     import eccodes as ec
     seen = set()
     with open(path, "rb") as f:
-        while True:
-            h = ec.codes_grib_new_from_file(f)
-            if h is None: break
-            try:
-                sn, d, t, st = ec.codes_get(h, "shortName"), ec.codes_get(h, "dataDate"), ec.codes_get(h, "dataTime"), ec.codes_get(h, "step")
-                ni, nj = ec.codes_get(h, "Ni"), ec.codes_get(h, "Nj")
-                if (ni, nj) != (1440, 721): raise ValueError("grid %sx%s" % (ni, nj))
-                if run and (d != int(run.strftime("%Y%m%d")) or t != run.hour * 100): raise ValueError("message from another run: %s %s" % (d, t))
-                if step is not None and st != step: raise ValueError("step %s != %s" % (st, step))
-                ec.codes_get_values(h)  # decodes: fails on truncated / corrupt data
-                seen.add(sn)
-            finally:
-                ec.codes_release(h)
+        while (h := ec.codes_grib_new_from_file(f)) is not None:
+            seen.add(check_message(h, run, step)["p"]); ec.codes_release(h)
     miss = set(want_params) - seen
     if miss: raise ValueError("missing %s in %s" % (sorted(miss), os.path.basename(path)))
 
-def fetch(client, kw, target, want, run, step, tries=4):
-    for a in range(tries):
+def check_message(h, run, step):
+    import eccodes as ec
+    g = lambda k: ec.codes_get(h, k); n = g("shortName"); d, t = g("dataDate"), g("dataTime")
+    if (g("Ni"), g("Nj")) != (1440, 721): raise ValueError("not the native 0.25 deg grid: %sx%s" % (g("Ni"), g("Nj")))
+    if g("centre") != "ecmf": raise ValueError("not from ECMWF: %s" % g("centre"))
+    if d != int(run.strftime("%Y%m%d")) or t != run.hour * 100: raise ValueError("%s from another run: %s %04d" % (n, d, t))
+    if int(g("step")) != step: raise ValueError("%s step %s != %s" % (n, g("step"), step))
+    v = run + datetime.timedelta(hours=step)
+    if g("validityDate") != int(v.strftime("%Y%m%d")) or g("validityTime") != v.hour * 100: raise ValueError("%s has another valid time" % n)
+    a = ec.codes_get_values(h); lo, hi = SANE.get(n, (-1e9, 1e9))   # decoding fails on truncated data
+    if not (a.min() >= lo and a.max() <= hi): raise ValueError("%s outside plausible range: %g..%g" % (n, a.min(), a.max()))
+    return dict(p=n, lv=g("level") if g("typeOfLevel") == "isobaricInhPa" else None)
+
+def get(run, step, wants, target):
+    """download, check and write; returns what every message says about itself"""
+    import eccodes as ec, mirror as MI
+    for a in range(3):   # a bad message is fetched again; _get already retries network errors
         try:
-            client.retrieve(**kw, target=target + ".part")
-            grib_check(target + ".part", want, run, step)
-            os.replace(target + ".part", target); return
+            prov = []; ms = MI.messages(run, step, wants)
+            for m, (lt, p, lv) in zip(ms, wants):
+                h = ec.codes_new_from_message(m)
+                try: c = check_message(h, run, step)
+                finally: ec.codes_release(h)
+                if (c["p"], c["lv"]) != (p, lv): raise ValueError("wanted %s %s, got %s" % (p, lv, c))
+                prov.append(dict(field=p + (str(lv) if lv else ""), sha256=hashlib.sha256(m).hexdigest()[:16]))
+            with open(target, "wb") as f: f.write(b"".join(ms))
+            return prov, sum(map(len, ms))
         except Exception as e:
-            log("retry", os.path.basename(target), a + 1, e); time.sleep(20 * (a + 1))
-    raise SystemExit("download failed after %d tries: %s" % (tries, target))
+            if a == 2: raise
+            log("again", os.path.basename(target), e); time.sleep(20)
+
+def newest(now=None):
+    """newest 00/12 UTC run whose LAST step is on a mirror"""
+    import mirror as MI
+    t = (now or datetime.datetime.now(datetime.timezone.utc)).replace(tzinfo=None, minute=0, second=0, microsecond=0); t = t.replace(hour=t.hour // 12 * 12)
+    for k in range(5):
+        r = t - datetime.timedelta(hours=12 * k)
+        if MI.exists(r, STEPS[-1]): return r
+    raise SystemExit("no complete 00/12 UTC run found on any mirror")
+def published(text):
+    try: return "".join(c for c in json.loads(text)["run"][:13] if c.isdigit())
+    except Exception: return ""
+
+def do_step(run, s, work, stage, constf):
+    import ifs_levels as LV
+    d = os.path.join(work, "s%03d" % s); os.makedirs(d, exist_ok=True); f = lambda n: os.path.join(d, n); t0 = time.time()
+    p1, b1 = get(run, s, W850, f("pl.grib2")); p2, b2 = get(run, s, WSFC, f("sfc.grib2")); p3, b3 = get(run, s, WLEV, f("lev.grib2")); t1 = time.time()
+    valid = run + datetime.timedelta(hours=s); iso = lambda t: t.strftime("%Y-%m-%dT%H:%MZ")
+    prov = dict(centre="ecmf", run=iso(run), step_h=s, valid=iso(valid), native_grid="1440x721 (0.25 deg)", checked="every GRIB message carries this run, step and valid time", messages=p1 + p2)
+    json.dump(prov, open(f("prov.json"), "w")); out = []; F = LV.read([f("pl.grib2"), f("sfc.grib2"), f("lev.grib2")])
+    for k in ("t850", "q850", "u850", "v850", "gh850"): F.pop(k)   # already in the bundle
+    for R in REGIONS:
+        r = subprocess.run([sys.executable, os.path.join(HERE, "ifs_prepare.py"), f("pl.grib2"), f("sfc.grib2"), constf, R, f("prep")], capture_output=True, text=True)
+        if r.returncode: raise RuntimeError("prepare %s f%03d: %s" % (R, s, r.stderr[-400:]))
+        r = subprocess.run(["node", os.path.join(HERE, "ifs_build.js"), f("prep"), stage, "--prov", f("prov.json")], capture_output=True, text=True)
+        if r.returncode: raise RuntimeError("build %s f%03d: %s" % (R, s, r.stderr[-400:]))
+        i = json.loads(r.stdout.strip().splitlines()[-1]); out.append((R, i["counts"]["accepted"]))
+        LV.write(F, R, dict(kind="sierra-ifs-levels", run=iso(run), step_h=s, valid=iso(valid), source="ECMWF IFS open data, CC BY 4.0"), os.path.join(stage, os.path.dirname(i["file"]), "%s_f%03d.lev.gz" % (R, s)))
+    shutil.rmtree(d); return s, b1 + b2 + b3, t1 - t0, time.time() - t1, out
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); ap.add_argument("--grib-dir"); ap.add_argument("--work", default="work")
-    ap.add_argument("--source", default=os.environ.get("ECMWF_SOURCE", "ecmwf")); ap.add_argument("--steps", default=None)
-    o = ap.parse_args(); os.makedirs(o.out, exist_ok=True); os.makedirs(o.work, exist_ok=True)
-    steps = [int(s) for s in o.steps.split(",")] if o.steps else STEPS
-    if o.grib_dir:
-        run = None; gdir = o.grib_dir
-    else:
-        from ecmwf.opendata import Client
-        c = Client(source=o.source, resol="0p25")
-        run = c.latest(stream="oper", type="fc", step=max(steps), param="msl")   # newest run whose LAST step exists
-        if run.hour not in (0, 12): raise SystemExit("latest complete run is %s - only 00/12 UTC are used" % run)
-        runid = run.strftime("%Y%m%d%H")
+    ap = argparse.ArgumentParser(); ap.add_argument("--out"); ap.add_argument("--work", default="work"); ap.add_argument("--check", action="store_true"); ap.add_argument("--feed", default="")
+    ap.add_argument("--run"); ap.add_argument("--steps"); ap.add_argument("--frozen", action="store_true"); ap.add_argument("--jobs", type=int, default=5); ap.add_argument("--force", action="store_true")
+    o = ap.parse_args(); t0 = time.time(); steps = [int(s) for s in o.steps.split(",")] if o.steps else STEPS
+    run = datetime.datetime.strptime(o.run, "%Y%m%d%H") if o.run else newest(); rid = run.strftime("%Y%m%d%H")
+    if o.check:
         try:
-            man = json.load(open(os.path.join(o.out, "latest.json")))
-            if man.get("run", "").startswith(run.strftime("%Y-%m-%dT%H")): log("run", runid, "already published"); return
-        except FileNotFoundError: pass
-        gdir = os.path.join(o.work, runid); os.makedirs(gdir, exist_ok=True)
-        kw = dict(date=run.strftime("%Y%m%d"), time=run.hour, stream="oper", type="fc")
-        fetch(c, dict(kw, step=0, levtype="sfc", param=CONST), os.path.join(gdir, "const.grib2"), CONST, run, 0)
-        for s in steps:
-            fetch(c, dict(kw, step=s, levtype="pl", levelist=850, param=PL), os.path.join(gdir, "pl_f%03d.grib2" % s), PL, run, s)
-            fetch(c, dict(kw, step=s, levtype="sfc", param=SFC), os.path.join(gdir, "sfc_f%03d.grib2" % s), SFC, run, s)
-        log("downloaded", runid, sum(os.path.getsize(os.path.join(gdir, f)) for f in os.listdir(gdir)) // 1e6, "MB")
-    stage = os.path.join(o.work, "stage"); shutil.rmtree(stage, ignore_errors=True); os.makedirs(stage)
-    built_run = None
-    for s in steps:
-        pl, sf = os.path.join(gdir, "pl_f%03d.grib2" % s), os.path.join(gdir, "sfc_f%03d.grib2" % s)
-        if not (os.path.exists(pl) and os.path.exists(sf)): raise SystemExit("step %d missing - run not published" % s)
-        if o.grib_dir: grib_check(pl, PL, None, s); grib_check(sf, SFC, None, s)
-        for R in REGIONS:
-            prep = os.path.join(o.work, "prep_%s.json" % R)
-            subprocess.run([sys.executable, os.path.join(HERE, "ifs_prepare.py"), pl, sf, os.path.join(gdir, "const.grib2"), R, prep], check=True, capture_output=True)
-            r = subprocess.run(["node", os.path.join(HERE, "ifs_build.js"), prep, stage] + (["--frozen"] if o.grib_dir else []), check=True, capture_output=True, text=True)
-            info = json.loads(r.stdout.strip().splitlines()[-1]); built_run = info["file"].split("/")[0]; log("built", info["file"], info["bytes"], "B", info["counts"])
-    # move the complete run into the published tree, then publish the manifest atomically
-    dst = os.path.join(o.out, built_run); tmp = dst + ".incoming"
-    shutil.rmtree(tmp, ignore_errors=True); shutil.copytree(os.path.join(stage, built_run), tmp); shutil.rmtree(dst, ignore_errors=True); os.replace(tmp, dst)
-    subprocess.run(["node", os.path.join(HERE, "publish.js"), o.out, built_run] + (["--frozen"] if o.grib_dir else []), check=True, capture_output=True)
-    runs = sorted(d for d in os.listdir(o.out) if d.isdigit() and len(d) == 10)
-    for old in runs[:-KEEP]: shutil.rmtree(os.path.join(o.out, old)); log("retention: removed", old)
-    log("published", built_run, "steps", len(steps), "regions", REGIONS)
-    if os.environ.get("GITHUB_OUTPUT"):
-        with open(os.environ["GITHUB_OUTPUT"], "a") as f: f.write("published=true\nrun=%s\n" % built_run)
-
+            with urllib.request.urlopen(o.feed + "?t=%d" % time.time(), timeout=30) as r: have = published(r.read())
+        except Exception as e: have = ""; log("feed not readable:", e)
+        need = o.force or rid > have; log("newest complete run", rid, "| published", have or "none", "| build:", need); output(need=str(bool(need)).lower(), run=rid); return
+    os.makedirs(o.out, exist_ok=True); shutil.rmtree(o.work, ignore_errors=True); stage = os.path.join(o.work, "stage"); os.makedirs(stage)
+    lj = os.path.join(o.out, "latest.json"); have = published(open(lj).read()) if os.path.exists(lj) else ""
+    if have >= rid and not o.force: log("run", rid, "already published"); return
+    log("run", rid, "steps", len(steps), "regions", REGIONS)
+    constf = os.path.join(o.work, "const.grib2"); _, nb = get(run, 0, WCONST, constf); dl = bl = 0; X = ThreadPoolExecutor(o.jobs)
+    try:
+        for fu in as_completed([X.submit(do_step, run, s, o.work, stage, constf) for s in steps]):
+            s, b, a, c, info = fu.result(); nb += b; dl += a; bl += c; log("f%03d ok" % s, "download %.0fs build %.0fs" % (a, c), info)
+    except BaseException as e:
+        X.shutdown(wait=False, cancel_futures=True); log("RUN NOT PUBLISHED:", e); log("published forecast stays", have or "none"); sys.stdout.flush(); os._exit(1)
+    t1 = time.time(); stats = dict(started=datetime.datetime.fromtimestamp(t0, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), download_build_s=round(t1 - t0), download_thread_s=round(dl), build_thread_s=round(bl), downloaded_bytes=nb, jobs=o.jobs)
+    json.dump(stats, open(os.path.join(o.work, "stats.json"), "w")); fz = ["--frozen"] if o.frozen else []
+    chk = lambda a: subprocess.run(["node"] + a, cwd=HERE, check=True)
+    # build the whole new publication next to the old one, verify it, then swap
+    new = o.out.rstrip("/") + ".new"; shutil.rmtree(new, ignore_errors=True); os.makedirs(new)
+    old = sorted(d for d in os.listdir(o.out) if d.isdigit() and len(d) == 10 and d != rid)
+    for d in old[len(old) - KEEP + 1:]: shutil.copytree(os.path.join(o.out, d), os.path.join(new, d))
+    shutil.move(os.path.join(stage, rid), os.path.join(new, rid)); W = os.path.abspath
+    chk(["publish.js", W(new), rid, "--stats", W(os.path.join(o.work, "stats.json")), "--expect", "%d" % len(steps), "--regions", ",".join(REGIONS)] + fz)
+    chk(["verify_feed.js", W(new)] + (["--expect-run", rid]))
+    bak = o.out.rstrip("/") + ".old"; shutil.rmtree(bak, ignore_errors=True); os.replace(o.out, bak); os.replace(new, o.out); shutil.rmtree(bak)
+    size = sum(os.path.getsize(os.path.join(p, f)) for p, _, fs in os.walk(o.out) for f in fs)
+    log("ready", rid, "| downloaded %.0f MB | feed folder %.0f MB | total %.0f s" % (nb / 1e6, size / 1e6, time.time() - t0)); output(published="true", run=rid)
 if __name__ == "__main__": main()

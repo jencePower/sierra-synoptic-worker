@@ -18,6 +18,23 @@ def _get(path, rng=None, tries=8):
             err = "%s: %s" % (base.split("/")[2], e)
             if a >= len(BASES) - 1: time.sleep(min(20, WAIT * (a + 1)))
     raise IOError("%s failed after %d tries (%s)" % (path, tries, err))
+def path(run, step): return "/%s/%02dz/ifs/0p25/oper/%s0000-%dh-oper-fc" % (run.strftime("%Y%m%d"), run.hour, run.strftime("%Y%m%d%H"), step)
+def exists(run, step):
+    """is the index of this step on any mirror?"""
+    for b in BASES:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(b + path(run, step) + ".index", method="HEAD"), timeout=30) as r:
+                if r.status == 200: return True
+        except Exception: pass
+    return False
+def messages(run, step, wants):
+    """[(levtype, param, level or None)] -> list of GRIB messages (bytes), in that order; raises if one is not in the index"""
+    p = path(run, step); ix = {}
+    for l in _get(p + ".index").decode().splitlines():
+        if l.strip(): m = json.loads(l); ix[(m.get("levtype"), m.get("param"), str(m["levelist"]) if m.get("levtype") == "pl" else None)] = m
+    ks = [(a, b, None if c is None else str(c)) for a, b, c in wants]; miss = [k for k in ks if k not in ix]
+    if miss: raise ValueError("not in the index of %s: %s" % (p, miss))
+    return [_get(p + ".grib2", (ix[k]["_offset"], ix[k]["_offset"] + ix[k]["_length"] - 1)) for k in ks]
 def fields(run, step, levtype, params, target, level=None):
     """write the wanted messages of one run/step to target; raises if any is missing from the index"""
     p = "/%s/%02dz/ifs/0p25/oper/%s0000-%dh-oper-fc" % (run.strftime("%Y%m%d"), run.hour, run.strftime("%Y%m%d%H"), step)

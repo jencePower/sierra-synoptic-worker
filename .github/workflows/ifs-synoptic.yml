@@ -1,38 +1,49 @@
-# Sierra Hotel - IFS SYNOPTIC worker on GitHub Actions, published to GitHub Pages (branch gh-pages).
-# Tries every hour in the windows after the 00 and 12 UTC runs; does nothing (about 1 min) when the newest
-# complete run is already live. A failed or incomplete run never replaces the live data.
+# Live IFS feed for Sierra Hotel -> branch gh-pages, folder ifs/ (one commit, no history growth).
+# Looks every hour in the windows after the 00 and 12 UTC runs and stops within seconds when the newest complete run is
+# already published. A failed or incomplete run changes nothing: the last good forecast stays online.
 name: ifs-synoptic
 on:
-  # Live schedule: switched on in stage 1.
-  # schedule:
-  #   - cron: "17 6-11 * * *"
-  #   - cron: "17 18-23 * * *"
+  schedule:
+    - cron: "17 6-12 * * *"
+    - cron: "17 18-23 * * *"
+  push:
+    branches: [main]
+    paths: [run_pipeline.py, ifs_build.js, ifs_levels.py, publish.js, .github/workflows/ifs-synoptic.yml]
   workflow_dispatch: {}
 concurrency: { group: ifs-synoptic, cancel-in-progress: false }
 permissions: { contents: write }
+env:
+  FEED: https://raw.githubusercontent.com/${{ github.repository }}/gh-pages/ifs
 jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Current publication (keeps the last complete run)
-        uses: actions/checkout@v4
-        with: { ref: gh-pages, path: site }
-        continue-on-error: true
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - id: check
+        run: python3 run_pipeline.py --check --feed "$FEED/latest.json" ${{ github.event_name != 'schedule' && '--force' || '' }}
+      - name: Current publication (keeps the last complete runs)
+        if: steps.check.outputs.need == 'true'
+        run: git clone -q --depth 1 --branch gh-pages "https://github.com/${{ github.repository }}.git" site || mkdir -p site; rm -rf site/.git
       - uses: actions/setup-node@v4
+        if: steps.check.outputs.need == 'true'
         with: { node-version: "20" }
-      - run: pip install ecmwf-opendata eccodes cfgrib xarray numpy
+      - if: steps.check.outputs.need == 'true'
+        run: pip install -q eccodes cfgrib xarray numpy
       - id: build
-        run: mkdir -p site/ifs && rm -rf site/.git && python3 run_pipeline.py --out site/ifs --work work
-      - name: Publish (single commit, no history growth)
+        if: steps.check.outputs.need == 'true'
+        run: mkdir -p site/ifs && python3 run_pipeline.py --out site/ifs --work work --run ${{ steps.check.outputs.run }} ${{ github.event_name != 'schedule' && '--force' || '' }}
+      - name: Publish (all files in one step)
+        id: pub
         if: steps.build.outputs.published == 'true'
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./site
-          force_orphan: true
-          enable_jekyll: false
-          commit_message: "IFS run ${{ steps.build.outputs.run }}"
+        run: |
+          cd site && touch .nojekyll && git init -q -b gh-pages
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "IFS run ${{ steps.build.outputs.run }}"
+          for i in 1 2 3; do git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages && break; [ $i = 3 ] && exit 1; sleep 20; done
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Verify what is really online
+        if: steps.build.outputs.published == 'true'
+        run: node verify_feed.js "https://raw.githubusercontent.com/${{ github.repository }}/${{ steps.pub.outputs.sha }}/ifs" --expect-run ${{ steps.build.outputs.run }} --sample 7

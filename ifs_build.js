@@ -4,6 +4,7 @@
 // documented display filter (synfilter.js), which only accepts / rejects / trims hooks and records why.
 const OFD=require('./ofd_v31.js'),{synFilter}=require('./synfilter.js'),fs=require('fs'),path=require('path'),crypto=require('crypto');
 const P=JSON.parse(fs.readFileSync(process.argv[2])),OUTDIR=process.argv[3]||'.';
+const pi=process.argv.indexOf('--prov'),PROV=pi>0?JSON.parse(fs.readFileSync(process.argv[pi+1])):null;
 const D=P.domain,M=P.meta,ana=P.ana;
 const PRM={st:0.5,f:1,dA:0.5,sigma:Math.sqrt(1.55*1.55-0.5*0.5/12),K1:-1.5e-11,K2:7.3e-6,minLen:250,joinKm:170,clsThr:1.5,occl:false};
 // Detector inputs are quantised once (T,U,V 0.01; RH 0.1) and the analysis runs on exactly these values, so the bundle's
@@ -50,6 +51,7 @@ const bundle={schema:1,complete:true,kind:'sierra-synoptic-ifs',
   products:{raw:rawProduct(RA),syn,synGeo,rej,legacy},
   diag:{about:'exact OFD inputs of this bundle (analysis grid): decode int16 / scale; run OFD.analyse with meta.engine_params',lat:ana.lat,lon:ana.lon,scale:DQ,enc:'int16le-base64',missing:-32768,
     vars:Object.fromEntries(Object.keys(DQ).map(k=>[k,d16(ana[k],DQ[k])]))}};
+if(PROV){if(PROV.run!==bundle.meta.init||PROV.valid!==bundle.meta.valid||PROV.step_h!==bundle.meta.step_h)throw new Error('fields and provenance disagree: '+JSON.stringify([PROV.run,PROV.valid,bundle.meta.init,bundle.meta.valid]));bundle.meta.provenance=PROV;}
 const run_id=M.init.replace(/[-:T]/g,'').slice(0,10),fname=`${P.region}_f${String(M.step_h).padStart(3,'0')}.json`,dir=path.join(OUTDIR,run_id);fs.mkdirSync(dir,{recursive:true});
 const body=JSON.stringify(bundle);fs.writeFileSync(path.join(dir,fname),body);
 console.log(JSON.stringify({file:path.join(run_id,fname),bytes:body.length,sha256:crypto.createHash('sha256').update(body).digest('hex'),valid:bundle.meta.valid,step_h:M.step_h,counts:bundle.meta.counts,wind:bundle.meta.wind_agreement}));

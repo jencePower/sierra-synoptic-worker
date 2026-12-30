@@ -1,11 +1,19 @@
-// Atomic publication: verify every step file of a run, then (and only then) replace latest.json.
-// usage: node publish.js pubdir RUNID [--frozen]
-const fs=require('fs'),path=require('path'),crypto=require('crypto');const [pub,run]=process.argv.slice(2),frozen=process.argv.includes('--frozen');
-const dir=path.join(pub,run),regions={};let init=null;
+// Checks every step file of a run, writes one series file per region (what the website loads first) and, last of all, latest.json.
+// usage: node publish.js pubdir RUNID [--frozen] [--stats f.json] [--expect 49] [--regions NAT,EU,NAM]
+const fs=require('fs'),path=require('path'),crypto=require('crypto');const av=process.argv.slice(2),[pub,run]=av,frozen=av.includes('--frozen'),opt=k=>{const i=av.indexOf('--'+k);return i<0?null:av[i+1];};
+const dir=path.join(pub,run),regions={},ser={};let init=null;const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 for(const f of fs.readdirSync(dir).filter(f=>/^[A-Z]+_f\d{3}\.json$/.test(f)).sort()){const body=fs.readFileSync(path.join(dir,f),'utf8');let b;try{b=JSON.parse(body);}catch(e){throw new Error('corrupt '+f);}
-  if(b.schema!==1||b.complete!==true||!b.grid||!b.products)throw new Error('incomplete '+f);if(init&&b.meta.init!==init)throw new Error('mixed runs in '+run);init=b.meta.init;
-  const R=b.meta.region;(regions[R]=regions[R]||{steps:[]}).steps.push({step_h:b.meta.step_h,valid:b.meta.valid,file:run+'/'+f,bytes:Buffer.byteLength(body),sha256:crypto.createHash('sha256').update(body).digest('hex')});}
-if(!Object.keys(regions).length)throw new Error('no step files');
-const man={schema:1,kind:'sierra-synoptic-ifs-manifest',model:'ECMWF IFS HRES (open data, CC-BY-4.0)',run:init,complete:true,frozen,published:new Date().toISOString(),regions};
+  const m=b.meta;if(b.schema!==1||b.complete!==true||!b.grid||!b.products)throw new Error('incomplete '+f);if(init&&m.init!==init)throw new Error('mixed runs in '+run);init=m.init;
+  if(init.replace(/\D/g,'').slice(0,10)!==run)throw new Error(f+' is from run '+init);if(Date.parse(m.valid)!==Date.parse(m.init)+m.step_h*36e5)throw new Error('valid time of '+f);
+  const R=m.region,e={step_h:m.step_h,valid:m.valid,file:run+'/'+f,bytes:Buffer.byteLength(body),sha256:sha(body)},lf=f.replace('.json','.lev.gz');
+  if(fs.existsSync(path.join(dir,lf))){const l=fs.readFileSync(path.join(dir,lf));e.levels={file:run+'/'+lf,bytes:l.length,sha256:sha(l)};}
+  (regions[R]=regions[R]||{steps:[]}).steps.push(e);
+  const S=ser[R]=ser[R]||{schema:1,kind:'sierra-synoptic-ifs-series',complete:true,run:init,region:R,about:'display fields and SYNOPTIC fronts of all steps of one run; everything else is in the step files',lats:b.grid.lats,lons:b.grid.lons,elev:b.grid.elev,steps:[]};
+  if(JSON.stringify([S.lats,S.lons])!==JSON.stringify([b.grid.lats,b.grid.lons]))throw new Error('grid changes in '+f);
+  const {provenance,engine_params,filter_params,...mm}=m;S.steps.push({meta:mm,time:b.grid.time[0],vars:b.grid.vars,syn:b.products.syn.map(({syn,...l})=>l)});}
+const want=opt('regions')?opt('regions').split(','):Object.keys(regions),n=+opt('expect')||0;if(!want.length)throw new Error('no step files');
+for(const R of want)if(!regions[R]||(n&&regions[R].steps.length!==n))throw new Error('region '+R+' has '+(regions[R]?regions[R].steps.length:0)+' of '+n+' steps');
+for(const R in ser){const b=JSON.stringify(ser[R]),f=R+'_series.json';fs.writeFileSync(path.join(dir,f),b);regions[R].series={file:run+'/'+f,bytes:Buffer.byteLength(b),sha256:sha(b)};}
+const man={schema:1,kind:'sierra-synoptic-ifs-manifest',model:'ECMWF IFS HRES (open data, CC-BY-4.0)',run:init,complete:true,frozen,published:new Date().toISOString(),stats:opt('stats')?JSON.parse(fs.readFileSync(opt('stats'))):undefined,regions};
 const tmp=path.join(pub,'.latest.json.tmp');fs.writeFileSync(tmp,JSON.stringify(man,null,1));fs.renameSync(tmp,path.join(pub,'latest.json'));
-console.log(JSON.stringify(man,null,1));
+console.log('manifest',init,Object.entries(regions).map(([k,v])=>k+' '+v.steps.length+' steps, series '+(v.series.bytes/1e6).toFixed(1)+' MB').join(' | '));
