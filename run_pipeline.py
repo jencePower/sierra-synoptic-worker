@@ -114,7 +114,7 @@ def main():
         for fu in as_completed([X.submit(do_step, run, s, o.work, stage, constf) for s in steps]):
             s, b, a, c, info = fu.result(); nb += b; dl += a; bl += c; log("f%03d ok" % s, "download %.0fs build %.0fs" % (a, c), info)
     except BaseException as e:
-        X.shutdown(wait=False, cancel_futures=True); log("RUN NOT PUBLISHED:", e); log("published forecast stays", have or "none"); sys.stdout.flush(); os._exit(1)
+        X.shutdown(wait=False, cancel_futures=True); log("RUN NOT PUBLISHED:", e); print("::error::Run %s not published, %s stays online. %s: %s" % (rid, have or "nothing", type(e).__name__, str(e).replace("\n", " ")[-700:])); log("published forecast stays", have or "none"); sys.stdout.flush(); os._exit(1)
     t1 = time.time(); stats = dict(started=datetime.datetime.fromtimestamp(t0, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), download_build_s=round(t1 - t0), download_thread_s=round(dl), build_thread_s=round(bl), downloaded_bytes=nb, jobs=o.jobs)
     json.dump(stats, open(os.path.join(o.work, "stats.json"), "w")); fz = ["--frozen"] if o.frozen else []
     chk = lambda a: subprocess.run(["node"] + a, cwd=HERE, check=True)
@@ -128,4 +128,8 @@ def main():
     bak = o.out.rstrip("/") + ".old"; shutil.rmtree(bak, ignore_errors=True); os.replace(o.out, bak); os.replace(new, o.out); shutil.rmtree(bak)
     size = sum(os.path.getsize(os.path.join(p, f)) for p, _, fs in os.walk(o.out) for f in fs)
     log("ready", rid, "| downloaded %.0f MB | feed folder %.0f MB | total %.0f s" % (nb / 1e6, size / 1e6, time.time() - t0)); output(published="true", run=rid)
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    try: main()
+    except (Exception, SystemExit) as e:
+        if isinstance(e, SystemExit) and not e.code: raise
+        print("::error::" + (type(e).__name__ + ": " + str(e)).replace("\n", " ")[-900:], flush=True); raise

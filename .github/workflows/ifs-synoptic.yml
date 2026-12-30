@@ -31,7 +31,7 @@ jobs:
         if: steps.check.outputs.need == 'true'
         with: { node-version: "20" }
       - if: steps.check.outputs.need == 'true'
-        run: pip install -q eccodes cfgrib xarray numpy
+        run: pip install -q eccodes cfgrib xarray numpy contourpy
       - id: build
         if: steps.check.outputs.need == 'true'
         run: mkdir -p site/ifs && python3 run_pipeline.py --out site/ifs --work work --run ${{ steps.check.outputs.run }} ${{ github.event_name != 'schedule' && '--force' || '' }}
