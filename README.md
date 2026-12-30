@@ -39,4 +39,4 @@ ECMWF front data for Sierra Hotel. The website itself is not deployed from here.
 - The engine finds 850 hPa fronts and forecasters draw surface fronts, so some offset is expected.
 - European charts go in `<case>/chart_EU.json` or `chart_NAT.json`; the format is at the top of `score.js`.
 
-More detail: `docs/synoptic-engine-3.1.md`, `docs/zones-stage2.md`. Data © ECMWF, CC BY 4.0.
+More detail: `docs/synoptic-engine-3.1.md`, `docs/zones-stage2.md`, `docs/types-stage3.md`. Data © ECMWF, CC BY 4.0.
