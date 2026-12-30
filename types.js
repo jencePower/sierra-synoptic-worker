@@ -37,7 +37,7 @@ function diagnose(frames,k,opt){const o=Object.assign({},TYPE_DEFAULTS,opt||{}),
   const MP=prev&&matchFrames(fr.fronts,prev.fronts,fr.h-prev.h,o),MN=next&&matchFrames(fr.fronts,next.fronts,next.h-fr.h,o);
   const out=fr.fronts.map((f,i)=>f.pts.map((q,n)=>{const gx=s(gG[0],q.p),gy=s(gG[1],q.p),g=hyp(gx,gy)||NaN,G=s(A.G,q.p),u=s(A.U,q.p),v=s(A.V,q.p),ug=s(fr.Ug,q.p),vg=s(fr.Vg,q.p),t=s(fl.T,q.p),tx=s(A.tx,q.p),ty=s(A.ty,q.p),adv=-(u*tx+v*ty);
     const a=MP&&MP[i][n],b=MN&&MN[i][n],da=a&&a.j!=null?a.s:null,db=b&&b.j!=null?b.s:null;let track=NaN,how=null;if(da!=null&&db!=null){track=(db-da)*1e3/((next.h-prev.h)*3600);how="both";}else if(db!=null){track=db*1e3/((next.h-fr.h)*3600);how="next";}else if(da!=null){track=-da*1e3/((fr.h-prev.h)*3600);how="prev";}
-    return{wind:-(u*gx+v*gy)/g,windN:u*q.nx+v*q.ny,geo:-(ug*gx+vg*gy)/g,geoN:ug*q.nx+vg*q.ny,track,how,why:track===track?null:(b&&b.r)||(a&&a.r)||"no neighbouring time",trend:-t/G,adv:adv*108e2,dth:t*108e2,F:s(fl.F,q.p)*1e5*108e2,bend:Math.abs(Math.atan2(gx*q.ny-gy*q.nx,-(gx*q.nx+gy*q.ny)))/D2R};}));
+    return{b3:da!=null?-da*1e3/((fr.h-prev.h)*3600):NaN,f3:db!=null?db*1e3/((next.h-fr.h)*3600):NaN,wind:-(u*gx+v*gy)/g,windN:u*q.nx+v*q.ny,geo:-(ug*gx+vg*gy)/g,geoN:ug*q.nx+vg*q.ny,track,how,why:track===track?null:(b&&b.r)||(a&&a.r)||"no neighbouring time",trend:-t/G,adv:adv*108e2,dth:t*108e2,F:s(fl.F,q.p)*1e5*108e2,bend:Math.abs(Math.atan2(gx*q.ny-gy*q.nx,-(gx*q.nx+gy*q.ny)))/D2R};}));
   return{pts:out,back:MP,fwd:MN};}
 /* ---- combined type: the sequence of types along the front that contradicts the diagnostics least.
    At each point a type costs how far each speed lies outside its range (cold c > thr, stationary |c| <= thr, warm c < -thr), in units of sig,
@@ -53,4 +53,14 @@ function classify(P,ds,opt){const o=Object.assign({},CLASS_DEFAULTS,opt||{}),K=O
   const B=[],J=C.length?[C[0].map(x=>x*ds)]:[];for(let i=1;i<n;i++){const p=J[i-1],b=[],r=[];let mn=0;for(let s=1;s<4;s++)if(p[s]<p[mn])mn=s;for(let s=0;s<4;s++){const stay=p[s],go=p[mn]+o.change;if(stay<=go){r.push(stay+C[i][s]*ds);b.push(s);}else{r.push(go+C[i][s]*ds);b.push(mn);}}J.push(r);B.push(b);}
   let s=0;for(let q=1;q<4;q++)if(J[n-1][q]<J[n-1][s])s=q;const cls=new Array(n);for(let i=n-1;i>=0;i--){cls[i]=s;if(i)s=B[i-1][s];}
   return{cls:cls.map(q=>ST[q]),speed:sp,cost:C.map((c,i)=>c[cls[i]]),V,why:cls.map((q,i)=>{const t=K.map(k=>{const v=V[k][i];return v===v?(v>o.thr?"cold":v<-o.thr?"warm":"stat"):null;}).filter(Boolean),d=new Set(t);return{agree:t.filter(x=>x===ST[q]).length,of:t.length,conflict:d.has("cold")&&d.has("warm")};})};}
-module.exports={classify,CLASS_DEFAULTS,gauss,diagnose,matchFrames,links,TYPE_DEFAULTS,sampler,km};
+/* ---- TRACK-LED (TYPE-0.2): the tracked speed leads. Its own error is known at every point: half the difference between the speeds of the
+   last and the next 3 hours (not below s0; s1 when only one side was matched). The support, mean of theta_w trend and geostrophic speed,
+   differs from a well-determined track by sup m/s. Both are weighted by 1/error^2, so a steady track hardly listens to the support and a jumpy
+   one (split, merger, reorganising gradient) does. Without a track the support stands alone ("fallback"). Where track and trend, or track and
+   geostrophic wind, say cold against warm the type stays unclear. s0, s1, sup are measured on the development set, not tuned on scores. */
+const TRACK_DEFAULTS={thr:2.57,s0:.8,s1:2,sup:1.9,sig:2.5,change:150,unclear:.55,win:200};
+function classifyTrack(P,ds,opt){const o=Object.assign({},TRACK_DEFAULTS,opt||{}),ok=v=>v===v&&v!=null,n=P.length;
+  const V=P.map(p=>{const q=[p.trend,p.geo].filter(ok),s=q.length?q.reduce((a,b)=>a+b,0)/q.length:NaN;if(!ok(p.track))return{v:s,e:ok(s)?Math.hypot(o.sup,o.s1):NaN,src:ok(s)?'f':'-'};const e=ok(p.b3)&&ok(p.f3)?Math.max(o.s0,Math.abs(p.b3-p.f3)/2):o.s1;if(!ok(s))return{v:p.track,e,src:'t'};const a=e*e/(e*e+o.sup*o.sup);return{v:p.track+(s-p.track)*a,e:e*o.sup/Math.hypot(e,o.sup),src:'t'};});
+  const c=classify(V.map(x=>({v:x.v})),ds,{thr:o.thr,sig:o.sig,change:o.change,unclear:o.unclear,win:o.win,w:{v:1}}),g=k=>gauss(P.map(p=>p[k]),ds,o.win),tr=g('track'),td=g('trend'),ge=g('geo'),opp=(a,b)=>a>o.thr&&b<-o.thr||a<-o.thr&&b>o.thr;
+  const con=P.map((p,i)=>ok(p.track)&&(opp(tr[i],td[i])||opp(tr[i],ge[i])));return{cls:c.cls.map((x,i)=>con[i]||V[i].src==='-'?'uncl':x),speed:c.speed,err:V.map(x=>x.e),src:V.map((x,i)=>con[i]?'x':x.src)};}
+module.exports={classifyTrack,TRACK_DEFAULTS,classify,CLASS_DEFAULTS,gauss,diagnose,matchFrames,links,TYPE_DEFAULTS,sampler,km};

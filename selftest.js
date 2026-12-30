@@ -36,4 +36,10 @@ const q=synFilter([{pts,cls:pts.map(()=>'cold'),diag:[]}],{nR,nC,la,lo,tw},{},{m
  // contradiction -> unclear; a 100 km flip in weak evidence is not drawn, a 500 km one is
  const P=(n,g)=>Array.from({length:n},(_,i)=>g(i));assert(T.classify(P(30,()=>({track:9,trend:-9,geo:0})),35).cls.every(c=>c==='uncl'));
  const q=n=>T.classify(P(60,i=>{const v=i>=30&&i<30+n?-4:6;return{track:v,trend:v,geo:v};}),35).cls.filter(c=>c==='warm').length;assert(q(3)===0&&q(15)>=11,q(3)+' '+q(15));}
+{const T=require('./types.js'),P=(n,g)=>Array.from({length:n},(_,i)=>g(i)),c=q=>new Set(T.classifyTrack(q,35).cls);
+ assert.deepEqual([...c(P(30,()=>({track:6,b3:6,f3:6,trend:0,geo:0})))],['cold']);          // steady track leads
+ assert.deepEqual([...c(P(30,()=>({track:1,b3:-9,f3:11,trend:-6,geo:-6})))],['warm']);      // jumpy track listens to the support
+ assert.deepEqual([...c(P(30,()=>({track:NaN,b3:NaN,f3:NaN,trend:-6,geo:-5})))],['warm']);  // fallback
+ assert.deepEqual([...c(P(30,()=>({track:6,b3:6,f3:6,trend:-5,geo:0})))],['uncl']);         // contradiction
+ assert.deepEqual([...c(P(30,()=>({track:NaN,trend:NaN,geo:NaN})))],['uncl']);}
 console.log('selftest ok');
