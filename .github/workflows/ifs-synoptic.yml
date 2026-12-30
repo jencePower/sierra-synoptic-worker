@@ -4,11 +4,11 @@
 name: ifs-synoptic
 on:
   schedule:
-    - cron: "17 6-12 * * *"
-    - cron: "17 18-23 * * *"
+    - cron: "23,53 6-12 * * *"
+    - cron: "23,53 18-23 * * *"
   push:
     branches: [main]
-    paths: [run_pipeline.py, ifs_build.js, ifs_levels.py, publish.js, zones.js, zonetrack.js, types.js, typing.js, .github/workflows/ifs-synoptic.yml]
+    paths: [run_pipeline.py, ifs_build.js, ifs_levels.py, publish.js, zones.js, zonetrack.js, types.js, typing.js, geometry.js, .github/workflows/ifs-synoptic.yml]
   workflow_dispatch: {}
 concurrency: { group: ifs-synoptic, cancel-in-progress: false }
 permissions: { contents: write }

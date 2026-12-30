@@ -2,7 +2,7 @@
 // usage: node ifs_build.js prep_NAT.json outdir [--frozen]
 // The front mathematics is the unchanged, validated engine (ofd_v31.js). Nothing here alters geometry except the
 // documented display filter (synfilter.js), which only accepts / rejects / trims hooks and records why.
-const OFD=require('./ofd_v31.js'),{synFilter}=require('./synfilter.js'),{zoneAnalyse}=require('./zones.js'),fs=require('fs'),path=require('path'),crypto=require('crypto');
+const OFD=require('./ofd_v31.js'),{synFilter}=require('./synfilter.js'),{zoneAnalyse}=require('./zones.js'),GEO=require('./geometry.js'),fs=require('fs'),path=require('path'),crypto=require('crypto');
 const P=JSON.parse(fs.readFileSync(process.argv[2])),OUTDIR=process.argv[3]||'.';
 const pi=process.argv.indexOf('--prov'),PROV=pi>0?JSON.parse(fs.readFileSync(process.argv[pi+1])):null;
 const D=P.domain,M=P.meta,ana=P.ana;
@@ -39,6 +39,10 @@ SF.records.forEach(rec=>{const L=RA.fronts[rec.idx],G=RG.fronts[rec.idx];const m
 // ZONE-AWARE (experimental): zones, relations and roles of all finished fronts. Geometry and types are the detector's.
 const ZN=zoneAnalyse(RA.fronts,A,X,{K1:PRM.K1,K2:PRM.K2}),zone=[],zoneOff=[];
 RA.fronts.forEach((L,i)=>{const z=ZN.fronts[i];(ZN.suppressed.includes(z.id)?zoneOff:zone).push(...crop(L.pts,L.cls,{id:'f'+i,len:Math.round(L.len),conf:L.conf,z:{zone:z.zone,role:z.role,of:z.of}}));});
+// CONTINUOUS (experimental): zone-aware fronts joined along the detector's own line where the evidence allows it, smoothed for drawing (<= 25 km).
+// k,n = front number and vertex each point comes from (-1 = joined piece), so that types can be mapped back. fs is given only for detected points.
+const GC=GEO.build(RA,ZN,X,{K1:PRM.K1,K2:PRM.K2}),cont=[];GC.lines.forEach(l=>{const c=GEO.fill(l.V.map(v=>v.k<0?null:RA.fronts[v.k].cls[v.n]));let cur=null;l.V.forEach((v,i)=>{if(!inDom(v.s)){cur=null;return;}if(!cur){cur={id:l.id,parts:l.parts,len:l.len,shift:l.shift,joins:l.joins,pts:[],cls:[],k:[],n:[]};cont.push(cur);}
+  cur.pts.push({p:[r4(v.s[0]),r4(v.s[1])],nx:r3(v.q.nx),ny:r3(v.q.ny),mx:r3(v.q.mx),my:r3(v.q.my),fs:r3(v.q.fs)});cur.cls.push(c[i]);cur.k.push(v.k);cur.n.push(v.n);});});
 {const rl=[];let v=ZN.label[0],n=0;for(const x of ZN.label){if(x===v)n++;else{rl.push(v,n);v=x;n=1;}}rl.push(v,n);ZN.label=rl;}
 const legacy=[];RL.fronts.forEach((L,i)=>legacy.push(...crop(L.pts,L.cls,{id:'l'+i,len:Math.round(L.len)})));
 // class agreement actual vs geostrophic on the accepted geometry
@@ -52,7 +56,7 @@ const bundle={schema:1,complete:true,kind:'sierra-synoptic-ifs',
     counts:{raw:RA.raw.length,finished:RA.fronts.length,accepted:SF.records.filter(r=>r.accepted).length,zone:RA.fronts.length-ZN.suppressed.length,rejected:SF.records.filter(r=>!r.accepted).length,legacy:RL.fronts.length},
     wind_agreement:{vertices:n,same_type:n?+(agree/n).toFixed(3):null,warm_cold_swapped:n?+(swap/n).toFixed(3):null}},
   grid:{time:[M.valid.slice(0,16)],lats:P.disp.lats,lons:P.disp.lons,elev:P.disp.elev,vars:P.disp.vars},
-  products:{raw:rawProduct(RA),syn,synGeo,rej,legacy,zone,zoneOff},zones:ZN,
+  products:{raw:rawProduct(RA),syn,synGeo,rej,legacy,zone,zoneOff,cont:cont.filter(l=>l.pts.length>1)},zones:ZN,geom:{version:'GEOM-0.1',opt:GC.opt,gaps_tested:GC.tested,joined:GC.lines.reduce((s,l)=>s+l.joins.length,0)},
   diag:{about:'exact OFD inputs of this bundle (analysis grid): decode int16 / scale; run OFD.analyse with meta.engine_params',lat:ana.lat,lon:ana.lon,scale:DQ,enc:'int16le-base64',missing:-32768,
     vars:Object.fromEntries(Object.keys(DQ).map(k=>[k,d16(ana[k],DQ[k])]))}};
 if(PROV){if(PROV.run!==bundle.meta.init||PROV.valid!==bundle.meta.valid||PROV.step_h!==bundle.meta.step_h)throw new Error('fields and provenance disagree: '+JSON.stringify([PROV.run,PROV.valid,bundle.meta.init,bundle.meta.valid]));bundle.meta.provenance=PROV;}

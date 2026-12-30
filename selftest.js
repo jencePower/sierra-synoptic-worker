@@ -36,6 +36,8 @@ const q=synFilter([{pts,cls:pts.map(()=>'cold'),diag:[]}],{nR,nC,la,lo,tw},{},{m
  // contradiction -> unclear; a 100 km flip in weak evidence is not drawn, a 500 km one is
  const P=(n,g)=>Array.from({length:n},(_,i)=>g(i));assert(T.classify(P(30,()=>({track:9,trend:-9,geo:0})),35).cls.every(c=>c==='uncl'));
  const q=n=>T.classify(P(60,i=>{const v=i>=30&&i<30+n?-4:6;return{track:v,trend:v,geo:v};}),35).cls.filter(c=>c==='warm').length;assert(q(3)===0&&q(15)>=11,q(3)+' '+q(15));}
+{const G=require('./geometry.js');// a zigzag line is smoothed, ends stay, nothing moves more than 25 km
+ const z=Array.from({length:30},(_,i)=>[i*.5,50+(i%2?.12:-.12)]),q=G.smooth(z,G.GEOM_DEFAULTS);assert(q[0]===z[0]||q[0][1]===z[0][1]);assert(q.every((p,i)=>G.gcd(p,z[i])<=25.01)&&Math.abs(q[15][1]-50)<.03);assert.deepEqual(G.fill(['cold',null,null,null,'warm']),['cold','cold','cold','warm','warm']);}
 {const T=require('./types.js'),P=(n,g)=>Array.from({length:n},(_,i)=>g(i)),c=q=>new Set(T.classifyTrack(q,35).cls);
  assert.deepEqual([...c(P(30,()=>({track:6,b3:6,f3:6,trend:0,geo:0})))],['cold']);          // steady track leads
  assert.deepEqual([...c(P(30,()=>({track:1,b3:-9,f3:11,trend:-6,geo:-6})))],['warm']);      // jumpy track listens to the support
