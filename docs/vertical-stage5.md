@@ -31,7 +31,7 @@ Classes at 850 hPa: deep (925 and 700 linked), low-level (925), elevated (700 bu
 925 hPa fronts after the unchanged zone rules; over high ground the fronts 1 km above the terrain. No extrapolation (see below). Solid where 850 hPa supports it, dashed elsewhere.
 
 ## Validation
-Rules committed in b4e8826 before any validation date was scored. 32 new dates (`fresh5`), one 3-hourly WPC bulletin each. `fresh6` (33 dates) has not been looked at. Forecast fields are +3 h. Bulletin positions are coded coarsely, so 50 km scores are of limited value. Ranges: 90 %, resampling dates.
+Rules committed in b4e8826 before any validation date was scored. 32 new dates (`fresh5`), one 3-hourly WPC bulletin each. `fresh6` (33 dates) has not been looked at. Forecast fields are +3 h. Bulletin positions are given to 0.1 degree. Ranges: 90 %, resampling dates.
 
 CSI at 50 / 100 / 150 / 250 km where 925 hPa is above ground:
 
