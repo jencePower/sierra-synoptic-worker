@@ -5,6 +5,8 @@ const dir=path.join(pub,run),regions={},ser={};let init=null;const sha=b=>crypto
 // zone IDs that persist through the run: a zone keeps its number while it overlaps its predecessor by 30 % of the smaller one
 const {track}=require('./zonetrack.js');track(dir);
 require('./typing.js').typeRun(dir);
+// multi-level object ids are experimental: a failure here never blocks the forecast
+try{require('./objtrack.js').trackDir(dir);}catch(e){console.log('::warning::multi-level objects: '+String(e&&e.message||e).slice(0,300));}
 for(const f of fs.readdirSync(dir).filter(f=>/^[A-Z]+_f\d{3}\.json$/.test(f)).sort()){const body=fs.readFileSync(path.join(dir,f),'utf8');let b;try{b=JSON.parse(body);}catch(e){throw new Error('corrupt '+f);}
   const m=b.meta;if(b.schema!==1||b.complete!==true||!b.grid||!b.products)throw new Error('incomplete '+f);if(init&&m.init!==init)throw new Error('mixed runs in '+run);init=m.init;
   if(init.replace(/\D/g,'').slice(0,10)!==run)throw new Error(f+' is from run '+init);if(Date.parse(m.valid)!==Date.parse(m.init)+m.step_h*36e5)throw new Error('valid time of '+f);

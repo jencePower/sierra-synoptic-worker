@@ -55,4 +55,12 @@ const q=synFilter([{pts,cls:pts.map(()=>'cold'),diag:[]}],{nR,nC,la,lo,tw},{},{m
  M=go(0,100,300,101000,0);assert(M.D[700].fronts.length===0&&all(M,'low')>.8);
  M=go(0,100,300,90000);assert(M.D[925].fronts.length===0&&all(M,'terrain')>.99,'below ground is not called elevated');
  for(const t of[250,270,285,295])assert(Math.abs(require('./ofd_v31.js').thetaW(V.inv(t)+273.15,100,850)-t)<.01);}
+// multi-level objects: parallel fronts of one level never share an id, structures are named by their levels, memory keeps weak links
+{const ML=require('./multilevel.js'),T=require('./types.js'),ln=(y,x0,x1)=>({pts:Array.from({length:Math.round((x1-x0)/.5)+1},(_,k)=>({p:[x0+k*.5,y],nx:0,ny:-1})),st:''}),L=(lo,i,up,j,share,coh)=>({lo,i,up,j,share,coh:coh||.8,n:20});
+ const rep=(f,c)=>Object.assign(f,{st:c.repeat(f.pts.length)});
+ let fr={925:[ln(45,-40,-20),ln(47,-40,-20)],850:[rep(ln(46.5,-40,-20),'D')],700:[ln(48,-40,-20)]},O=ML.objects(fr,[L('925',0,'850',0,.9,.7),L('925',1,'850',0,.9,.9),L('850',0,'700',0,.9)]);
+ assert(O.of('925',0)!==O.of('925',1)&&O.of('925',1)===O.of('850',0)&&O.refused.length===1,'parallel fronts stay two objects');const w=x=>ML.structure(O.list.find(q=>q.id===x).m,fr);assert(w(O.of('850',0))==='deep'&&w(O.of('925',0))==='shallow');
+ fr={925:[ln(45,-40,-31),ln(45,-30,-20)],850:[rep(ln(45.5,-40,-20),'L')],700:[]};O=ML.objects(fr,[L('925',0,'850',0,.9),L('925',1,'850',0,.9)]);assert(O.list.length===1,'two pieces in a row are one object');
+ fr={925:[],850:[rep(ln(45,-40,-20),'E')],700:[ln(46,-40,-20)]};O=ML.objects(fr,[L('850',0,'700',0,.9)]);assert(ML.structure(O.list[0].m,fr)==='elevated');fr[850][0].st='T'.repeat(41);assert(ML.structure(O.list[0].m,fr)==='ambiguous');
+ const mk=(h,y,sh,prev)=>{const F={h,fr:{925:[ln(y,-40,-20)],850:[rep(ln(y+.5,-40,-20),'L')],700:[]}};F.obj=ML.objects(F.fr,[L('925',0,'850',0,sh)],null,ML.memory(prev,F,T));return F;},a=mk(0,45,.9,null),b=mk(3,44.5,.2,a),c=mk(3,44.5,.2,null);assert(b.obj.list.length===1&&c.obj.list.length===2,'memory');const st={next:1,last:new Map()};ML.trackObjects(null,a,T,st);const id=ML.trackObjects(a,b,T,st);assert([...id.values()][0].oid===1&&[...id.values()][0].h0===0);}
 console.log('selftest ok');

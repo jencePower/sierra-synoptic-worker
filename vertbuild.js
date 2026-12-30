@@ -1,6 +1,6 @@
 // VERTICAL (experimental): node vertbuild.js prep.json REGION_fNNN.lev.gz out.json   One step, one region; read by Front Lab / VERTICAL only.
 // Fronts at 925, 850 and 700 hPa and 1 km above ground, their association, surface estimate, and the fields for cross-sections.
-const fs=require('fs'),V=require('./vertical.js'),RL=require('./levels.js'),S=require('./score.js');
+const fs=require('fs'),V=require('./vertical.js'),RL=require('./levels.js'),S=require('./score.js'),ML=require('./multilevel.js');
 const[pf,lf,of]=process.argv.slice(2),P=JSON.parse(fs.readFileSync(pf)),L=RL(fs.readFileSync(lf)),a=P.ana,D=P.domain,H=L.header,iso=s=>Date.parse(s.replace(/Z?$/,'Z'));
 if(iso(H.run)!==iso(P.meta.init)||H.step_h!==P.meta.step_h||H.region!==P.region)throw new Error('level file and 850 hPa fields are from different runs or times');
 const M=V.analyse(a,L,S.PRM),SF=V.surface(M,a,S.PRM),r3=x=>x===x&&x!=null?Math.round(x*1e3)/1e3:null,r2=x=>x===x&&x!=null?+x.toFixed(2):null,inD=p=>p[0]>=D.lonMin-.5&&p[0]<=D.lonMax+.5&&p[1]>=D.latMin-.5&&p[1]<=D.latMax+.5;
@@ -17,4 +17,8 @@ const{lat,lon,nC}=M.LV,rr=lat.map((v,i)=>i).filter(i=>lat[i]<=D.latMax+6&&lat[i]
 const o={schema:1,complete:true,kind:'sierra-synoptic-vertical',version:M.version,surface_version:SF.version,run:P.meta.init+'Z',valid:P.meta.valid+'Z',step_h:P.meta.step_h,region:P.region,thresholds:V.LEVEL_K,def:V.VDEF,lev,links,
   sfc:SF.lines.flatMap(l=>crop(l.id,l.pts,l.cls,{ev:l.ev.join('')}).map(x=>Object.assign(x,{src:l.src}))),
   grid:{lat0:lat[rr[0]],lon0:lon[cc[0]],d:.5,nR:rr.length,nC:cc.length,hs:2,enc:'int16le-base64',off:280,scale:100,missing:-32768,tw:Object.fromEntries(['s2','925','850','700'].map(k=>[k,enc(M.LV.W[k],100,280,1)])),z:{925:enc(L.fields.gh925,2,0,2),850:enc(M.z[850],2,0,2),700:enc(L.fields.gh700,2,0,2),gnd:enc(Float32Array.from(a.OROG,v=>v==null?0:v),2,0,2)}}};
+/* multi-level product (MLF-0.1): surface estimate with marked weak sections, and the elevated fronts. o per point: d detected, j joins, e extends, w weak alone, s same front followed over low ground */
+const Q=ML.consolidate(M,a,S.PRM),above=q=>{if(q.src!=='925'||q.f<0)return-1;const m=M.low.pts[q.f][q.n];return m.j!=null?m.j:-1;};
+o.mlf={version:Q.version,opt:Q.opt,lines:Q.lines.flatMap(l=>crop(l.id,l.pts,l.pts.map(q=>q.c||'u'),{o:l.pts.map(q=>q.o).join(''),src:l.pts.map(q=>q.src==='agl'?'h':'9').join(''),f:l.pts.map(q=>q.src==='925'?q.f:-1),up:l.pts.map(above)})),
+  elevated:Q.elevated.flatMap(l=>crop(l.id,l.pts,l.cls,{}).map(x=>Object.assign(x,{f:l.f,from:l.from,up:l.up})))};
 const body=JSON.stringify(o);fs.writeFileSync(of,body);console.log(JSON.stringify({bytes:body.length,fronts:Object.fromEntries(Object.entries(lev).map(([k,v])=>[k,v.length])),links:links.length,sfc:o.sfc.length}));
