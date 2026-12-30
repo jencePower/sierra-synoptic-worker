@@ -44,4 +44,15 @@ const q=synFilter([{pts,cls:pts.map(()=>'cold'),diag:[]}],{nR,nC,la,lo,tw},{},{m
  assert.deepEqual([...c(P(30,()=>({track:NaN,b3:NaN,f3:NaN,trend:-6,geo:-5})))],['warm']);  // fallback
  assert.deepEqual([...c(P(30,()=>({track:6,b3:6,f3:6,trend:-5,geo:0})))],['uncl']);         // contradiction
  assert.deepEqual([...c(P(30,()=>({track:NaN,trend:NaN,geo:NaN})))],['uncl']);}
+// vertical structure: a west-east front, cold air to the north, displaced toward the cold air by a given distance at every level
+{const V=require('./vertical.js'),S=require('./score.js'),nR=90,nC=120,N=nR*nC,lat=Array.from({length:nR},(_,i)=>64.875-i*.5),lon=Array.from({length:nC},(_,i)=>-60+i*.5),F=g=>Float32Array.from({length:N},(_,k)=>g((lat[(k/nC)|0]-44)*111.2,k)),R=a=>lat.map((_,r)=>Array.from(a.slice(r*nC,r*nC+nC)));
+ const go=(d9,d8,d7,sp,amp7)=>{const T=(t,d,a)=>F(y=>t-(a==null?7:a)*Math.tanh((y-d)/220)),rh=.7,q=(t,p)=>{const e=rh*611.21*Math.exp(17.502*t/(t+273.15-32.19));return .622*e/(p-.378*e);},t9=T(8,d9),t8=T(4,d8),t7=T(-4,d7,amp7),t2=T(12,d9),c=v=>F(()=>v);
+  const fields={t925:t9,q925:t9.map(t=>q(t,92500)),t700:t7,q700:t7.map(t=>q(t,70000)),'2t':t2,'2d':t2.map(t=>t-5),sp:F((y,k)=>sp),gh925:c(780),gh700:c(3030)};for(const l of['925','700']){fields['u'+l]=c(10);fields['v'+l]=c(0);}fields['10u']=c(5);fields['10v']=c(0);
+  const ana={lat,lon,T:R(t8),RH:R(c(70)),U:R(c(10)),V:R(c(0)),OROG:Array(N).fill(100),MASK:Array(N).fill(0),LAPP:Array(N).fill(1e-10),ZETA:Array(N).fill(1e-5)};return V.analyse(ana,{header:{nLat:nR,nLon:nC,lat0:lat[0],lon0:lon[0],d:.5},fields},S.PRM);};
+ const all=(M,c)=>{const v=M.cls850.flat();return v.filter(x=>x===c).length/v.length;};
+ let M=go(0,100,300,101000);assert(all(M,'deep')>.8,'deep '+all(M,'deep'));let l=M.links.find(x=>x.lo==='925');assert(Math.abs(l.s-100)<15&&l.coh>.6,JSON.stringify(l));l=M.links.find(x=>x.lo==='850');assert(Math.abs(l.s-200)<20);assert(M.sid('925',0)===M.sid('700',0));
+ M=go(0,-400,-400,101000);assert(!M.links.some(x=>x.lo==='925'),'a boundary leaning 400 km into the warm air is not one front');
+ M=go(0,100,300,101000,0);assert(M.D[700].fronts.length===0&&all(M,'low')>.8);
+ M=go(0,100,300,90000);assert(M.D[925].fronts.length===0&&all(M,'terrain')>.99,'below ground is not called elevated');
+ for(const t of[250,270,285,295])assert(Math.abs(require('./ofd_v31.js').thetaW(V.inv(t)+273.15,100,850)-t)<.01);}
 console.log('selftest ok');

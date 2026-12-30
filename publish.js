@@ -10,6 +10,7 @@ for(const f of fs.readdirSync(dir).filter(f=>/^[A-Z]+_f\d{3}\.json$/.test(f)).so
   if(init.replace(/\D/g,'').slice(0,10)!==run)throw new Error(f+' is from run '+init);if(Date.parse(m.valid)!==Date.parse(m.init)+m.step_h*36e5)throw new Error('valid time of '+f);
   const R=m.region,e={step_h:m.step_h,valid:m.valid,file:run+'/'+f,bytes:Buffer.byteLength(body),sha256:sha(body)},lf=f.replace('.json','.lev.gz');
   if(fs.existsSync(path.join(dir,lf))){const l=fs.readFileSync(path.join(dir,lf));e.levels={file:run+'/'+lf,bytes:l.length,sha256:sha(l)};}
+  const vf=f.replace('.json','.vert');if(fs.existsSync(path.join(dir,vf))){const l=fs.readFileSync(path.join(dir,vf));e.vert={file:run+'/'+vf,bytes:l.length,sha256:sha(l)};}
   (regions[R]=regions[R]||{steps:[]}).steps.push(e);
   const S=ser[R]=ser[R]||{schema:1,kind:'sierra-synoptic-ifs-series',complete:true,run:init,region:R,about:'display fields and SYNOPTIC fronts of all steps of one run; everything else is in the step files',lats:b.grid.lats,lons:b.grid.lons,elev:b.grid.elev,steps:[]};
   if(JSON.stringify([S.lats,S.lons])!==JSON.stringify([b.grid.lats,b.grid.lons]))throw new Error('grid changes in '+f);

@@ -93,6 +93,12 @@ def do_step(run, s, work, stage, constf):
         if r.returncode: raise RuntimeError("build %s f%03d: %s" % (R, s, r.stderr[-400:]))
         i = json.loads(r.stdout.strip().splitlines()[-1]); out.append((R, i["counts"]["accepted"]))
         LV.write(F, R, dict(kind="sierra-ifs-levels", run=iso(run), step_h=s, valid=iso(valid), source="ECMWF IFS open data, CC BY 4.0"), os.path.join(stage, os.path.dirname(i["file"]), "%s_f%03d.lev.gz" % (R, s)))
+        # vertical structure is experimental: if it fails, the forecast is still published, without it
+        b = os.path.join(stage, os.path.dirname(i["file"]), "%s_f%03d" % (R, s))
+        r = subprocess.run(["node", os.path.join(HERE, "vertbuild.js"), f("prep"), b + ".lev.gz", b + ".vert"], capture_output=True, text=True)
+        if r.returncode:
+            if os.path.exists(b + ".vert"): os.remove(b + ".vert")
+            print("::warning::vertical structure %s f%03d: %s" % (R, s, r.stderr[-300:].replace("\n", " ")), flush=True)
     shutil.rmtree(d); return s, b1 + b2 + b3, t1 - t0, time.time() - t1, out
 
 def main():
