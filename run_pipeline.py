@@ -117,7 +117,9 @@ def main():
         X.shutdown(wait=False, cancel_futures=True); log("RUN NOT PUBLISHED:", e); print("::error::Run %s not published, %s stays online. %s: %s" % (rid, have or "nothing", type(e).__name__, str(e).replace("\n", " ")[-700:])); log("published forecast stays", have or "none"); sys.stdout.flush(); os._exit(1)
     t1 = time.time(); stats = dict(started=datetime.datetime.fromtimestamp(t0, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), download_build_s=round(t1 - t0), download_thread_s=round(dl), build_thread_s=round(bl), downloaded_bytes=nb, jobs=o.jobs)
     json.dump(stats, open(os.path.join(o.work, "stats.json"), "w")); fz = ["--frozen"] if o.frozen else []
-    chk = lambda a: subprocess.run(["node"] + a, cwd=HERE, check=True)
+    def chk(a):
+        r = subprocess.run(["node"] + a, cwd=HERE, capture_output=True, text=True); print(r.stdout, end="", flush=True)
+        if r.returncode: raise RuntimeError("%s: %s" % (a[0], (r.stdout[-300:] + " " + "\n".join(l for l in r.stderr.splitlines() if "Error" in l)[:500]).strip()))
     # build the whole new publication next to the old one, verify it, then swap
     new = o.out.rstrip("/") + ".new"; shutil.rmtree(new, ignore_errors=True); os.makedirs(new)
     old = sorted(d for d in os.listdir(o.out) if d.isdigit() and len(d) == 10 and d != rid)

@@ -56,7 +56,7 @@ const bundle={schema:1,complete:true,kind:'sierra-synoptic-ifs',
     counts:{raw:RA.raw.length,finished:RA.fronts.length,accepted:SF.records.filter(r=>r.accepted).length,zone:RA.fronts.length-ZN.suppressed.length,rejected:SF.records.filter(r=>!r.accepted).length,legacy:RL.fronts.length},
     wind_agreement:{vertices:n,same_type:n?+(agree/n).toFixed(3):null,warm_cold_swapped:n?+(swap/n).toFixed(3):null}},
   grid:{time:[M.valid.slice(0,16)],lats:P.disp.lats,lons:P.disp.lons,elev:P.disp.elev,vars:P.disp.vars},
-  products:{raw:rawProduct(RA),syn,synGeo,rej,legacy,zone,zoneOff,cont:cont.filter(l=>l.pts.length>1)},zones:ZN,geom:{version:'GEOM-0.1',opt:GC.opt,gaps_tested:GC.tested,joined:GC.lines.reduce((s,l)=>s+l.joins.length,0)},
+  products:{raw:rawProduct(RA),syn,synGeo,rej,legacy,zone,zoneOff,cont:cont.filter(l=>l.pts.length>1&&l.k.some(k=>k>=0))}/* a joined piece alone inside the map says nothing */,zones:ZN,geom:{version:'GEOM-0.1',opt:GC.opt,gaps_tested:GC.tested,joined:GC.lines.reduce((s,l)=>s+l.joins.length,0)},
   diag:{about:'exact OFD inputs of this bundle (analysis grid): decode int16 / scale; run OFD.analyse with meta.engine_params',lat:ana.lat,lon:ana.lon,scale:DQ,enc:'int16le-base64',missing:-32768,
     vars:Object.fromEntries(Object.keys(DQ).map(k=>[k,d16(ana[k],DQ[k])]))}};
 if(PROV){if(PROV.run!==bundle.meta.init||PROV.valid!==bundle.meta.valid||PROV.step_h!==bundle.meta.step_h)throw new Error('fields and provenance disagree: '+JSON.stringify([PROV.run,PROV.valid,bundle.meta.init,bundle.meta.valid]));bundle.meta.provenance=PROV;}
