@@ -41,7 +41,7 @@ def const(run, target):
 def build(c, L, want_b, lib):
     """one case -> (report line, {relative path: bytes})"""
     run = datetime.datetime.strptime(c["date"], "%Y%m%d").replace(hour=c["time"]); step = c.get("step", 0); valid = run + datetime.timedelta(hours=step); new = {}; t0 = time.time()
-    todo = [R for R in REG if "%s/%s.prep.json.gz" % (c["id"], R) not in L["files"]]; r = dict(case=c["id"], fields="ok" if todo else "kept", bulletin="")
+    fresh = c["kind"] == "fresh"; todo = [R for R in (REG[::2] if fresh else REG) if "%s/%s.prep.json.gz" % (c["id"], R) not in L["files"]]; r = dict(case=c["id"], fields="ok" if todo else "kept", bulletin="")
     if todo:
         try:
             with tempfile.TemporaryDirectory() as d:
@@ -64,14 +64,14 @@ def build(c, L, want_b, lib):
                 f = lambda n: os.path.join(d, n); const(run, f("const")); got = {}
                 for h in sorted({h for h, _ in ex}):
                     st = step + h; MI.fields(run, st, "pl", RP.PL, f("pl"), 850); MI.fields(run, st, "sfc", RP.SFC, f("sfc")); RP.grib_check(f("pl"), RP.PL, run, st); RP.grib_check(f("sfc"), RP.SFC, run, st)
-                    if h == 3:
+                    if h == 3 and not fresh:
                         import ifs_levels as LV
                         RP.get(run, st, RP.WLEV, f("lev")); F = LV.read([f("sfc"), f("lev")])
                     for R in [r2 for h2, r2 in ex if h2 == h]:
                         p = subprocess.run([sys.executable, os.path.join(HERE, "ifs_prepare.py"), f("pl"), f("sfc"), f("const"), R, f("prep")], capture_output=True, text=True)
                         if p.returncode: raise RuntimeError(p.stderr[-300:])
                         J = json.load(open(f("prep"))); J.pop("leg"); J.pop("disp"); got["%s/%s.next%d.json.gz" % (c["id"], R, h)] = gzip.compress(json.dumps(J, separators=(",", ":")).encode(), 9, mtime=0)
-                        if h == 3:
+                        if h == 3 and not fresh:
                             LV.write(F, R, dict(kind="sierra-ifs-levels", run=run.strftime("%Y-%m-%dT%H:%MZ"), step_h=st), f("lv")); got["%s/%s.next3.lev.gz" % (c["id"], R)] = open(f("lv"), "rb").read()
                 new.update(got); r["next"] = "ok"
         except Exception as e: r["next"] = "FAILED: " + str(e)[:300]
