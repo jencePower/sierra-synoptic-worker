@@ -18,7 +18,7 @@ Every live step holds, from the same run and valid time (checked per GRIB messag
 
 ## Detection at other levels
 The same engine is given theta_w of the other level (exact inverse to a saturated 850 hPa temperature). Through this route 850 hPa is reproduced to about 1 km; the published 850 hPa fronts are used as they are.
-Factors on both thresholds (K1, K2), chosen on the 24 tuning dates: 925 hPa 1.2, 1 km above terrain 1.2, 700 hPa 0.75, 2 m 1.0. The 700 hPa factor gives the same exceedance frequency as at 850 hPa; the others are the best mean CSI. K1 and K2 were not tuned separately.
+Factors on both thresholds (K1, K2), chosen on the 24 tuning dates: 925 hPa 1.2, 1 km above terrain 1.2, 700 hPa 0.75, 2 m 1.0. The 700 hPa factor gives the same exceedance frequency as at 850 hPa; 925 hPa and 2 m are the best mean CSI over both regions and all distances; 1 km above terrain uses the 925 hPa value (1.5 scored the same). K1 and K2 were not tuned separately.
 
 ## Association
 From each lower front along its thermal normal: the upper front may lie 100 km (150 km for 850 to 700) toward the warm air up to a slope of 1:400 toward the cold air. Required: direction within 45 degrees, contrast across 300 km of at least 1 K at both levels and within a factor 3.3, mutual match, four neighbouring points, no second candidate within 100 km. Otherwise there is no link and the reason is kept.
