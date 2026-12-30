@@ -1,5 +1,5 @@
 {
- "note": "Fixed validation cases. 'named' = notable events (dates recalled from memory; confirm the regime against a professional chart). 'systematic' = one date per month chosen by rule, not by weather, so scores are not cherry-picked. Step 0 is the analysis. Thresholds may only be tuned on split 'tune'; 'test' is for final scores. 'benchmark' = IFS run 2026-12-30 00Z, kept for comparing every engine revision with the SYN-0.1 baseline; never used for tuning. The complete run is on branch benchmark-2026123000. 'fresh31' (12th of each month) = one-time validation of stage 3.1; 'fresh4' (27th) = one-time validation of stage 4. Chosen by rule before any result was seen. From stage 3.1 on, 'tune' and 'test' together are the development set. 'fresh5' (3rd of each month) = one-time validation of stage 5 (vertical structure); 'fresh6' (18th) = held back for stage 6, not to be looked at before. 'fresh51' (8th) = one-time validation of stage 5.1 (multi-level consolidation).",
+ "note": "Fixed validation cases. 'named' = notable events (dates recalled from memory; confirm the regime against a professional chart). 'systematic' = one date per month chosen by rule, not by weather, so scores are not cherry-picked. Step 0 is the analysis. Thresholds may only be tuned on split 'tune'; 'test' is for final scores. 'benchmark' = IFS run 2026-12-30 00Z, kept for comparing every engine revision with the SYN-0.1 baseline; never used for tuning. The complete run is on branch benchmark-2026123000. 'fresh31' (12th of each month) = one-time validation of stage 3.1; 'fresh4' (27th) = one-time validation of stage 4. Chosen by rule before any result was seen. From stage 3.1 on, 'tune' and 'test' together are the development set. 'fresh5' (3rd of each month) = one-time validation of stage 5 (vertical structure); 'fresh6' (18th) = held back for stage 6, not to be looked at before. 'fresh51' (8th) = one-time validation of stage 5.1 (multi-level consolidation). From stage 6 on, all sets except 'fresh6' are development data; 'fresh31' and 'fresh4' got their level fields for it.",
  "cases": [
   {
    "id": "eowyn",
@@ -503,7 +503,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202403",
@@ -512,7 +513,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202404",
@@ -521,7 +523,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202404",
@@ -530,7 +533,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202405",
@@ -539,7 +543,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202405",
@@ -548,7 +553,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202406",
@@ -557,7 +563,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202406",
@@ -566,7 +573,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202407",
@@ -575,7 +583,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202407",
@@ -584,7 +593,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202408",
@@ -593,7 +603,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202408",
@@ -602,7 +613,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202409",
@@ -611,7 +623,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202409",
@@ -620,7 +633,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202410",
@@ -629,7 +643,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202410",
@@ -638,7 +653,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202411",
@@ -647,7 +663,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202411",
@@ -656,7 +673,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202412",
@@ -665,7 +683,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202412",
@@ -674,7 +693,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202501",
@@ -683,7 +703,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202501",
@@ -692,7 +713,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202502",
@@ -701,7 +723,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202502",
@@ -710,7 +733,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202503",
@@ -719,7 +743,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202503",
@@ -728,7 +753,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202504",
@@ -737,7 +763,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202504",
@@ -746,7 +773,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202505",
@@ -755,7 +783,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202505",
@@ -764,7 +793,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202506",
@@ -773,7 +803,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202506",
@@ -782,7 +813,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202507",
@@ -791,7 +823,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202507",
@@ -800,7 +833,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202508",
@@ -809,7 +843,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202508",
@@ -818,7 +853,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202509",
@@ -827,7 +863,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202509",
@@ -836,7 +873,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202510",
@@ -845,7 +883,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202510",
@@ -854,7 +893,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202511",
@@ -863,7 +903,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202511",
@@ -872,7 +913,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202512",
@@ -881,7 +923,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202512",
@@ -890,7 +933,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202601",
@@ -899,7 +943,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202601",
@@ -908,7 +953,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202602",
@@ -917,7 +963,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202602",
@@ -926,7 +973,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202603",
@@ -935,7 +983,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202603",
@@ -944,7 +993,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202604",
@@ -953,7 +1003,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202604",
@@ -962,7 +1013,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202605",
@@ -971,7 +1023,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202605",
@@ -980,7 +1033,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202606",
@@ -989,7 +1043,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202606",
@@ -998,7 +1053,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202607",
@@ -1007,7 +1063,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202607",
@@ -1016,7 +1073,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202608",
@@ -1025,7 +1083,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202608",
@@ -1034,7 +1093,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202609",
@@ -1043,7 +1103,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202609",
@@ -1052,7 +1113,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202610",
@@ -1061,7 +1123,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202610",
@@ -1070,7 +1133,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202611",
@@ -1079,7 +1143,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202611",
@@ -1088,7 +1153,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "a202612",
@@ -1097,7 +1163,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh31",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "b202612",
@@ -1106,7 +1173,8 @@
    "step": 0,
    "kind": "fresh",
    "split": "fresh4",
-   "regime": ""
+   "regime": "",
+   "levels": true
   },
   {
    "id": "d202404",
