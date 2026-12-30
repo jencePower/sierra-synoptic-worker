@@ -27,7 +27,9 @@ function products(P){const a=P.ana,Q={T:100,RH:10,U:100,V:100},q=(m,s)=>m.map(r=
   const p=OFD.params(0.5,{over:PRM});p.lab=true;const A=OFD.analyse(I,p),S=synFilter(A.fronts,A.A,{OROG:a.OROG,MASK:a.MASK,LAPP:a.LAPP,ZETA:a.ZETA}),lp=OFD.params(4);lp.occl=false;const L=OFD.analyse(P.leg,lp),g=f=>({pts:f.pts.map(x=>x.p),cls:f.cls});
   return{LIVE:L.fronts.map(g),RAW:A.fronts.map(g),SYN:S.records.filter(r=>r.accepted).map(r=>({pts:r.P.map(x=>x.p),cls:r.P.map(x=>x.cls)}))};}
 function inside(P,R){const a=P.ana,nC=a.lon.length,B=AREA[R],r=p=>Math.round((p[1]-a.lat[0])/(a.lat[1]-a.lat[0])),c=p=>Math.round((p[0]-a.lon[0])/(a.lon[1]-a.lon[0]));return p=>p[0]>=B[0]&&p[0]<=B[1]&&p[1]>=B[2]&&p[1]<=B[3]&&!a.MASK[r(p)*nC+c(p)];}
-module.exports={samples,score,summary,products,inside,PRM};
+/* validation areas used by every stage from stage 6 on. The coded bulletins contain Atlantic fronts only west of a line from 38N 60W to 58N 30W */
+const DOMAIN={NAM:p=>p[0]>=-122&&p[0]<=-68&&p[1]>=27&&p[1]<=51,NAT:p=>p[0]>=-60&&p[0]<=-30&&p[1]>=38&&p[1]<=62&&p[0]<=-60+(p[1]-38)*1.5};
+module.exports={DOMAIN,samples,score,summary,products,inside,PRM};
 if(require.main===module){const av=process.argv.slice(2),opt=k=>{const i=av.indexOf('--'+k);return i<0?null:av[i+1];},lib=av[0],split=opt('split')||'all',cases=JSON.parse(fs.readFileSync(path.join(__dirname,'cases.json'))).cases,res={};const skip=[];
   for(const c of cases){if(split!=='all'&&c.split!==split)continue;for(const R of(opt('region')?[opt('region')]:['NAM','NAT','EU'])){const f=path.join(lib,c.id,R+'.prep.json.gz');if(!fs.existsSync(f)){skip.push(c.id+' '+R+': no fields');continue;}
     const P=JSON.parse(zlib.gunzipSync(fs.readFileSync(f))),cj=path.join(lib,c.id,'chart_'+R+'.json'),wt=path.join(lib,c.id,'wpc.txt');let truth=null;
