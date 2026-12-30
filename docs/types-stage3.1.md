@@ -1,5 +1,7 @@
 # Stage 3.1: TRACK-LED types (TYPE-0.2)
 
+**Note (stage 5.1): W Atlantic scores in this report used an area the bulletins only half cover and are too low. See multilevel-stage5.1.md.**
+
 Rules frozen in commit 9db3721 before any new date was seen. Experimental, developer mode only.
 
 ## Method

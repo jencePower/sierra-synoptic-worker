@@ -1,5 +1,7 @@
 # Stage 2: frontal zones (ZONE-0.1)
 
+**Note (stage 5.1): W Atlantic scores in this report used an area the bulletins only half cover and are too low. See multilevel-stage5.1.md.**
+
 Experimental, developer mode only. The detector (`ofd_v31.js`) is unchanged; `zones.js` only interprets its output.
 
 ## Method

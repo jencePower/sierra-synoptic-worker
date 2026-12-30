@@ -1,5 +1,7 @@
 # Stage 4: geometry, continuity, tracking (GEOM-0.1)
 
+**Note (stage 5.1): W Atlantic scores in this report used an area the bulletins only half cover and are too low. See multilevel-stage5.1.md.**
+
 A separate product, CONTINUOUS. RAW, SYN-0.1 and ZONE-AWARE keep their geometry bit for bit. Rules frozen in commit c6c0b64 before validation.
 
 ## Continuity

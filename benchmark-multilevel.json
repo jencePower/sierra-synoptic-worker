@@ -1,0 +1,697 @@
+[
+ {
+  "step": 33,
+  "syn": {
+   "n": 16,
+   "km": 19133,
+   "iso": 1,
+   "par": 0
+  },
+  "v363": {
+   "n": 21,
+   "km": 15921,
+   "iso": 4,
+   "par": 5
+  },
+  "mlf": {
+   "n": 21,
+   "km": 16405,
+   "iso": 4,
+   "par": 5
+  },
+  "elevated": {
+   "n": 23,
+   "km": 9805,
+   "iso": 13,
+   "par": 3
+  },
+  "detected_moved_km_max": 0,
+  "baseline": [
+   {
+    "id": "f3",
+    "km": 578,
+    "surface": 0.75,
+    "elevated": 1,
+    "what": "surface and elevated part"
+   },
+   {
+    "id": "f7",
+    "km": 1446,
+    "surface": 1,
+    "elevated": 0.19,
+    "what": "at the surface"
+   },
+   {
+    "id": "f9",
+    "km": 1813,
+    "surface": 1,
+    "elevated": 0.31,
+    "what": "at the surface"
+   },
+   {
+    "id": "f10",
+    "km": 894,
+    "surface": 0.7,
+    "elevated": 0.67,
+    "what": "surface and elevated part"
+   },
+   {
+    "id": "f11",
+    "km": 832,
+    "surface": 0.56,
+    "elevated": 0.52,
+    "what": "surface and elevated part"
+   },
+   {
+    "id": "f14",
+    "km": 1257,
+    "surface": 0,
+    "elevated": 0,
+    "what": "in neither"
+   },
+   {
+    "id": "f15",
+    "km": 992,
+    "surface": 1,
+    "elevated": 0.48,
+    "what": "at the surface"
+   },
+   {
+    "id": "f17",
+    "km": 419,
+    "surface": 0,
+    "elevated": 1,
+    "what": "elevated only"
+   },
+   {
+    "id": "f18",
+    "km": 410,
+    "surface": 0,
+    "elevated": 1,
+    "what": "elevated only"
+   },
+   {
+    "id": "f19",
+    "km": 1243,
+    "surface": 1,
+    "elevated": 0.16,
+    "what": "at the surface"
+   },
+   {
+    "id": "f20",
+    "km": 3259,
+    "surface": 1,
+    "elevated": 0,
+    "what": "at the surface"
+   },
+   {
+    "id": "f21",
+    "km": 410,
+    "surface": 1,
+    "elevated": 0,
+    "what": "at the surface"
+   },
+   {
+    "id": "f26",
+    "km": 505,
+    "surface": 0.53,
+    "elevated": 1,
+    "what": "surface and elevated part"
+   },
+   {
+    "id": "f27",
+    "km": 2756,
+    "surface": 0.58,
+    "elevated": 0.53,
+    "what": "surface and elevated part"
+   },
+   {
+    "id": "f29",
+    "km": 1892,
+    "surface": 0.33,
+    "elevated": 1,
+    "what": "surface and elevated part"
+   },
+   {
+    "id": "f30",
+    "km": 426,
+    "surface": 0,
+    "elevated": 1,
+    "what": "elevated only"
+   }
+  ],
+  "added": [
+   {
+    "kind": "e",
+    "km": 142,
+    "linked": 0.5,
+    "deep": 0,
+    "dyn": 1,
+    "why": "vertical"
+   },
+   {
+    "kind": "e",
+    "km": 140,
+    "linked": 1,
+    "deep": 1,
+    "dyn": 1,
+    "why": "vertical"
+   }
+  ]
+ },
+ {
+  "step": 45,
+  "syn": {
+   "n": 16,
+   "km": 19188,
+   "iso": 0,
+   "par": 0
+  },
+  "v363": {
+   "n": 18,
+   "km": 14971,
+   "iso": 2,
+   "par": 3
+  },
+  "mlf": {
+   "n": 18,
+   "km": 15578,
+   "iso": 2,
+   "par": 3
+  },
+  "elevated": {
+   "n": 20,
+   "km": 12338,
+   "iso": 4,
+   "par": 1
+  },
+  "detected_moved_km_max": 0,
+  "baseline": [
+   {
+    "id": "f1",
+    "km": 507,
+    "surface": 1,
+    "elevated": 0,
+    "what": "at the surface"
+   },
+   {
+    "id": "f2",
+    "km": 669,
+    "surface": 1,
+    "elevated": 0,
+    "what": "at the surface"
+   },
+   {
+    "id": "f3",
+    "km": 980,
+    "surface": 0.14,
+    "elevated": 0,
+    "what": "in neither"
+   },
+   {
+    "id": "f4",
+    "km": 876,
+    "surface": 1,
+    "elevated": 0.25,
+    "what": "at the surface"
+   },
+   {
+    "id": "f5",
+    "km": 1085,
+    "surface": 0,
+    "elevated": 1,
+    "what": "elevated only"
+   },
+   {
+    "id": "f7",
+    "km": 521,
+    "surface": 0.41,
+    "elevated": 1,
+    "what": "surface and elevated part"
+   },
+   {
+    "id": "f10",
+    "km": 1072,
+    "surface": 0.56,
+    "elevated": 0.97,
+    "what": "surface and elevated part"
+   },
+   {
+    "id": "f12",
+    "km": 1379,
+    "surface": 0.93,
+    "elevated": 0.93,
+    "what": "at the surface"
+   },
+   {
+    "id": "f13",
+    "km": 2957,
+    "surface": 1,
+    "elevated": 0.28,
+    "what": "at the surface"
+   },
+   {
+    "id": "f16",
+    "km": 708,
+    "surface": 0,
+    "elevated": 0,
+    "what": "in neither"
+   },
+   {
+    "id": "f17",
+    "km": 3582,
+    "surface": 0.59,
+    "elevated": 0.51,
+    "what": "surface and elevated part"
+   },
+   {
+    "id": "f18",
+    "km": 606,
+    "surface": 0,
+    "elevated": 1,
+    "what": "elevated only"
+   },
+   {
+    "id": "f20",
+    "km": 1240,
+    "surface": 1,
+    "elevated": 0,
+    "what": "at the surface"
+   },
+   {
+    "id": "f22",
+    "km": 722,
+    "surface": 0,
+    "elevated": 1,
+    "what": "elevated only"
+   },
+   {
+    "id": "f25",
+    "km": 1753,
+    "surface": 0.71,
+    "elevated": 0.9,
+    "what": "surface and elevated part"
+   },
+   {
+    "id": "f26",
+    "km": 532,
+    "surface": 0,
+    "elevated": 1,
+    "what": "elevated only"
+   }
+  ],
+  "added": [
+   {
+    "kind": "e",
+    "km": 139,
+    "linked": 0.75,
+    "deep": 0.75,
+    "dyn": 1,
+    "why": "vertical"
+   },
+   {
+    "kind": "e",
+    "km": 451,
+    "linked": 0.69,
+    "deep": 0,
+    "dyn": 0.92,
+    "why": "vertical"
+   }
+  ]
+ },
+ {
+  "step": 48,
+  "syn": {
+   "n": 19,
+   "km": 23554,
+   "iso": 1,
+   "par": 0
+  },
+  "v363": {
+   "n": 22,
+   "km": 16722,
+   "iso": 5,
+   "par": 3
+  },
+  "mlf": {
+   "n": 21,
+   "km": 18174,
+   "iso": 4,
+   "par": 3
+  },
+  "elevated": {
+   "n": 18,
+   "km": 10467,
+   "iso": 3,
+   "par": 1
+  },
+  "detected_moved_km_max": 0,
+  "baseline": [
+   {
+    "id": "f0",
+    "km": 1307,
+    "surface": 0.53,
+    "elevated": 0.73,
+    "what": "surface and elevated part"
+   },
+   {
+    "id": "f2",
+    "km": 631,
+    "surface": 1,
+    "elevated": 0,
+    "what": "at the surface"
+   },
+   {
+    "id": "f4",
+    "km": 859,
+    "surface": 1,
+    "elevated": 0,
+    "what": "at the surface"
+   },
+   {
+    "id": "f5",
+    "km": 1074,
+    "surface": 1,
+    "elevated": 0,
+    "what": "at the surface"
+   },
+   {
+    "id": "f8",
+    "km": 569,
+    "surface": 0.44,
+    "elevated": 0,
+    "what": "partly at the surface"
+   },
+   {
+    "id": "f9",
+    "km": 809,
+    "surface": 1,
+    "elevated": 0.28,
+    "what": "at the surface"
+   },
+   {
+    "id": "f11",
+    "km": 793,
+    "surface": 0,
+    "elevated": 1,
+    "what": "elevated only"
+   },
+   {
+    "id": "f15",
+    "km": 4421,
+    "surface": 0.96,
+    "elevated": 0.36,
+    "what": "at the surface"
+   },
+   {
+    "id": "f16",
+    "km": 1161,
+    "surface": 0.53,
+    "elevated": 0.67,
+    "what": "surface and elevated part"
+   },
+   {
+    "id": "f18",
+    "km": 1337,
+    "surface": 1,
+    "elevated": 0,
+    "what": "at the surface"
+   },
+   {
+    "id": "f19",
+    "km": 1868,
+    "surface": 1,
+    "elevated": 0.11,
+    "what": "at the surface"
+   },
+   {
+    "id": "f20",
+    "km": 599,
+    "surface": 0,
+    "elevated": 1,
+    "what": "elevated only"
+   },
+   {
+    "id": "f21",
+    "km": 706,
+    "surface": 0,
+    "elevated": 0,
+    "what": "in neither"
+   },
+   {
+    "id": "f22",
+    "km": 466,
+    "surface": 0,
+    "elevated": 0,
+    "what": "in neither"
+   },
+   {
+    "id": "f23",
+    "km": 1202,
+    "surface": 0.5,
+    "elevated": 0.97,
+    "what": "surface and elevated part"
+   },
+   {
+    "id": "f24",
+    "km": 2714,
+    "surface": 0.69,
+    "elevated": 0.49,
+    "what": "surface and elevated part"
+   },
+   {
+    "id": "f25",
+    "km": 463,
+    "surface": 0.64,
+    "elevated": 1,
+    "what": "surface and elevated part"
+   },
+   {
+    "id": "f26",
+    "km": 1884,
+    "surface": 0.75,
+    "elevated": 0.82,
+    "what": "surface and elevated part"
+   },
+   {
+    "id": "f27",
+    "km": 691,
+    "surface": 0,
+    "elevated": 1,
+    "what": "elevated only"
+   }
+  ],
+  "added": [
+   {
+    "kind": "e",
+    "km": 139,
+    "linked": 0.5,
+    "deep": 0,
+    "dyn": 1,
+    "why": "vertical"
+   },
+   {
+    "kind": "e",
+    "km": 387,
+    "linked": 0.73,
+    "deep": 0,
+    "dyn": 1,
+    "why": "vertical"
+   },
+   {
+    "kind": "e",
+    "km": 243,
+    "linked": 1,
+    "deep": 0.29,
+    "dyn": 1,
+    "why": "vertical"
+   },
+   {
+    "kind": "j",
+    "km": 245,
+    "linked": 0.71,
+    "deep": 0.71,
+    "dyn": 1,
+    "why": "contour"
+   },
+   {
+    "kind": "e",
+    "km": 35,
+    "linked": 1,
+    "deep": 0,
+    "dyn": 1,
+    "why": "vertical"
+   },
+   {
+    "kind": "e",
+    "km": 211,
+    "linked": 0.67,
+    "deep": 0,
+    "dyn": 1,
+    "why": "vertical"
+   }
+  ]
+ },
+ {
+  "step": 66,
+  "syn": {
+   "n": 14,
+   "km": 21789,
+   "iso": 1,
+   "par": 0
+  },
+  "v363": {
+   "n": 16,
+   "km": 16481,
+   "iso": 2,
+   "par": 2
+  },
+  "mlf": {
+   "n": 16,
+   "km": 18815,
+   "iso": 2,
+   "par": 2
+  },
+  "elevated": {
+   "n": 17,
+   "km": 7819,
+   "iso": 10,
+   "par": 0
+  },
+  "detected_moved_km_max": 0,
+  "baseline": [
+   {
+    "id": "f1",
+    "km": 1562,
+    "surface": 1,
+    "elevated": 0,
+    "what": "at the surface"
+   },
+   {
+    "id": "f3",
+    "km": 1126,
+    "surface": 1,
+    "elevated": 0,
+    "what": "at the surface"
+   },
+   {
+    "id": "f4",
+    "km": 727,
+    "surface": 1,
+    "elevated": 0,
+    "what": "at the surface"
+   },
+   {
+    "id": "f6",
+    "km": 841,
+    "surface": 1,
+    "elevated": 0.21,
+    "what": "at the surface"
+   },
+   {
+    "id": "f8",
+    "km": 422,
+    "surface": 0.57,
+    "elevated": 0,
+    "what": "partly at the surface"
+   },
+   {
+    "id": "f9",
+    "km": 1357,
+    "surface": 1,
+    "elevated": 0.22,
+    "what": "at the surface"
+   },
+   {
+    "id": "f10",
+    "km": 687,
+    "surface": 0,
+    "elevated": 1,
+    "what": "elevated only"
+   },
+   {
+    "id": "f11",
+    "km": 1011,
+    "surface": 0.7,
+    "elevated": 0.83,
+    "what": "surface and elevated part"
+   },
+   {
+    "id": "f12",
+    "km": 1598,
+    "surface": 1,
+    "elevated": 0.27,
+    "what": "at the surface"
+   },
+   {
+    "id": "f13",
+    "km": 5520,
+    "surface": 0.97,
+    "elevated": 0.08,
+    "what": "at the surface"
+   },
+   {
+    "id": "f17",
+    "km": 1843,
+    "surface": 0.5,
+    "elevated": 0.65,
+    "what": "surface and elevated part"
+   },
+   {
+    "id": "f18",
+    "km": 1487,
+    "surface": 0.18,
+    "elevated": 0,
+    "what": "in neither"
+   },
+   {
+    "id": "f21",
+    "km": 2543,
+    "surface": 0.8,
+    "elevated": 0.32,
+    "what": "surface and elevated part"
+   },
+   {
+    "id": "f23",
+    "km": 1064,
+    "surface": 0,
+    "elevated": 1,
+    "what": "elevated only"
+   }
+  ],
+  "added": [
+   {
+    "kind": "e",
+    "km": 868,
+    "linked": 0.8,
+    "deep": 0,
+    "dyn": 1,
+    "why": "vertical"
+   },
+   {
+    "kind": "e",
+    "km": 176,
+    "linked": 0.6,
+    "deep": 0,
+    "dyn": 1,
+    "why": "vertical"
+   },
+   {
+    "kind": "e",
+    "km": 313,
+    "linked": 1,
+    "deep": 0.33,
+    "dyn": 1,
+    "why": "vertical"
+   },
+   {
+    "kind": "e",
+    "km": 874,
+    "linked": 0.96,
+    "deep": 0.96,
+    "dyn": 1,
+    "why": "vertical"
+   }
+  ]
+ }
+]

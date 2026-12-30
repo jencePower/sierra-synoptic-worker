@@ -1,5 +1,7 @@
 # Stage 5: vertical frontal structure (VERT-0.1, SFC-0.1)
 
+**Correction (stage 5.1): the W Atlantic scores below used an area that the bulletins only half cover and are too low. See multilevel-stage5.1.md.**
+
 Developer only. The 850 hPa detector, all earlier products and the public engine are unchanged.
 
 ## Data
