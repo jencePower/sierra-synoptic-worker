@@ -1,0 +1,223 @@
+{
+ "note": "European and North Atlantic validation dates, fixed before any chart was compared: every fifth day of the DWD archive (March to September 2026), 00 and 12 UTC in turn, whatever the weather. Fields: one ECMWF run, started 12 h before the chart, steps 0, 6, 9, 12, 15 h (the chart is valid at +12 h). eutune: may be looked at. eu61: one-time validation of stage 6.1. eu7: sealed for the stage after.",
+ "steps": [
+  0,
+  6,
+  9,
+  12,
+  15
+ ],
+ "region": "EAT",
+ "cases": [
+  {
+   "id": "v20260304",
+   "valid": "2026-03-04T00:00Z",
+   "split": "eutune"
+  },
+  {
+   "id": "v20260309",
+   "valid": "2026-03-09T12:00Z",
+   "split": "eutune"
+  },
+  {
+   "id": "v20260314",
+   "valid": "2026-03-14T00:00Z",
+   "split": "eutune"
+  },
+  {
+   "id": "v20260319",
+   "valid": "2026-03-19T12:00Z",
+   "split": "eutune"
+  },
+  {
+   "id": "v20260324",
+   "valid": "2026-03-24T00:00Z",
+   "split": "eutune"
+  },
+  {
+   "id": "v20260329",
+   "valid": "2026-03-29T12:00Z",
+   "split": "eutune"
+  },
+  {
+   "id": "v20260404",
+   "valid": "2026-04-04T00:00Z",
+   "split": "eu61"
+  },
+  {
+   "id": "v20260409",
+   "valid": "2026-04-09T12:00Z",
+   "split": "eu61"
+  },
+  {
+   "id": "v20260414",
+   "valid": "2026-04-14T00:00Z",
+   "split": "eu61"
+  },
+  {
+   "id": "v20260419",
+   "valid": "2026-04-19T12:00Z",
+   "split": "eu61"
+  },
+  {
+   "id": "v20260424",
+   "valid": "2026-04-24T00:00Z",
+   "split": "eu61"
+  },
+  {
+   "id": "v20260429",
+   "valid": "2026-04-29T12:00Z",
+   "split": "eu61"
+  },
+  {
+   "id": "v20260504",
+   "valid": "2026-05-04T00:00Z",
+   "split": "eutune"
+  },
+  {
+   "id": "v20260509",
+   "valid": "2026-05-09T12:00Z",
+   "split": "eutune"
+  },
+  {
+   "id": "v20260514",
+   "valid": "2026-05-14T00:00Z",
+   "split": "eutune"
+  },
+  {
+   "id": "v20260519",
+   "valid": "2026-05-19T12:00Z",
+   "split": "eutune"
+  },
+  {
+   "id": "v20260524",
+   "valid": "2026-05-24T00:00Z",
+   "split": "eutune"
+  },
+  {
+   "id": "v20260529",
+   "valid": "2026-05-29T12:00Z",
+   "split": "eutune"
+  },
+  {
+   "id": "v20260604",
+   "valid": "2026-06-04T00:00Z",
+   "split": "eu61"
+  },
+  {
+   "id": "v20260609",
+   "valid": "2026-06-09T12:00Z",
+   "split": "eu61"
+  },
+  {
+   "id": "v20260614",
+   "valid": "2026-06-14T00:00Z",
+   "split": "eu61"
+  },
+  {
+   "id": "v20260619",
+   "valid": "2026-06-19T12:00Z",
+   "split": "eu61"
+  },
+  {
+   "id": "v20260624",
+   "valid": "2026-06-24T00:00Z",
+   "split": "eu61"
+  },
+  {
+   "id": "v20260629",
+   "valid": "2026-06-29T12:00Z",
+   "split": "eu61"
+  },
+  {
+   "id": "v20260704",
+   "valid": "2026-07-04T00:00Z",
+   "split": "eutune"
+  },
+  {
+   "id": "v20260709",
+   "valid": "2026-07-09T12:00Z",
+   "split": "eutune"
+  },
+  {
+   "id": "v20260714",
+   "valid": "2026-07-14T00:00Z",
+   "split": "eutune"
+  },
+  {
+   "id": "v20260719",
+   "valid": "2026-07-19T12:00Z",
+   "split": "eutune"
+  },
+  {
+   "id": "v20260724",
+   "valid": "2026-07-24T00:00Z",
+   "split": "eutune"
+  },
+  {
+   "id": "v20260729",
+   "valid": "2026-07-29T12:00Z",
+   "split": "eutune"
+  },
+  {
+   "id": "v20260804",
+   "valid": "2026-08-04T00:00Z",
+   "split": "eu61"
+  },
+  {
+   "id": "v20260809",
+   "valid": "2026-08-09T12:00Z",
+   "split": "eu61"
+  },
+  {
+   "id": "v20260814",
+   "valid": "2026-08-14T00:00Z",
+   "split": "eu61"
+  },
+  {
+   "id": "v20260819",
+   "valid": "2026-08-19T12:00Z",
+   "split": "eu61"
+  },
+  {
+   "id": "v20260824",
+   "valid": "2026-08-24T00:00Z",
+   "split": "eu61"
+  },
+  {
+   "id": "v20260829",
+   "valid": "2026-08-29T12:00Z",
+   "split": "eu61"
+  },
+  {
+   "id": "v20260904",
+   "valid": "2026-09-04T00:00Z",
+   "split": "eu7"
+  },
+  {
+   "id": "v20260909",
+   "valid": "2026-09-09T12:00Z",
+   "split": "eu7"
+  },
+  {
+   "id": "v20260914",
+   "valid": "2026-09-14T00:00Z",
+   "split": "eu7"
+  },
+  {
+   "id": "v20260919",
+   "valid": "2026-09-19T12:00Z",
+   "split": "eu7"
+  },
+  {
+   "id": "v20260924",
+   "valid": "2026-09-24T00:00Z",
+   "split": "eu7"
+  },
+  {
+   "id": "v20260929",
+   "valid": "2026-09-29T12:00Z",
+   "split": "eu7"
+  }
+ ]
+}

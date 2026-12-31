@@ -7,7 +7,7 @@ import sys, os, json, math, numpy as np
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import experiment as E
 from ref_port import smooth_2d
-REG={"NAT":(-62,8,28,64),"EU":(-20,28,32,68),"NAM":(-126,-64,24,54)}
+REG={"NAT":(-62,8,28,64),"EU":(-20,28,32,68),"NAM":(-126,-64,24,54),"EAT":(-50,30,35,68)}   # EAT: Europe and North Atlantic, validation against DWD charts only
 def J(a,nd=3): return [None if (v!=v) else round(float(v),nd) for v in np.asarray(a).ravel()]
 def main(files,region,out):
     lo0,lo1,la0,la1=REG[region]; E.PAD=(lo0-12,lo1+12,max(-89,la0-12),min(89,la1+12))
