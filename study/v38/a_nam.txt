@@ -1,0 +1,23 @@
+72 charts
+RAW 850 as is [0.134 0.27  0.385 0.513]
+nam full CSI [0.157 0.31  0.428 0.582] AUC 0.862
+without thermal              dCSI100 -0.004 [-0.008 -0.000] dCSI250 -0.014 [-0.021 -0.008] dAUC -0.004
+without vertical             dCSI100 -0.003 [-0.006 +0.001] dCSI250 +0.001 [-0.004 +0.007] dAUC -0.004
+without vorticity            dCSI100 -0.003 [-0.006 +0.000] dCSI250 -0.008 [-0.014 -0.002] dAUC -0.004
+without deformation          dCSI100 -0.004 [-0.007 -0.001] dCSI250 -0.008 [-0.013 -0.003] dAUC -0.003
+without convergence          dCSI100 -0.006 [-0.010 -0.002] dCSI250 -0.009 [-0.015 -0.003] dAUC -0.005
+without time                 dCSI100 -0.001 [-0.004 +0.001] dCSI250 -0.002 [-0.008 +0.002] dAUC -0.002
+without cyclone              dCSI100 +0.000 [-0.003 +0.003] dCSI250 +0.000 [-0.004 +0.005] dAUC -0.001
+without thermal x vorticity  dCSI100 +0.000 [-0.001 +0.001] dCSI250 -0.000 [-0.002 +0.002] dAUC +0.000
+without ground               dCSI100 -0.005 [-0.008 -0.001] dCSI250 -0.013 [-0.019 -0.008] dAUC -0.002
+only    thermal              CSI [0.123 0.237 0.327 0.456] AUC 0.785
+only    vertical             CSI [0.124 0.234 0.319 0.437] AUC 0.775
+only    vorticity            CSI [0.132 0.258 0.356 0.493] AUC 0.795
+only    deformation          CSI [0.114 0.207 0.273 0.372] AUC 0.750
+only    convergence          CSI [0.136 0.26  0.354 0.492] AUC 0.795
+only    time                 CSI [0.101 0.188 0.256 0.354] AUC 0.704
+only    cyclone              CSI [0.071 0.132 0.182 0.253] AUC 0.605
+only    thermal+vertical           CSI [0.127 0.244 0.335 0.459] AUC 0.800
+only    dynamical (vort,def,conv)  CSI [0.15  0.295 0.406 0.551] AUC 0.837
+only    thermal+vorticity          CSI [0.147 0.288 0.398 0.549] AUC 0.839
+correlated above .7: [('Gthw925', 'con925', np.float64(0.76)), ('Gthw850', 'abz', np.float64(0.84)), ('Gthw850', 'con850', np.float64(0.77)), ('abz', 'con850', np.float64(0.77)), ('nlev', 'n925', np.float64(0.76)), ('nlev', 'n850', np.float64(0.85)), ('nlev', 'nagl', np.float64(0.88)), ('n850', 'nagl', np.float64(0.73)), ('zeta925', 'zeta10', np.float64(0.78)), ('zeta925', 'def925', np.float64(0.7)), ('zeta925', 'F925', np.float64(0.81)), ('def925', 'F925', np.float64(0.71)), ('fgthw925', 'F925', np.float64(0.76)), ('conv925', 'up850', np.float64(0.81)), ('conv10', 'up850', np.float64(0.74)), ('up850', 'up700', np.float64(0.8)), ('pers', 'persmin', np.float64(0.96))]
