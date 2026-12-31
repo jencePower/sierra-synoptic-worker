@@ -1,0 +1,91 @@
+
+===== s_eu.jl 12 charts
+position (frozen V38 geometry): P [0.307 0.516 0.641 0.773] R [0.376 0.65  0.783 0.888] CSI [0.203 0.404 0.544 0.704]
+V38 types                          right 0.713 cover 0.91 typed right 0.781 | recall cold 0.77 occl 0.51 warm 0.73 | precision 0.82 0.66 0.73 | cold/warm swapped 0.137 | correct share of all drawn 0.447
+V38.1 types                        right 0.726 cover 0.95 typed right 0.762 | recall cold 0.77 occl 0.60 warm 0.73 | precision 0.84 0.60 0.75 | cold/warm swapped 0.137 | correct share of all drawn 0.463
+SYSTEMS labels                     right 0.446 cover 1.00 typed right 0.446 | recall cold 0.43 occl 0.25 warm 0.60 | precision 0.80 0.73 0.69 | cold/warm swapped 0.111 | correct share of all drawn 0.290
+COMBINED labels                    right 0.505 cover 0.85 typed right 0.591 | recall cold 0.59 occl 0.00 warm 0.66 | precision 0.74 0.00 0.70 | cold/warm swapped 0.113 | correct share of all drawn 0.324
+  V38.1 minus V38 right  +0.013 [-0.007 +0.033]
+  V38.1 minus V38 cover  +0.040 [+0.005 +0.075]
+  V38.1 minus V38 typed  -0.019 [-0.043 +0.008]
+  V38.1 minus V38 cw     +0.000 [-0.019 +0.021]
+  V38.1 minus V38 share  +0.017 [+0.007 +0.027]
+  confusion km (analysed: drawn) {'cold': {np.str_('cold'): 37329, np.str_('occl'): 3827, np.str_('uncl'): 1581, np.str_('warm'): 5672}, 'warm': {np.str_('cold'): 3437, np.str_('occl'): 2913, np.str_('uncl'): 1157, np.str_('warm'): 19813}, 'occl': {np.str_('cold'): 3553, np.str_('occl'): 10107, np.str_('uncl'): 1670, np.str_('warm'): 1620}}
+  same type 3 h earlier/later: V38 0.81 V38.1 0.88
+    new fronts              8 % of points: right V38 0.74 -> V38.1 0.74, open 0.09 -> 0.04
+    also in SYSTEMS        67 % of points: right V38 0.73 -> V38.1 0.75, open 0.07 -> 0.03
+    line: vorticity        83 % of points: right V38 0.71 -> V38.1 0.73, open 0.09 -> 0.04
+    line: mixed            17 % of points: right V38 0.67 -> V38.1 0.69, open 0.10 -> 0.14
+    deep                   51 % of points: right V38 0.72 -> V38.1 0.74, open 0.07 -> 0.05
+    low 925+850            11 % of points: right V38 0.75 -> V38.1 0.74, open 0.09 -> 0.05
+    shallow 925             2 % of points: right V38 0.65 -> V38.1 0.62, open 0.05 -> 0.05
+    elevated               33 % of points: right V38 0.65 -> V38.1 0.71, open 0.12 -> 0.07
+    no thermal level        3 % of points: right V38 0.67 -> V38.1 0.68, open 0.18 -> 0.00
+    weak contrast <3 K     11 % of points: right V38 0.39 -> V38.1 0.36, open 0.25 -> 0.34
+    contrast 3-10 K        44 % of points: right V38 0.67 -> V38.1 0.72, open 0.09 -> 0.03
+    strong >10 K           44 % of points: right V38 0.80 -> V38.1 0.82, open 0.05 -> 0.01
+    deepening low          16 % of points: right V38 0.70 -> V38.1 0.73, open 0.07 -> 0.03
+    steady low             19 % of points: right V38 0.53 -> V38.1 0.58, open 0.10 -> 0.05
+    filling low            12 % of points: right V38 0.72 -> V38.1 0.76, open 0.13 -> 0.01
+    no low near            53 % of points: right V38 0.76 -> V38.1 0.77, open 0.08 -> 0.07
+
+===== s_nam.jl 64 charts
+position (frozen V38 geometry): P [0.282 0.473 0.588 0.726] R [0.282 0.493 0.614 0.741] CSI [0.164 0.318 0.429 0.579]
+V38 types                          right 0.542 cover 0.84 typed right 0.648 | recall cold 0.66 occl 0.10 stat 0.55 warm 0.26 | precision 0.67 0.64 0.65 0.70 | cold/warm swapped 0.052 | correct share of all drawn 0.329
+V38.1 types                        right 0.616 cover 0.92 typed right 0.670 | recall cold 0.72 occl 0.31 stat 0.63 warm 0.32 | precision 0.69 0.48 0.70 0.59 | cold/warm swapped 0.053 | correct share of all drawn 0.366
+SYSTEMS labels                     right 0.293 cover 1.00 typed right 0.293 | recall cold 0.42 occl 0.06 stat 0.17 warm 0.40 | precision 0.67 0.46 0.57 0.22 | cold/warm swapped 0.174 | correct share of all drawn 0.178
+COMBINED labels                    right 0.389 cover 0.62 typed right 0.625 | recall cold 0.50 occl 0.00 stat 0.31 warm 0.40 | precision 0.70 0.00 0.66 0.41 | cold/warm swapped 0.091 | correct share of all drawn 0.238
+  V38.1 minus V38 right  +0.074 [+0.049 +0.098]
+  V38.1 minus V38 cover  +0.083 [+0.061 +0.101]
+  V38.1 minus V38 typed  +0.022 [+0.000 +0.049]
+  V38.1 minus V38 cw     +0.001 [-0.018 +0.019]
+  V38.1 minus V38 share  +0.037 [+0.024 +0.051]
+  confusion km (analysed: drawn) {'cold': {np.str_('cold'): 82001, np.str_('occl'): 3683, np.str_('stat'): 20167, np.str_('uncl'): 8168, np.str_('warm'): 284}, 'warm': {np.str_('cold'): 4881, np.str_('occl'): 1522, np.str_('stat'): 13198, np.str_('uncl'): 3357, np.str_('warm'): 10759}, 'stat': {np.str_('cold'): 30420, np.str_('occl'): 771, np.str_('stat'): 77617, np.str_('uncl'): 8430, np.str_('warm'): 5937}, 'occl': {np.str_('cold'): 3106, np.str_('occl'): 3380, np.str_('stat'): 1039, np.str_('uncl'): 2675, np.str_('warm'): 581}}
+  same type 3 h earlier/later: V38 0.72 V38.1 0.83
+    new fronts             20 % of points: right V38 0.49 -> V38.1 0.57, open 0.22 -> 0.13
+    also in SYSTEMS        64 % of points: right V38 0.60 -> V38.1 0.66, open 0.13 -> 0.05
+    line: vorticity        68 % of points: right V38 0.57 -> V38.1 0.63, open 0.15 -> 0.07
+    line: mixed            28 % of points: right V38 0.55 -> V38.1 0.62, open 0.18 -> 0.11
+    line: thermal           5 % of points: right V38 0.41 -> V38.1 0.60, open 0.17 -> 0.11
+    deep                   25 % of points: right V38 0.65 -> V38.1 0.70, open 0.09 -> 0.03
+    low 925+850            18 % of points: right V38 0.64 -> V38.1 0.66, open 0.11 -> 0.05
+    shallow 925             9 % of points: right V38 0.48 -> V38.1 0.55, open 0.16 -> 0.10
+    elevated               34 % of points: right V38 0.49 -> V38.1 0.57, open 0.20 -> 0.11
+    no thermal level       13 % of points: right V38 0.53 -> V38.1 0.60, open 0.22 -> 0.13
+    weak contrast <3 K     26 % of points: right V38 0.43 -> V38.1 0.52, open 0.30 -> 0.22
+    contrast 3-10 K        43 % of points: right V38 0.51 -> V38.1 0.58, open 0.15 -> 0.05
+    strong >10 K           32 % of points: right V38 0.74 -> V38.1 0.76, open 0.05 -> 0.02
+    deepening low          13 % of points: right V38 0.58 -> V38.1 0.61, open 0.22 -> 0.12
+    steady low             27 % of points: right V38 0.51 -> V38.1 0.57, open 0.20 -> 0.11
+    filling low            10 % of points: right V38 0.48 -> V38.1 0.58, open 0.32 -> 0.14
+    no low near            49 % of points: right V38 0.60 -> V38.1 0.67, open 0.08 -> 0.05
+
+===== s_nat.jl 60 charts
+position (frozen V38 geometry): P [0.29  0.488 0.624 0.777] R [0.37  0.614 0.75  0.84 ] CSI [0.194 0.373 0.516 0.676]
+V38 types                          right 0.572 cover 0.76 typed right 0.751 | recall cold 0.70 occl 0.69 stat 0.25 warm 0.61 | precision 0.73 0.83 0.75 0.76 | cold/warm swapped 0.058 | correct share of all drawn 0.363
+V38.1 types                        right 0.686 cover 0.95 typed right 0.719 | recall cold 0.82 occl 0.60 stat 0.63 warm 0.66 | precision 0.72 0.86 0.72 0.69 | cold/warm swapped 0.063 | correct share of all drawn 0.434
+SYSTEMS labels                     right 0.481 cover 1.00 typed right 0.481 | recall cold 0.69 occl 0.32 stat 0.17 warm 0.70 | precision 0.68 0.85 0.61 0.47 | cold/warm swapped 0.087 | correct share of all drawn 0.299
+COMBINED labels                    right 0.468 cover 0.77 typed right 0.608 | recall cold 0.70 occl 0.00 stat 0.52 warm 0.62 | precision 0.58 0.00 0.64 0.55 | cold/warm swapped 0.077 | correct share of all drawn 0.284
+  V38.1 minus V38 right  +0.113 [+0.047 +0.182]
+  V38.1 minus V38 cover  +0.191 [+0.157 +0.226]
+  V38.1 minus V38 typed  -0.032 [-0.088 +0.023]
+  V38.1 minus V38 cw     +0.005 [-0.030 +0.035]
+  V38.1 minus V38 share  +0.072 [+0.035 +0.111]
+  confusion km (analysed: drawn) {'cold': {np.str_('cold'): 19182, np.str_('occl'): 1220, np.str_('stat'): 1200, np.str_('uncl'): 1221, np.str_('warm'): 519}, 'warm': {np.str_('cold'): 1564, np.str_('occl'): 1208, np.str_('stat'): 2456, np.str_('uncl'): 852, np.str_('warm'): 11891}, 'stat': {np.str_('cold'): 3206, np.str_('occl'): 486, np.str_('stat'): 11342, np.str_('uncl'): 700, np.str_('warm'): 2322}, 'occl': {np.str_('cold'): 3378, np.str_('occl'): 11598, np.str_('stat'): 715, np.str_('uncl'): 905, np.str_('warm'): 2810}}
+  same type 3 h earlier/later: V38 0.72 V38.1 0.86
+    new fronts              8 % of points: right V38 0.63 -> V38.1 0.62, open 0.15 -> 0.07
+    also in SYSTEMS        80 % of points: right V38 0.60 -> V38.1 0.72, open 0.24 -> 0.04
+    line: vorticity        84 % of points: right V38 0.58 -> V38.1 0.70, open 0.24 -> 0.05
+    line: mixed            16 % of points: right V38 0.60 -> V38.1 0.68, open 0.24 -> 0.10
+    deep                   57 % of points: right V38 0.57 -> V38.1 0.73, open 0.26 -> 0.04
+    low 925+850            18 % of points: right V38 0.57 -> V38.1 0.68, open 0.26 -> 0.09
+    shallow 925             6 % of points: right V38 0.65 -> V38.1 0.52, open 0.23 -> 0.12
+    elevated               16 % of points: right V38 0.63 -> V38.1 0.68, open 0.16 -> 0.05
+    no thermal level        3 % of points: right V38 0.55 -> V38.1 0.63, open 0.33 -> 0.12
+    weak contrast <3 K      8 % of points: right V38 0.51 -> V38.1 0.56, open 0.31 -> 0.23
+    contrast 3-10 K        33 % of points: right V38 0.54 -> V38.1 0.65, open 0.28 -> 0.05
+    strong >10 K           59 % of points: right V38 0.62 -> V38.1 0.74, open 0.21 -> 0.04
+    deepening low          36 % of points: right V38 0.61 -> V38.1 0.73, open 0.25 -> 0.07
+    steady low             31 % of points: right V38 0.55 -> V38.1 0.67, open 0.26 -> 0.04
+    filling low             9 % of points: right V38 0.61 -> V38.1 0.59, open 0.18 -> 0.09
+    no low near            24 % of points: right V38 0.57 -> V38.1 0.73, open 0.24 -> 0.05
