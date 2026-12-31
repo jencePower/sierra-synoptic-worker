@@ -78,6 +78,24 @@ def published(text):
     try: return "".join(c for c in json.loads(text)["run"][:13] if c.isdigit())
     except Exception: return ""
 
+def code():
+    """fingerprint of everything that shapes the feed: the programs started here and all files they load. It is stored with the feed,
+    so a rebuild that got lost in the queue is noticed and made up for by the next check"""
+    import re, hashlib
+    todo, seen = ["run_pipeline.py", "ifs_levels.py", "ifs_build.js", "vertbuild.js", "publish.js", "fusebuild.js", "fusetype.js", "fusion_model.json", "ftype_model.json"], {"cases.json", "eu_cases.json"}   # the case lists belong to the tests
+    while todo:
+        f = todo.pop(); q = os.path.join(HERE, f)
+        if f in seen or not os.path.exists(q): continue
+        seen.add(f)
+        if f.endswith(".js"):
+            t = open(q, encoding="utf8").read(); todo += [m if m.endswith((".js", ".json")) else m + ".js" for m in re.findall(r"""require\(['"]\./([\w.-]+)['"]\)""", t)] + re.findall(r"""['"/]([\w.-]+\.json)['"]""", t)
+    seen -= {"cases.json", "eu_cases.json"}; code.files = sorted(seen); h = hashlib.sha256()
+    for f in sorted(seen): h.update(f.encode() + b"\0" + open(os.path.join(HERE, f), "rb").read())
+    return h.hexdigest()[:16]
+def built(text):
+    try: return json.loads(text).get("stats", {}).get("code", "")
+    except Exception: return ""
+
 def do_step(run, s, work, stage, constf):
     import ifs_levels as LV
     d = os.path.join(work, "s%03d" % s); os.makedirs(d, exist_ok=True); f = lambda n: os.path.join(d, n); t0 = time.time()
@@ -108,8 +126,8 @@ def main():
     run = datetime.datetime.strptime(o.run, "%Y%m%d%H") if o.run else newest(); rid = run.strftime("%Y%m%d%H")
     if o.check:
         try:
-            with urllib.request.urlopen(o.feed + "?t=%d" % time.time(), timeout=30) as r: have = published(r.read())
-        except Exception as e: have = ""; log("feed not readable:", e)
+            with urllib.request.urlopen(o.feed + "?t=%d" % time.time(), timeout=30) as r: q = r.read(); have, by = published(q), built(q)
+        except Exception as e: have = by = ""; log("feed not readable:", e)
         # GitHub starts scheduled jobs late or not at all. A start that comes before the next run is complete therefore waits for it instead of leaving.
         end = time.time() + 60 * o.wait; nx = datetime.datetime.strptime(rid, "%Y%m%d%H") + datetime.timedelta(hours=12)
         if not o.force and rid <= have and o.wait and datetime.datetime.utcnow() + datetime.timedelta(minutes=o.wait) > nx + datetime.timedelta(hours=7):
@@ -118,10 +136,10 @@ def main():
                 time.sleep(600)
                 try: rid = newest().strftime("%Y%m%d%H")
                 except BaseException as e: log("source not readable:", e)
-        need = o.force or rid > have; log("newest complete run", rid, "| published", have or "none", "| build:", need); output(need=str(bool(need)).lower(), run=rid); return
+        other = rid == have and by != code(); need = o.force or rid > have or other; log("newest complete run", rid, "| published", have or "none", "| made by the present programs:", not other, "| build:", need); output(need=str(bool(need)).lower(), run=rid); return
     os.makedirs(o.out, exist_ok=True); shutil.rmtree(o.work, ignore_errors=True); stage = os.path.join(o.work, "stage"); os.makedirs(stage)
-    lj = os.path.join(o.out, "latest.json"); have = published(open(lj).read()) if os.path.exists(lj) else ""
-    if have >= rid and not o.force: log("run", rid, "already published"); return
+    lj = os.path.join(o.out, "latest.json"); q = open(lj).read() if os.path.exists(lj) else ""; have = published(q)
+    if not o.force and (have > rid or have == rid and built(q) == code()): log("run", rid, "already published"); return
     log("run", rid, "steps", len(steps), "regions", REGIONS)
     constf = os.path.join(o.work, "const.grib2"); _, nb = get(run, 0, WCONST, constf); dl = bl = 0; X = ThreadPoolExecutor(o.jobs)
     try:
@@ -129,7 +147,7 @@ def main():
             s, b, a, c, info = fu.result(); nb += b; dl += a; bl += c; log("f%03d ok" % s, "download %.0fs build %.0fs" % (a, c), info)
     except BaseException as e:
         X.shutdown(wait=False, cancel_futures=True); log("RUN NOT PUBLISHED:", e); print("::error::Run %s not published, %s stays online. %s: %s" % (rid, have or "nothing", type(e).__name__, str(e).replace("\n", " ")[-700:])); log("published forecast stays", have or "none"); sys.stdout.flush(); os._exit(1)
-    t1 = time.time(); stats = dict(started=datetime.datetime.fromtimestamp(t0, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), download_build_s=round(t1 - t0), download_thread_s=round(dl), build_thread_s=round(bl), downloaded_bytes=nb, jobs=o.jobs)
+    t1 = time.time(); stats = dict(started=datetime.datetime.fromtimestamp(t0, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), download_build_s=round(t1 - t0), download_thread_s=round(dl), build_thread_s=round(bl), downloaded_bytes=nb, jobs=o.jobs, code=code())
     json.dump(stats, open(os.path.join(o.work, "stats.json"), "w")); fz = ["--frozen"] if o.frozen else []
     def chk(a):
         r = subprocess.run(["node"] + a, cwd=HERE, capture_output=True, text=True); print(r.stdout, end="", flush=True)

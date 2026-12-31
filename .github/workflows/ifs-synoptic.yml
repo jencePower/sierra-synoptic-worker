@@ -8,34 +8,45 @@ on:
     - cron: "41 * * * *"
   push:
     branches: [main]
-    paths: [run_pipeline.py, ifs_build.js, ifs_levels.py, publish.js, zones.js, zonetrack.js, types.js, typing.js, geometry.js, fusion.js, fusebuild.js, fusetype.js, ftype_model.json, .github/workflows/ifs-synoptic.yml]
+    paths: [vertbuild.js, vertical.js, multilevel.js, systems.js, occlude.js, fusion_model.json, run_pipeline.py, ifs_build.js, ifs_levels.py, publish.js, zones.js, zonetrack.js, types.js, typing.js, geometry.js, fusion.js, fusebuild.js, fusetype.js, ftype_model.json, .github/workflows/ifs-synoptic.yml]
   workflow_dispatch:
     inputs: { force: { description: "rebuild even when nothing is new", type: boolean, default: false } }
-concurrency: { group: ifs-synoptic, cancel-in-progress: false }
 permissions: { contents: write }
 env:
   FEED: https://raw.githubusercontent.com/${{ github.repository }}/gh-pages/ifs
 jobs:
-  run:
+  # The check never enters the build queue. GitHub keeps one waiting job per queue and cancels an older one (31 Dec 2026: a clock check pushed out a rebuild).
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 320
+    concurrency: { group: "ifs-synoptic-check-${{ github.event_name == 'schedule' && 'schedule' || github.run_id }}", cancel-in-progress: false }     # scheduled checks may wait for hours: one at a time
+    outputs: { need: "${{ steps.check.outputs.need }}", run: "${{ steps.check.outputs.run }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - id: check
-        run: python3 run_pipeline.py --check --feed "$FEED/latest.json" ${{ (github.event_name == 'push' || inputs.force) && '--force' || '' }} ${{ github.event_name == 'schedule' && '--wait 300' || '' }}
+        run: python3 run_pipeline.py --check --feed "$FEED/latest.json" ${{ inputs.force && '--force' || '' }} ${{ github.event_name == 'schedule' && '--wait 300' || '' }}
+  # Only real builds queue here, one after the other. Should a waiting one be replaced, nothing is lost: the feed carries the fingerprint of the programs
+  # that made it, and every build starts by comparing run and fingerprint again.
+  run:
+    needs: check
+    if: needs.check.outputs.need == 'true'
+    concurrency: { group: ifs-synoptic-build, cancel-in-progress: false }
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
       - name: Current publication (keeps the last complete runs)
-        if: steps.check.outputs.need == 'true'
         run: git clone -q --depth 1 --branch gh-pages "https://github.com/${{ github.repository }}.git" site || mkdir -p site; rm -rf site/.git
       - uses: actions/setup-node@v4
-        if: steps.check.outputs.need == 'true'
         with: { node-version: "20" }
-      - if: steps.check.outputs.need == 'true'
-        run: pip install -q eccodes cfgrib xarray numpy contourpy
+      - run: pip install -q eccodes cfgrib xarray numpy contourpy
       - id: build
-        if: steps.check.outputs.need == 'true'
-        run: mkdir -p site/ifs && python3 run_pipeline.py --out site/ifs --work work --run ${{ steps.check.outputs.run }} ${{ (github.event_name == 'push' || inputs.force) && '--force' || '' }}
+        run: mkdir -p site/ifs && python3 run_pipeline.py --out site/ifs --work work --run ${{ needs.check.outputs.run }} ${{ inputs.force && '--force' || '' }}
       - name: Publish (all files in one step)
         id: pub
         if: steps.build.outputs.published == 'true'
