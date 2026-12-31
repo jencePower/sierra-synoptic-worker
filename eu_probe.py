@@ -32,4 +32,25 @@ def dwd():
     c = [f for f in r["weather/charts/analysis/"] if re.search(r"\.(png|gif|svg|xml|tif)", f)]
     for f in c[:3]: save("dwd_" + os.path.basename(f), get("https://opendata.dwd.de/weather/charts/analysis/" + f))
     return r
-step("fmi", fmi); step("knmi", knmi); step("dwd", dwd); save("report.json", json.dumps(rep, indent=1).encode()); print(json.dumps(rep, indent=1)[:6000])
+def emb():
+    r = {}; b = get("http://download.dwd.de/pub/EMB/", t=90).decode("utf8", "replace"); r["html"] = re.sub(r"<[^>]+>", " ", b)[:3000]; L = re.findall(r'href="([^"?/][^"?]*)"', b); r["links"] = L[:60]
+    for l in L[:12]:
+        if l.endswith("/"):
+            time.sleep(1)
+            try: r[l] = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", get("http://download.dwd.de/pub/EMB/" + l, t=90).decode("utf8", "replace")))[:1500]
+            except Exception as e: r[l] = repr(e)[:200]
+    z = [l for l in L if l.lower().endswith(".zip")]
+    if z:   # table of contents only: read the end of the last archive with a range request
+        import zipfile, io
+        class R(io.RawIOBase):
+            def __init__(s, u): s.u = u; s.p = 0; q = urllib.request.Request(u, method="HEAD"); h = urllib.request.urlopen(q, timeout=60).headers; s.n = int(h["Content-Length"]); r["size"] = s.n; r["ranges"] = h.get("Accept-Ranges")
+            def seekable(s): return True
+            def readable(s): return True
+            def seek(s, o, w=0): s.p = o if w == 0 else s.p + o if w == 1 else s.n + o; return s.p
+            def tell(s): return s.p
+            def readinto(s, b):
+                if s.p >= s.n: return 0
+                d = get(s.u, {"Range": "bytes=%d-%d" % (s.p, min(s.n, s.p + len(b)) - 1)}, 120); b[:len(d)] = d; s.p += len(d); return len(d)
+        Z = zipfile.ZipFile(io.BufferedReader(R("http://download.dwd.de/pub/EMB/" + z[-1]), 1 << 20)); N = Z.infolist(); r["toc"] = [z[-1], len(N)] + [(i.filename, i.file_size) for i in N if re.search(r"bwk|boden|dwdna|ana", i.filename, re.I)][:40]; r["toc_any"] = [i.filename for i in N[:: max(1, len(N) // 40)]]
+    return r
+step("knmi", knmi); step("emb", emb); save("report.json", json.dumps(rep, indent=1).encode()); print(json.dumps(rep, indent=1)[:9000])
