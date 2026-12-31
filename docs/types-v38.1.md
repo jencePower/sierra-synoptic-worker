@@ -45,6 +45,6 @@ SYSTEMS v36.6 labels at the same points: .446 / .293 / .481. Correctly typed sha
 - Europe: no proven gain (12 charts, one month). Cold/warm swaps unchanged everywhere (.137 / .053 / .063).
 - N America: only a third of warm and of occluded fronts are named as such; warm fronts are mostly drawn stationary, occlusions named there are right in half the cases.
 - W Atlantic: occlusions found less often (.69 → .60).
-- Below 3 K contrast types are weak everywhere (.36 to .56). New shallow fronts (925 hPa only) in the W Atlantic got worse (.65 → .52, few points).
+- Below 3 K contrast types are weak everywhere (.36 to .56). Shallow fronts (925 hPa only) in the W Atlantic got worse (.65 → .52, few points).
 - DWD and NOAA agree on the type of the same front in 58 % of the length (49 development charts); the target itself is uncertain.
 - fresh8 and eu39 are spent. The next independent set is DWD October–December 2026.
