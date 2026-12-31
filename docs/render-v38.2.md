@@ -38,6 +38,6 @@ These charts were already spent for detection and types; here they only show tha
 
 ## Limits
 - Hairpins and right-angle joins of the scientific lines stay visible.
-- A 300 km wave loses 6–22 % of its height depending on its phase to the grid, a 600 km wave about 4 %.
+- A 300 km wave loses 6–24 % of its height depending on its phase to the grid, a 400 km wave about 9 %, a 600 km wave 1–4 %.
 - Short type sections at small scales have no room for a symbol; only the colour shows.
 - Two lines may still share a stretch; both are drawn, on top of each other.
