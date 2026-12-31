@@ -44,4 +44,11 @@ def emb():
         r[k] = [len(I), sum(i.file_size for i in I)] + [(i.filename, i.file_size) for i in I[:24]]
         for i in I[5:7]: save("sample_" + k + "_" + os.path.basename(i.filename), Y.read(i))
     return r
-step("emb", emb); save("report.json", json.dumps(rep, indent=1).encode()); print(json.dumps(rep, indent=1)[:9000])
+def pairs():
+    # the same chart in colour and in black and white: truth for the digitiser
+    B = "https://opendata.dwd.de/weather/charts/analysis/"; r = []
+    for h in re.findall(r'href="([^"]+png)"', get(B).decode()):
+        l = urllib.parse.unquote(h); m = re.search(r"ana_bwkman_dwdna_O_000000_000000_(\d{12})_(WV12(?:SW)?)\.png", l)
+        if m: save("pair_%s_%s.png" % (m[1][:10], "sw" if m[2].endswith("SW") else "col"), get(B + h, t=120)); r.append(l); time.sleep(.5)
+    return r
+step("pairs", pairs); save("report.json", json.dumps(rep, indent=1).encode()); print(json.dumps(rep, indent=1)[:3000])
