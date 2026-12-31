@@ -1,0 +1,344 @@
+[
+ {
+  "step": 33,
+  "v365": [],
+  "v61": [
+   {
+    "v": "ambiguous",
+    "why": [
+     "no pressure trough line",
+     "evidence not held 3 h earlier",
+     "not confirmed outward from the closed low"
+    ],
+    "km": 600,
+    "from": [
+     -62.2,
+     51.2
+    ],
+    "to": [
+     -54.6,
+     52.3
+    ],
+    "centre": [
+     "closed low",
+     145
+    ],
+    "held": [
+     -0.29,
+     0.62
+    ]
+   },
+   {
+    "v": "ambiguous",
+    "why": [
+     "no pressure trough line"
+    ],
+    "km": 200,
+    "from": [
+     0.2,
+     56.7
+    ],
+    "to": [
+     -0.5,
+     55.1
+    ],
+    "centre": [
+     "closed low",
+     30
+    ],
+    "held": [
+     0.23,
+     0.21
+    ]
+   }
+  ],
+  "surface_front_km": 16387,
+  "surface_points_given_way": 0
+ },
+ {
+  "step": 45,
+  "v365": [
+   {
+    "km": 100,
+    "from": [
+     -17.4,
+     53.4
+    ],
+    "to": [
+     -17.4,
+     52.5
+    ]
+   }
+  ],
+  "v61": [
+   {
+    "v": "supported",
+    "why": [],
+    "km": 450,
+    "from": [
+     -58.5,
+     50.9
+    ],
+    "to": [
+     -54.2,
+     53.5
+    ],
+    "centre": [
+     "closed low",
+     15
+    ],
+    "held": [
+     0.39,
+     0.34
+    ]
+   },
+   {
+    "v": "ambiguous",
+    "why": [
+     "evidence not held 3 h later"
+    ],
+    "km": 150,
+    "from": [
+     6.8,
+     54.3
+    ],
+    "to": [
+     6.3,
+     55.6
+    ],
+    "centre": [
+     "closed low",
+     145
+    ],
+    "held": [
+     0.36,
+     -0.11
+    ]
+   },
+   {
+    "v": "ambiguous",
+    "why": [
+     "no pressure trough line",
+     "no vorticity line"
+    ],
+    "km": 100,
+    "from": [
+     -17.4,
+     53.4
+    ],
+    "to": [
+     -17.4,
+     52.5
+    ],
+    "centre": [
+     "closed low",
+     50
+    ],
+    "held": [
+     0.18,
+     0.86
+    ]
+   }
+  ],
+  "surface_front_km": 15561,
+  "surface_points_given_way": 10
+ },
+ {
+  "step": 48,
+  "v365": [],
+  "v61": [
+   {
+    "v": "supported",
+    "why": [],
+    "km": 350,
+    "from": [
+     -57,
+     51.1
+    ],
+    "to": [
+     -54.9,
+     53.6
+    ],
+    "centre": [
+     "closed low",
+     20
+    ],
+    "held": [
+     0.4,
+     0.37
+    ]
+   },
+   {
+    "v": "ambiguous",
+    "why": [
+     "no pressure trough line",
+     "evidence not held 3 h earlier",
+     "evidence not held 3 h later"
+    ],
+    "km": 100,
+    "from": [
+     -26.7,
+     59.7
+    ],
+    "to": [
+     -26,
+     60.5
+    ],
+    "centre": [
+     "vorticity centre",
+     15
+    ],
+    "held": [
+     -0.11,
+     -0.21
+    ]
+   },
+   {
+    "v": "ambiguous",
+    "why": [
+     "no pressure trough line",
+     "no vorticity line",
+     "evidence not held 3 h earlier"
+    ],
+    "km": 100,
+    "from": [
+     -13.7,
+     52.4
+    ],
+    "to": [
+     -13.3,
+     51.6
+    ],
+    "centre": [
+     "closed low",
+     50
+    ],
+    "held": [
+     -0.61,
+     0.44
+    ]
+   }
+  ],
+  "surface_front_km": 18154,
+  "surface_points_given_way": 12
+ },
+ {
+  "step": 66,
+  "v365": [],
+  "v61": [
+   {
+    "v": "supported",
+    "why": [],
+    "km": 150,
+    "from": [
+     7.8,
+     50.1
+    ],
+    "to": [
+     7.8,
+     48.7
+    ],
+    "centre": [
+     "closed low",
+     194
+    ],
+    "held": [
+     1.09,
+     0.65
+    ]
+   },
+   {
+    "v": "supported",
+    "why": [],
+    "km": 250,
+    "from": [
+     -55.9,
+     53.3
+    ],
+    "to": [
+     -53.4,
+     54.9
+    ],
+    "centre": [
+     "closed low",
+     3
+    ],
+    "held": [
+     0.4,
+     0.54
+    ]
+   },
+   {
+    "v": "ambiguous",
+    "why": [
+     "evidence not held 3 h earlier",
+     "not confirmed outward from the closed low"
+    ],
+    "km": 200,
+    "from": [
+     -62.5,
+     29.9
+    ],
+    "to": [
+     -61.6,
+     31.4
+    ],
+    "centre": [
+     "closed low",
+     22
+    ],
+    "held": [
+     -0.31,
+     0.08
+    ]
+   },
+   {
+    "v": "supported",
+    "why": [],
+    "km": 150,
+    "from": [
+     4.6,
+     50.4
+    ],
+    "to": [
+     6.6,
+     50.9
+    ],
+    "centre": [
+     "closed low",
+     25
+    ],
+    "held": [
+     0.26,
+     0.26
+    ]
+   },
+   {
+    "v": "ambiguous",
+    "why": [
+     "no pressure trough line",
+     "evidence not held 3 h later"
+    ],
+    "km": 150,
+    "from": [
+     4,
+     47.5
+    ],
+    "to": [
+     4.1,
+     48.8
+    ],
+    "centre": [
+     "closed low",
+     186
+    ],
+    "held": [
+     1.12,
+     -1.12
+    ]
+   }
+  ],
+  "surface_front_km": 18795,
+  "surface_points_given_way": 0
+ }
+]

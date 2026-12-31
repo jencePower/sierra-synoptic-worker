@@ -993,5 +993,16 @@
     ]
    }
   }
+ },
+ "stage6.1": {
+  "rules": "89cddce",
+  "version": "SYS-0.2",
+  "fresh61": "used once 2026-12-31",
+  "eu61": "used once 2026-12-31",
+  "sealed": [
+   "fresh7",
+   "eu7"
+  ],
+  "doc": "occlusions-stage6.1.md"
  }
 }
