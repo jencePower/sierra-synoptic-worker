@@ -33,24 +33,15 @@ def dwd():
     for f in c[:3]: save("dwd_" + os.path.basename(f), get("https://opendata.dwd.de/weather/charts/analysis/" + f))
     return r
 def emb():
-    r = {}; b = get("http://download.dwd.de/pub/EMB/", t=90).decode("utf8", "replace"); r["html"] = re.sub(r"<[^>]+>", " ", b)[:3000]; L = re.findall(r'href="([^"?/][^"?]*)"', b); r["links"] = L[:60]
-    for l in L[:12]:
-        if l.endswith("/"):
-            time.sleep(1)
-            try: r[l] = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", get("http://download.dwd.de/pub/EMB/" + l, t=90).decode("utf8", "replace")))[:1500]
-            except Exception as e: r[l] = repr(e)[:200]
-    z = [l for l in L if l.lower().endswith(".zip")]
-    if z:   # table of contents only: read the end of the last archive with a range request
-        import zipfile, io
-        class R(io.RawIOBase):
-            def __init__(s, u): s.u = u; s.p = 0; q = urllib.request.Request(u, method="HEAD"); h = urllib.request.urlopen(q, timeout=60).headers; s.n = int(h["Content-Length"]); r["size"] = s.n; r["ranges"] = h.get("Accept-Ranges")
-            def seekable(s): return True
-            def readable(s): return True
-            def seek(s, o, w=0): s.p = o if w == 0 else s.p + o if w == 1 else s.n + o; return s.p
-            def tell(s): return s.p
-            def readinto(s, b):
-                if s.p >= s.n: return 0
-                d = get(s.u, {"Range": "bytes=%d-%d" % (s.p, min(s.n, s.p + len(b)) - 1)}, 120); b[:len(d)] = d; s.p += len(d); return len(d)
-        Z = zipfile.ZipFile(io.BufferedReader(R("http://download.dwd.de/pub/EMB/" + z[-1]), 1 << 20)); N = Z.infolist(); r["toc"] = [z[-1], len(N)] + [(i.filename, i.file_size) for i in N if re.search(r"bwk|boden|dwdna|ana", i.filename, re.I)][:40]; r["toc_any"] = [i.filename for i in N[:: max(1, len(N) // 40)]]
+    # one month, one download: which surface charts are inside, and in which format
+    import zipfile, shutil, subprocess
+    r = {}; u = "http://download.dwd.de/pub/EMB/EMB_September_2026.zip"
+    q = urllib.request.Request(u, headers={"User-Agent": "sierra-synoptic-worker (research, one download)"})
+    with urllib.request.urlopen(q, timeout=300) as a, open("/tmp/m.zip", "wb") as b: shutil.copyfileobj(a, b, 1 << 20)
+    Z = zipfile.ZipFile("/tmp/m.zip"); r["outer"] = [(i.filename, i.file_size) for i in Z.infolist()]
+    for k in ("surface_na", "surface_nh"):
+        n = [x for x in Z.namelist() if k in x][0]; Z.extract(n, "/tmp"); Y = zipfile.ZipFile("/tmp/" + n); I = [i for i in Y.infolist() if i.file_size]
+        r[k] = [len(I), sum(i.file_size for i in I)] + [(i.filename, i.file_size) for i in I[:24]]
+        for i in I[5:7]: save("sample_" + k + "_" + os.path.basename(i.filename), Y.read(i))
     return r
-step("knmi", knmi); step("emb", emb); save("report.json", json.dumps(rep, indent=1).encode()); print(json.dumps(rep, indent=1)[:9000])
+step("emb", emb); save("report.json", json.dumps(rep, indent=1).encode()); print(json.dumps(rep, indent=1)[:9000])
