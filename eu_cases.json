@@ -1,5 +1,5 @@
 {
- "note": "European and North Atlantic validation dates, fixed before any chart was compared: every fifth day of the DWD archive (March to September 2026), 00 and 12 UTC in turn, whatever the weather. Fields: one ECMWF run, started 12 h before the chart, steps 0, 6, 9, 12, 15 h (the chart is valid at +12 h). eutune: may be looked at. eu61: one-time validation of stage 6.1. eu7: sealed for the stage after. eurev: 42 further dates (2nd, 7th, ... 27th, 00 and 12 UTC in turn), added 31 Dec 2026 for the V37 review with every algorithm frozen at v36.6: independent dates for the comparison of products.",
+ "note": "European and North Atlantic validation dates, fixed before any chart was compared: every fifth day of the DWD archive (March to September 2026), 00 and 12 UTC in turn, whatever the weather. Fields: one ECMWF run, started 12 h before the chart, steps 0, 6, 9, 12, 15 h (the chart is valid at +12 h). eutune: may be looked at. eu61: one-time validation of stage 6.1. eu7: sealed for the stage after. eurev: 42 further dates (2nd, 7th, ... 27th, 00 and 12 UTC in turn), added 31 Dec 2026 for the V37 review with every algorithm frozen at v36.6: independent dates for the comparison of products. eu38: 6 more September dates, added 31 Dec 2026 before V38 was written. The one-time European test of V38 is eu7 + eu38 (12 September dates); every September date, also those of eurev, stays out of its development.",
  "steps": [
   0,
   6,
@@ -428,6 +428,36 @@
    "id": "v20260927",
    "valid": "2026-09-27T12:00Z",
    "split": "eurev"
+  },
+  {
+   "id": "v20260901",
+   "valid": "2026-09-01T12:00Z",
+   "split": "eu38"
+  },
+  {
+   "id": "v20260906",
+   "valid": "2026-09-06T00:00Z",
+   "split": "eu38"
+  },
+  {
+   "id": "v20260911",
+   "valid": "2026-09-11T12:00Z",
+   "split": "eu38"
+  },
+  {
+   "id": "v20260916",
+   "valid": "2026-09-16T00:00Z",
+   "split": "eu38"
+  },
+  {
+   "id": "v20260921",
+   "valid": "2026-09-21T12:00Z",
+   "split": "eu38"
+  },
+  {
+   "id": "v20260926",
+   "valid": "2026-09-26T00:00Z",
+   "split": "eu38"
   }
  ]
 }
