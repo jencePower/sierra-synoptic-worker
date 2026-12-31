@@ -1,0 +1,102 @@
+
+===== FINeu.jl 12 charts, analysed km per chart 9219
+RAW OFD                       P [0.2  0.36 0.49 0.59] | R [0.34 0.59 0.74 0.86] | CSI [0.146 0.286 0.416 0.54 ] | offs 66 | lines 17.5 km 19732 mean 1127 iso 2.3 dup 1.2 | longest 0.85 pieces 1.46
+SYN-0.1                       P [0.22 0.39 0.51 0.61] | R [0.29 0.52 0.66 0.79] | CSI [0.142 0.285 0.404 0.524] | offs 71 | lines 10.2 km 15589 mean 1520 iso 0.3 dup 0.1 | longest 0.89 pieces 1.27
+ZONE-AWARE                    P [0.22 0.39 0.52 0.63] | R [0.33 0.57 0.71 0.82] | CSI [0.153 0.3   0.43  0.558] | offs 65 | lines 14.2 km 17749 mean 1245 iso 1.6 dup 0.9 | longest 0.87 pieces 1.41
+CONTINUOUS                    P [0.22 0.39 0.53 0.64] | R [0.33 0.57 0.71 0.82] | CSI [0.151 0.301 0.434 0.559] | offs 65 | lines 13.6 km 17984 mean 1324 iso 1.5 dup 0.8 | longest 0.87 pieces 1.41
+925 hPa                       P [0.21 0.41 0.54 0.71] | R [0.17 0.34 0.48 0.64] | CSI [0.103 0.23  0.338 0.507] | offs 92 | lines 10.8 km 9426 mean 876 iso 1.7 dup 0.5 | longest 0.84 pieces 1.41
+SURFACE v36.4                 P [0.23 0.44 0.58 0.75] | R [0.19 0.39 0.53 0.68] | CSI [0.117 0.26  0.38  0.553] | offs 84 | lines 10.4 km 10478 mean 1005 iso 1.6 dup 0.5 | longest 0.87 pieces 1.39
+SYSTEMS v36.6                 P [0.23 0.43 0.57 0.74] | R [0.19 0.39 0.53 0.68] | CSI [0.117 0.257 0.377 0.551] | offs 84 | lines 12.2 km 10296 mean 846 iso 1.8 dup 0.7 | longest 0.83 pieces 1.58
+FUSION                        P [0.32 0.51 0.61 0.77] | R [0.42 0.67 0.77 0.88] | CSI [0.222 0.408 0.521 0.698] | offs 53 | lines 13.1 km 15367 mean 1174 iso 1.6 dup 1.1 | longest 0.84 pieces 1.52
+FUSION without consolidation  P [0.34 0.53 0.62 0.76] | R [0.39 0.64 0.76 0.88] | CSI [0.224 0.411 0.519 0.694] | offs 57 | lines 15.7 km 12558 mean 801 iso 1.8 dup 1.2 | longest 0.80 pieces 1.66
+FUSION thermal                P [0.31 0.48 0.57 0.7 ] | R [0.4  0.62 0.73 0.81] | CSI [0.21  0.372 0.466 0.602] | offs 51 | lines 12.5 km 15650 mean 1252 iso 1.3 dup 0.9 | longest 0.84 pieces 1.50
+FUSION dynamical              P [0.31 0.49 0.59 0.73] | R [0.38 0.61 0.72 0.85] | CSI [0.205 0.372 0.48  0.648] | offs 57 | lines 13.5 km 14275 mean 1057 iso 2.6 dup 0.7 | longest 0.85 pieces 1.42
+FUSION novort                 P [0.28 0.49 0.66 0.78] | R [0.31 0.53 0.68 0.8 ] | CSI [0.174 0.343 0.504 0.651] | offs 69 | lines 9.2 km 12951 mean 1400 iso 0.8 dup 0.1 | longest 0.86 pieces 1.35
+FUSION CSI ranges [(50, [0.172, 0.284]), (100, [0.345, 0.484]), (150, [0.449, 0.6]), (250, [0.627, 0.769])]
+  FUSION minus RAW OFD                       50: +0.076 [+0.037 +0.123] 100: +0.122 [+0.077 +0.175] 150: +0.105 [+0.059 +0.159] 250: +0.158 [+0.110 +0.217] | better on 92 % of charts
+  FUSION minus SYN-0.1                       50: +0.080 [+0.042 +0.127] 100: +0.124 [+0.080 +0.178] 150: +0.117 [+0.062 +0.178] 250: +0.174 [+0.120 +0.242] | better on 92 % of charts
+  FUSION minus ZONE-AWARE                    50: +0.068 [+0.030 +0.119] 100: +0.109 [+0.061 +0.164] 150: +0.090 [+0.038 +0.150] 250: +0.140 [+0.088 +0.204] | better on 92 % of charts
+  FUSION minus CONTINUOUS                    50: +0.071 [+0.034 +0.120] 100: +0.107 [+0.060 +0.162] 150: +0.087 [+0.030 +0.143] 250: +0.139 [+0.080 +0.204] | better on 92 % of charts
+  FUSION minus 925 hPa                       50: +0.119 [+0.074 +0.180] 100: +0.179 [+0.106 +0.255] 150: +0.182 [+0.118 +0.263] 250: +0.191 [+0.126 +0.257] | better on 100 % of charts
+  FUSION minus SURFACE v36.4                 50: +0.104 [+0.055 +0.163] 100: +0.148 [+0.072 +0.227] 150: +0.140 [+0.085 +0.215] 250: +0.145 [+0.090 +0.211] | better on 100 % of charts
+  FUSION minus SYSTEMS v36.6                 50: +0.105 [+0.057 +0.164] 100: +0.151 [+0.080 +0.228] 150: +0.143 [+0.090 +0.216] 250: +0.147 [+0.096 +0.214] | better on 100 % of charts
+  FUSION minus FUSION without consolidation  50: -0.002 [-0.006 +0.001] 100: -0.003 [-0.012 +0.007] 150: +0.001 [-0.012 +0.014] 250: +0.004 [-0.006 +0.014] | better on 83 % of charts
+  FUSION minus FUSION thermal                50: +0.011 [-0.001 +0.025] 100: +0.037 [+0.016 +0.061] 150: +0.055 [+0.027 +0.091] 250: +0.096 [+0.054 +0.152] | better on 100 % of charts
+  FUSION minus FUSION dynamical              50: +0.016 [+0.001 +0.033] 100: +0.036 [+0.008 +0.064] 150: +0.040 [+0.012 +0.074] 250: +0.050 [+0.012 +0.093] | better on 92 % of charts
+  FUSION minus FUSION novort                 50: +0.047 [+0.007 +0.098] 100: +0.065 [+0.016 +0.119] 150: +0.017 [-0.027 +0.071] 250: +0.047 [+0.004 +0.107] | better on 83 % of charts
+  type ZONE-AWARE      right 0.57 of located | typed 0.99, right among typed 0.57 | recall cold 0.83 occl 0.00 warm 0.54 | precision cold 0.71 stat 0.00 warm 0.57
+  type SURFACE v36.4   right 0.62 of located | typed 1.00, right among typed 0.62 | recall cold 0.83 occl 0.00 warm 0.73 | precision cold 0.73 stat 0.00 warm 0.61
+  type SYSTEMS v36.6   right 0.62 of located | typed 1.00, right among typed 0.62 | recall cold 0.78 occl 0.20 warm 0.65 | precision cold 0.77 occl 0.42 stat 0.00 warm 0.65
+  type FUSION          right 0.67 of located | typed 0.89, right among typed 0.75 | recall cold 0.82 occl 0.34 warm 0.67 | precision cold 0.82 occl 0.56 warm 0.72
+  deepening               22637 km recall 100/250: CONTINUOUS 0.67/0.89 SYSTEMS v36.6 0.56/0.87 FUSION 0.77/0.95 | occl 0.35/0.26
+  steady                  31829 km recall 100/250: CONTINUOUS 0.52/0.79 SYSTEMS v36.6 0.31/0.58 FUSION 0.63/0.85 | occl 0.29/0.32
+  filling                  7856 km recall 100/250: CONTINUOUS 0.37/0.59 SYSTEMS v36.6 0.18/0.46 FUSION 0.59/0.86 | occl 0.27/0.39
+  no low within 1000 km   48307 km recall 100/250: CONTINUOUS 0.58/0.85 SYSTEMS v36.6 0.40/0.69 FUSION 0.65/0.88 | occl 0.05/0.06
+
+===== FINnam.jl 32 charts, analysed km per chart 7362
+RAW OFD                       P [0.17 0.31 0.42 0.57] | R [0.16 0.31 0.42 0.58] | CSI [0.091 0.183 0.264 0.401] | offs 94 | lines 8.5 km 10909 mean 1283 iso 1.1 dup 0.3 | longest 0.87 pieces 1.54
+SYN-0.1                       P [0.18 0.33 0.43 0.58] | R [0.14 0.27 0.37 0.51] | CSI [0.087 0.173 0.249 0.374] | offs 95 | lines 5.8 km 9540 mean 1659 iso 0.2 dup 0.0 | longest 0.92 pieces 1.33
+ZONE-AWARE                    P [0.19 0.34 0.45 0.61] | R [0.16 0.3  0.4  0.55] | CSI [0.094 0.187 0.269 0.409] | offs 93 | lines 7.0 km 9949 mean 1415 iso 0.9 dup 0.2 | longest 0.88 pieces 1.50
+CONTINUOUS                    P [0.18 0.34 0.45 0.61] | R [0.16 0.3  0.4  0.55] | CSI [0.092 0.186 0.268 0.408] | offs 92 | lines 6.4 km 10051 mean 1561 iso 0.8 dup 0.2 | longest 0.90 pieces 1.45
+925 hPa                       P [0.26 0.45 0.57 0.69] | R [0.15 0.28 0.36 0.46] | CSI [0.107 0.209 0.287 0.381] | offs 77 | lines 6.7 km 6637 mean 992 iso 1.3 dup 0.2 | longest 0.84 pieces 1.57
+SURFACE v36.4                 P [0.25 0.44 0.58 0.72] | R [0.17 0.32 0.42 0.55] | CSI [0.113 0.228 0.322 0.455] | offs 83 | lines 7.8 km 7527 mean 967 iso 1.2 dup 0.4 | longest 0.85 pieces 1.64
+SYSTEMS v36.6                 P [0.25 0.44 0.58 0.72] | R [0.17 0.32 0.42 0.55] | CSI [0.113 0.229 0.324 0.456] | offs 82 | lines 8.0 km 7387 mean 927 iso 1.2 dup 0.4 | longest 0.84 pieces 1.66
+FUSION                        P [0.3  0.49 0.61 0.75] | R [0.3  0.5  0.64 0.78] | CSI [0.176 0.328 0.452 0.615] | offs 68 | lines 11.3 km 10603 mean 934 iso 2.1 dup 0.2 | longest 0.77 pieces 1.75
+FUSION without consolidation  P [0.3  0.48 0.6  0.74] | R [0.28 0.48 0.63 0.78] | CSI [0.169 0.319 0.446 0.608] | offs 75 | lines 13.9 km 8752 mean 629 iso 2.2 dup 0.5 | longest 0.73 pieces 1.97
+FUSION thermal                P [0.26 0.41 0.52 0.67] | R [0.24 0.4  0.5  0.65] | CSI [0.143 0.255 0.344 0.496] | offs 73 | lines 11.1 km 10368 mean 937 iso 1.5 dup 0.2 | longest 0.78 pieces 1.73
+FUSION dynamical              P [0.28 0.47 0.59 0.73] | R [0.29 0.49 0.62 0.77] | CSI [0.168 0.316 0.433 0.599] | offs 70 | lines 12.2 km 10734 mean 880 iso 2.8 dup 0.4 | longest 0.77 pieces 1.79
+FUSION novort                 P [0.27 0.5  0.65 0.79] | R [0.2  0.37 0.5  0.65] | CSI [0.13  0.268 0.395 0.554] | offs 87 | lines 6.4 km 7266 mean 1134 iso 1.7 dup 0.0 | longest 0.85 pieces 1.52
+FUSION CSI ranges [(50, [0.152, 0.201]), (100, [0.295, 0.364]), (150, [0.413, 0.495]), (250, [0.578, 0.655])]
+  FUSION minus RAW OFD                       50: +0.086 [+0.061 +0.108] 100: +0.145 [+0.116 +0.173] 150: +0.189 [+0.151 +0.224] 250: +0.214 [+0.172 +0.256] | better on 91 % of charts
+  FUSION minus SYN-0.1                       50: +0.090 [+0.064 +0.116] 100: +0.155 [+0.120 +0.186] 150: +0.203 [+0.164 +0.242] 250: +0.241 [+0.197 +0.288] | better on 91 % of charts
+  FUSION minus ZONE-AWARE                    50: +0.082 [+0.057 +0.105] 100: +0.141 [+0.114 +0.172] 150: +0.183 [+0.146 +0.215] 250: +0.206 [+0.165 +0.246] | better on 91 % of charts
+  FUSION minus CONTINUOUS                    50: +0.084 [+0.058 +0.108] 100: +0.142 [+0.112 +0.171] 150: +0.184 [+0.153 +0.213] 250: +0.207 [+0.167 +0.251] | better on 91 % of charts
+  FUSION minus 925 hPa                       50: +0.069 [+0.043 +0.096] 100: +0.119 [+0.082 +0.157] 150: +0.165 [+0.127 +0.205] 250: +0.234 [+0.178 +0.289] | better on 97 % of charts
+  FUSION minus SURFACE v36.4                 50: +0.064 [+0.038 +0.089] 100: +0.100 [+0.067 +0.132] 150: +0.130 [+0.093 +0.166] 250: +0.160 [+0.120 +0.205] | better on 94 % of charts
+  FUSION minus SYSTEMS v36.6                 50: +0.063 [+0.039 +0.087] 100: +0.099 [+0.062 +0.132] 150: +0.128 [+0.092 +0.166] 250: +0.159 [+0.119 +0.205] | better on 94 % of charts
+  FUSION minus FUSION without consolidation  50: +0.007 [+0.002 +0.013] 100: +0.010 [+0.002 +0.017] 150: +0.006 [-0.002 +0.014] 250: +0.007 [-0.000 +0.014] | better on 69 % of charts
+  FUSION minus FUSION thermal                50: +0.033 [+0.019 +0.047] 100: +0.074 [+0.053 +0.095] 150: +0.108 [+0.079 +0.137] 250: +0.119 [+0.082 +0.155] | better on 81 % of charts
+  FUSION minus FUSION dynamical              50: +0.009 [-0.003 +0.022] 100: +0.012 [-0.009 +0.031] 150: +0.019 [-0.007 +0.047] 250: +0.016 [-0.018 +0.052] | better on 53 % of charts
+  FUSION minus FUSION novort                 50: +0.046 [+0.018 +0.075] 100: +0.060 [+0.027 +0.094] 150: +0.057 [+0.023 +0.090] 250: +0.061 [+0.026 +0.100] | better on 66 % of charts
+  type ZONE-AWARE      right 0.62 of located | typed 0.99, right among typed 0.63 | recall cold 0.74 occl 0.00 stat 0.45 warm 0.74 | precision cold 0.79 stat 0.58 warm 0.35
+  type SURFACE v36.4   right 0.49 of located | typed 1.00, right among typed 0.49 | recall cold 0.70 occl 0.00 stat 0.18 warm 0.86 | precision cold 0.77 stat 0.44 warm 0.22
+  type SYSTEMS v36.6   right 0.49 of located | typed 1.00, right among typed 0.49 | recall cold 0.69 occl 0.28 stat 0.18 warm 0.85 | precision cold 0.77 occl 0.69 stat 0.44 warm 0.23
+  type FUSION          right 0.59 of located | typed 0.83, right among typed 0.70 | recall cold 0.71 occl 0.09 stat 0.58 warm 0.25 | precision cold 0.77 occl 1.00 stat 0.65 warm 0.46
+  deepening               29635 km recall 100/250: CONTINUOUS 0.43/0.68 SYSTEMS v36.6 0.38/0.65 FUSION 0.59/0.87 | occl 0.00/0.07
+  steady                  55786 km recall 100/250: CONTINUOUS 0.24/0.50 SYSTEMS v36.6 0.33/0.55 FUSION 0.56/0.81 | occl 0.08/0.05
+  filling                 41252 km recall 100/250: CONTINUOUS 0.26/0.49 SYSTEMS v36.6 0.25/0.45 FUSION 0.51/0.79 | occl 0.15/0.05
+  no low within 1000 km  108914 km recall 100/250: CONTINUOUS 0.30/0.57 SYSTEMS v36.6 0.33/0.57 FUSION 0.45/0.73 | occl 0.00/0.00
+
+===== FINnat.jl 32 charts, analysed km per chart 1713
+RAW OFD                       P [0.16 0.31 0.4  0.54] | R [0.23 0.45 0.58 0.74] | CSI [0.103 0.227 0.311 0.451] | offs 79 | lines 4.1 km 6359 mean 1553 iso 0.3 dup 0.2 | longest 0.87 pieces 1.70
+SYN-0.1                       P [0.15 0.31 0.41 0.55] | R [0.19 0.39 0.51 0.67] | CSI [0.092 0.211 0.294 0.43 ] | offs 85 | lines 3.0 km 5793 mean 1911 iso 0.1 dup 0.0 | longest 0.93 pieces 1.46
+ZONE-AWARE                    P [0.17 0.33 0.43 0.57] | R [0.23 0.45 0.57 0.72] | CSI [0.108 0.236 0.324 0.465] | offs 78 | lines 3.7 km 6063 mean 1630 iso 0.2 dup 0.1 | longest 0.89 pieces 1.62
+CONTINUOUS                    P [0.17 0.34 0.43 0.57] | R [0.23 0.45 0.56 0.71] | CSI [0.11  0.239 0.324 0.467] | offs 76 | lines 3.7 km 6083 mean 1649 iso 0.2 dup 0.2 | longest 0.89 pieces 1.62
+925 hPa                       P [0.18 0.33 0.45 0.56] | R [0.2  0.39 0.51 0.65] | CSI [0.105 0.219 0.314 0.433] | offs 82 | lines 3.4 km 4609 mean 1365 iso 0.5 dup 0.0 | longest 0.83 pieces 1.80
+SURFACE v36.4                 P [0.19 0.36 0.48 0.61] | R [0.2  0.39 0.51 0.65] | CSI [0.108 0.229 0.332 0.458] | offs 83 | lines 2.9 km 4880 mean 1679 iso 0.3 dup 0.0 | longest 0.83 pieces 1.79
+SYSTEMS v36.6                 P [0.19 0.36 0.49 0.61] | R [0.21 0.41 0.55 0.69] | CSI [0.109 0.237 0.348 0.481] | offs 85 | lines 3.2 km 4797 mean 1490 iso 0.4 dup 0.1 | longest 0.84 pieces 1.81
+FUSION                        P [0.26 0.45 0.56 0.69] | R [0.33 0.54 0.65 0.78] | CSI [0.172 0.324 0.434 0.574] | offs 61 | lines 3.6 km 4754 mean 1334 iso 0.4 dup 0.0 | longest 0.89 pieces 1.70
+FUSION without consolidation  P [0.27 0.45 0.57 0.68] | R [0.3  0.51 0.65 0.77] | CSI [0.164 0.315 0.435 0.569] | offs 67 | lines 3.9 km 3592 mean 912 iso 0.5 dup 0.1 | longest 0.84 pieces 2.01
+FUSION thermal                P [0.21 0.36 0.46 0.58] | R [0.28 0.43 0.54 0.65] | CSI [0.136 0.244 0.327 0.442] | offs 62 | lines 4.0 km 5111 mean 1277 iso 0.2 dup 0.1 | longest 0.82 pieces 1.90
+FUSION dynamical              P [0.26 0.46 0.58 0.7 ] | R [0.36 0.58 0.72 0.81] | CSI [0.179 0.346 0.471 0.604] | offs 58 | lines 4.1 km 5054 mean 1234 iso 0.4 dup 0.1 | longest 0.86 pieces 1.78
+FUSION novort                 P [0.23 0.45 0.57 0.73] | R [0.21 0.39 0.49 0.62] | CSI [0.122 0.265 0.361 0.503] | offs 75 | lines 2.2 km 3946 mean 1778 iso 0.1 dup 0.1 | longest 0.88 pieces 1.65
+FUSION CSI ranges [(50, [0.132, 0.216]), (100, [0.249, 0.41]), (150, [0.347, 0.521]), (250, [0.478, 0.663])]
+  FUSION minus RAW OFD                       50: +0.069 [+0.045 +0.091] 100: +0.097 [+0.055 +0.143] 150: +0.123 [+0.082 +0.170] 250: +0.122 [+0.067 +0.182] | better on 62 % of charts
+  FUSION minus SYN-0.1                       50: +0.080 [+0.055 +0.106] 100: +0.112 [+0.067 +0.165] 150: +0.140 [+0.092 +0.187] 250: +0.144 [+0.092 +0.199] | better on 72 % of charts
+  FUSION minus ZONE-AWARE                    50: +0.064 [+0.041 +0.088] 100: +0.088 [+0.042 +0.135] 150: +0.110 [+0.068 +0.159] 250: +0.108 [+0.049 +0.169] | better on 62 % of charts
+  FUSION minus CONTINUOUS                    50: +0.062 [+0.039 +0.087] 100: +0.085 [+0.041 +0.134] 150: +0.110 [+0.070 +0.157] 250: +0.107 [+0.053 +0.164] | better on 62 % of charts
+  FUSION minus 925 hPa                       50: +0.066 [+0.026 +0.109] 100: +0.104 [+0.053 +0.171] 150: +0.120 [+0.068 +0.176] 250: +0.141 [+0.069 +0.217] | better on 50 % of charts
+  FUSION minus SURFACE v36.4                 50: +0.064 [+0.023 +0.104] 100: +0.094 [+0.034 +0.157] 150: +0.102 [+0.049 +0.158] 250: +0.116 [+0.041 +0.191] | better on 50 % of charts
+  FUSION minus SYSTEMS v36.6                 50: +0.062 [+0.025 +0.106] 100: +0.087 [+0.030 +0.147] 150: +0.086 [+0.035 +0.135] 250: +0.093 [+0.017 +0.161] | better on 50 % of charts
+  FUSION minus FUSION without consolidation  50: +0.008 [-0.003 +0.020] 100: +0.008 [-0.007 +0.025] 150: -0.001 [-0.016 +0.013] 250: +0.005 [-0.010 +0.018] | better on 38 % of charts
+  FUSION minus FUSION thermal                50: +0.036 [+0.019 +0.053] 100: +0.080 [+0.045 +0.115] 150: +0.108 [+0.067 +0.148] 250: +0.131 [+0.088 +0.180] | better on 56 % of charts
+  FUSION minus FUSION dynamical              50: -0.007 [-0.024 +0.007] 100: -0.023 [-0.056 +0.013] 150: -0.037 [-0.081 +0.007] 250: -0.030 [-0.082 +0.018] | better on 34 % of charts
+  FUSION minus FUSION novort                 50: +0.049 [+0.025 +0.072] 100: +0.059 [+0.007 +0.110] 150: +0.073 [+0.020 +0.129] 250: +0.071 [+0.002 +0.143] | better on 50 % of charts
+  type ZONE-AWARE      right 0.48 of located | typed 0.98, right among typed 0.49 | recall cold 0.81 occl 0.00 stat 0.27 warm 0.58 | precision cold 0.44 stat 0.37 warm 0.69
+  type SURFACE v36.4   right 0.55 of located | typed 1.00, right among typed 0.55 | recall cold 0.86 occl 0.00 stat 0.11 warm 0.70 | precision cold 0.68 stat 0.18 warm 0.62
+  type SYSTEMS v36.6   right 0.56 of located | typed 1.00, right among typed 0.56 | recall cold 0.81 occl 0.26 stat 0.10 warm 0.70 | precision cold 0.69 occl 0.72 stat 0.18 warm 0.65
+  type FUSION          right 0.39 of located | typed 0.66, right among typed 0.60 | recall cold 0.58 occl 0.52 stat 0.08 warm 0.32 | precision cold 0.62 occl 0.55 stat 0.58 warm 0.87
+  deepening               14322 km recall 100/250: CONTINUOUS 0.61/0.86 SYSTEMS v36.6 0.52/0.83 FUSION 0.66/0.91 | occl 0.36/0.30
+  steady                  18645 km recall 100/250: CONTINUOUS 0.32/0.57 SYSTEMS v36.6 0.31/0.55 FUSION 0.43/0.66 | occl 0.38/0.34
+  filling                  6529 km recall 100/250: CONTINUOUS 0.59/0.93 SYSTEMS v36.6 0.47/0.81 FUSION 0.74/0.98 | occl 0.24/0.14
+  no low within 1000 km   15321 km recall 100/250: CONTINUOUS 0.39/0.67 SYSTEMS v36.6 0.40/0.68 FUSION 0.46/0.70 | occl 0.00/0.04

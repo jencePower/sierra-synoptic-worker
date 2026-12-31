@@ -26,4 +26,6 @@ try{const SY=require('./systems.js'),LS={deep:'D',low:'L',elevated:'E',single:'S
   o.sys=SY.pack(SY.diagnose(M,L.fields.msl,deep),M,Q.lines,inD);}catch(e){console.error('systems: '+(e&&e.message||e));}
 /* fields for the occlusions of the whole run (occbuild.js), removed before publication */
 try{require('./occbuild.js').save(of.replace(/\.vert$/,'')+'.ev',M,L.fields.msl,{run:o.run,step_h:o.step_h,domain:D});}catch(e){console.error('occlusion fields: '+(e&&e.message||e));}
+/* fields for the combined evidence engine (fusebuild.js), removed before publication */
+try{const FU=require('./fusion.js');fs.writeFileSync(of.replace(/\.vert$/,'')+'.fu',FU.pack(FU.step(M,L,a,{run:o.run,step_h:o.step_h,domain:D})));}catch(e){console.error('fusion fields: '+(e&&e.message||e));}
 const body=JSON.stringify(o);fs.writeFileSync(of,body);console.log(JSON.stringify({bytes:body.length,fronts:Object.fromEntries(Object.entries(lev).map(([k,v])=>[k,v.length])),links:links.length,sfc:o.sfc.length}));
