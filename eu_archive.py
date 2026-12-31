@@ -30,6 +30,20 @@ def charts(out, rep):
         J = dict(source="Deutscher Wetterdienst (DWD), Europaeischer Wetterbericht, surface analysis North Atlantic/Europe; front lines digitised by dwd_fronts.py", month=k,
                  types="c cold, w warm, o occluded, u drawn without a symbol", charts={"%s-%s-%sT%s:00Z" % (v[:4], v[4:6], v[6:8], v[8:10]): dict(r, issued=best[v][0]) for v, r in R.items()})
         open(t, "w").write(json.dumps(J, separators=(",", ":"))); rep[k] = dict(charts=len(R), failed=[v for v, r in R.items() if "error" in r][:9], first_error=next((r["error"] for r in R.values() if "error" in r), None), members=len(Y.namelist())); print(k, rep[k], flush=True)
+def live(out, rep):
+    """charts of the last 48 h, every 6 h, from DWD open data (deleted there afterwards) -> dwd/live-YYYY-MM.json"""
+    import urllib.parse
+    U = "https://opendata.dwd.de/weather/charts/analysis/"; h = urllib.request.urlopen(urllib.request.Request(U, headers=UA), timeout=60).read().decode("utf8", "replace"); best = {}; new = 0
+    for l in re.findall(r'href="([^"]+png)"', h):
+        m = re.search(r"EDZW_(\d{14})_.*ana_bwkman_dwdna_.*_(\d{12})_WV12SW\.png$", urllib.parse.unquote(l))
+        if m and m[1] > best.get(m[2], ("",))[0]: best[m[2]] = (m[1], l)
+    os.makedirs(out + "/dwd", exist_ok=True)
+    for v, (iss, l) in sorted(best.items()):
+        k = "%s-%s" % (v[:4], v[4:6]); p = out + "/dwd/live-" + k + ".json"; J = json.load(open(p)) if os.path.exists(p) else dict(source="Deutscher Wetterdienst (DWD), opendata.dwd.de, surface analysis North Atlantic/Europe; front lines digitised by dwd_fronts.py", month=k, types="c cold, w warm, o occluded, u drawn without a symbol", charts={})
+        t = "%s-%s-%sT%s:00Z" % (v[:4], v[4:6], v[6:8], v[8:10])
+        if J["charts"].get(t, {}).get("issued", "") >= iss: continue
+        _, r = one((v, urllib.request.urlopen(urllib.request.Request(U + l, headers=UA), timeout=120).read())); J["charts"][t] = dict(r, issued=iss); open(p, "w").write(json.dumps(J, separators=(",", ":"))); new += 1; time.sleep(1)
+    rep["live"] = dict(listed=len(best), new=new)
 def case(c, out, steps, reg):
     import run_pipeline as RP, mirror as MI, build_library as BL, ifs_levels as LV
     v = datetime.datetime.strptime(c["valid"], "%Y-%m-%dT%H:%MZ"); run = v - datetime.timedelta(hours=12); o = os.path.join(out, c["id"]); nm = lambda h, e: "%s/%s.h%d.%s.gz" % (o, reg, h, e)
@@ -49,8 +63,12 @@ def case(c, out, steps, reg):
     except Exception as e: return "FAILED " + repr(e)[:300]
 if __name__ == "__main__":
     out = sys.argv[1]; os.makedirs(out, exist_ok=True); rep = {}; t0 = time.time()
-    try: charts(out, rep)
+    try:
+        if "--live-only" not in sys.argv: charts(out, rep)
     except Exception as e: rep["charts"] = "FAILED " + repr(e)[:300]
+    try: live(out, rep)
+    except Exception as e: rep["live"] = "FAILED " + repr(e)[:300]
+    if "--live-only" in sys.argv: json.dump(rep, open(out + "/report-live.json", "w"), indent=1); print(rep["live"]); sys.exit()
     J = json.load(open(HERE + "/eu_cases.json"))
     with ThreadPoolExecutor(4) as X:
         for c, r in zip(J["cases"], X.map(lambda c: case(c, out, J["steps"], J["region"]) if time.time() - t0 < 4200 else "not started", J["cases"])): rep[c["id"]] = r; print(c["id"], r, flush=True)

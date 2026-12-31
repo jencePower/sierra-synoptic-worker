@@ -2,7 +2,7 @@
 # DWD publishes a quarter at a time and removes it after about half a year: one look a month is enough and polite.
 name: eu-archive
 on:
-  schedule: [{ cron: "17 14 9 * *" }]
+  schedule: [{ cron: "17 14 9 * *" }, { cron: "47 5,17 * * *" }]     # monthly: the quarter files; twice a day: charts that DWD deletes after 48 h
   push:
     branches: [main]
     paths: [eu_archive.py, eu_cases.json, dwd_fronts.py, .github/workflows/eu-archive.yml]
@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install ecmwf-opendata eccodes cfgrib xarray numpy matplotlib contourpy scipy scikit-image pillow
-      - run: rm -rf out/.git out/pair_* out/sample_* out/dwd_* out/*.xml && python3 eu_archive.py out
+      - run: rm -rf out/.git out/pair_* out/sample_* out/dwd_* out/*.xml && python3 eu_archive.py out ${{ github.event.schedule == '47 5,17 * * *' && '--live-only' || '' }}
       - name: Save
         if: always()
         run: |
