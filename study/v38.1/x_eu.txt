@@ -1,0 +1,21 @@
+eu base                            right 0.720 cover 1.00 typed right 0.720 | recall cold 0.82 occl 0.50 warm 0.73 | precision 0.73 0.69 0.70 | cold/warm swapped 0.162 | correct share of all drawn 0.436
+  window +-0, time 0.0: right 0.720 {'cold': np.float64(0.82), 'occl': np.float64(0.5), 'warm': np.float64(0.73)}
+  window +-0, time 0.5: right 0.726 {'cold': np.float64(0.83), 'occl': np.float64(0.5), 'warm': np.float64(0.74)}
+  window +-0, time 1.0: right 0.729 {'cold': np.float64(0.83), 'occl': np.float64(0.49), 'warm': np.float64(0.74)}
+  window +-100, time 0.0: right 0.725 {'cold': np.float64(0.82), 'occl': np.float64(0.51), 'warm': np.float64(0.73)}
+  window +-100, time 0.5: right 0.732 {'cold': np.float64(0.83), 'occl': np.float64(0.51), 'warm': np.float64(0.74)}
+  window +-100, time 1.0: right 0.731 {'cold': np.float64(0.83), 'occl': np.float64(0.5), 'warm': np.float64(0.74)}
+  window +-200, time 0.0: right 0.722 {'cold': np.float64(0.82), 'occl': np.float64(0.51), 'warm': np.float64(0.73)}
+  window +-200, time 0.5: right 0.732 {'cold': np.float64(0.83), 'occl': np.float64(0.51), 'warm': np.float64(0.74)}
+  window +-200, time 1.0: right 0.733 {'cold': np.float64(0.83), 'occl': np.float64(0.51), 'warm': np.float64(0.74)}
+  window +-400, time 0.0: right 0.723 {'cold': np.float64(0.83), 'occl': np.float64(0.51), 'warm': np.float64(0.72)}
+  window +-400, time 0.5: right 0.735 {'cold': np.float64(0.84), 'occl': np.float64(0.51), 'warm': np.float64(0.74)}
+  window +-400, time 1.0: right 0.734 {'cold': np.float64(0.84), 'occl': np.float64(0.51), 'warm': np.float64(0.74)}
+  sequence, change costs 1: right 0.733 {'cold': np.float64(0.83), 'occl': np.float64(0.51), 'warm': np.float64(0.74)}
+  sequence, change costs 2: right 0.734 {'cold': np.float64(0.84), 'occl': np.float64(0.5), 'warm': np.float64(0.74)}
+  sequence, change costs 4: right 0.738 {'cold': np.float64(0.85), 'occl': np.float64(0.52), 'warm': np.float64(0.73)}
+  sequence, change costs 8: right 0.730 {'cold': np.float64(0.84), 'occl': np.float64(0.51), 'warm': np.float64(0.72)}
+  rel<.5           share 0.07, called cold/warm 424, right 0.36
+  contrast<1.5     share 0.06, called cold/warm 311, right 0.43
+  contrast 1.5-3   share 0.08, called cold/warm 521, right 0.51
+  reliable         share 0.86, called cold/warm 7490, right 0.75

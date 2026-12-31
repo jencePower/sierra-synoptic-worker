@@ -1,0 +1,3 @@
+// the live module must give the same types as the study code on stored features. node ftype_parity.js data.jsonl n region
+const fs=require('fs'),FT=require('../fusetype.js'),J=JSON.parse(fs.readFileSync(__dirname+'/../ftype_model.json')),[f,n,r]=process.argv.slice(2),out=[];for(const s of fs.readFileSync(f,'utf8').split('\n').slice(0,+n)){const o=JSON.parse(s),L=o.X.map(S=>S.filter(l=>l.length>1).map(l=>({pts:l.map(q=>({p:[q[0],q[1]],wx:q[8],wy:q[9],nx:q[8],ny:q[9]})),x:l.map(q=>q[11].map(v=>v==null?NaN:v))}))),P=L.map(S=>FT.stepP(S,S.map(l=>l.x),J,r)),R=FT.decide({lines:L[1],P:P[1]},L[1].map(l=>l.x),{lines:L[0],P:P[0]},{lines:L[2],P:P[2]},J);out.push(R.map(l=>l.map(q=>q.ty)));}
+fs.writeFileSync('/tmp/s0/v10/par.json',JSON.stringify(out));

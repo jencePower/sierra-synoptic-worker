@@ -1,0 +1,20 @@
+nat 229 V38 stability 0.723
+all | point by point               right 0.634 cover 1.00 typed right 0.634 | recall cold 0.68 occl 0.73 stat 0.38 warm 0.63 | precision 0.67 0.69 0.49 0.66 | cold/warm swapped 0.105 | correct share of all drawn 0.411
+   + time, line, sequence          right 0.657 cover 1.00 typed right 0.657 | recall cold 0.72 occl 0.72 stat 0.43 warm 0.65 | precision 0.68 0.73 0.54 0.67 | cold/warm swapped 0.110 | correct share of all drawn 0.423
+   orientation rule, open <0.00    right 0.650 cover 0.98 typed right 0.663 | recall cold 0.72 occl 0.72 stat 0.43 warm 0.63 | precision 0.68 0.73 0.54 0.68 | cold/warm swapped 0.099 | correct share of all drawn 0.418
+   orientation rule, open <0.35    right 0.631 cover 0.93 typed right 0.675 | recall cold 0.70 occl 0.71 stat 0.38 warm 0.61 | precision 0.70 0.74 0.54 0.69 | cold/warm swapped 0.089 | correct share of all drawn 0.406
+   orientation rule, open <0.40    right 0.603 cover 0.88 typed right 0.687 | recall cold 0.68 occl 0.68 stat 0.34 warm 0.59 | precision 0.71 0.75 0.56 0.71 | cold/warm swapped 0.084 | correct share of all drawn 0.389
+   orientation rule, open <0.45    right 0.566 cover 0.80 typed right 0.708 | recall cold 0.65 occl 0.64 stat 0.30 warm 0.55 | precision 0.72 0.77 0.59 0.74 | cold/warm swapped 0.069 | correct share of all drawn 0.364
+no older classifier | point by point right 0.635 cover 1.00 typed right 0.635 | recall cold 0.69 occl 0.75 stat 0.34 warm 0.63 | precision 0.66 0.68 0.47 0.68 | cold/warm swapped 0.102 | correct share of all drawn 0.406
+   + time, line, sequence          right 0.651 cover 1.00 typed right 0.651 | recall cold 0.74 occl 0.73 stat 0.37 warm 0.63 | precision 0.66 0.72 0.50 0.69 | cold/warm swapped 0.096 | correct share of all drawn 0.417
+   orientation rule, open <0.00    right 0.645 cover 0.98 typed right 0.657 | recall cold 0.73 occl 0.73 stat 0.37 warm 0.61 | precision 0.67 0.72 0.50 0.69 | cold/warm swapped 0.086 | correct share of all drawn 0.412
+   orientation rule, open <0.35    right 0.618 cover 0.91 typed right 0.676 | recall cold 0.71 occl 0.71 stat 0.33 warm 0.58 | precision 0.69 0.73 0.52 0.72 | cold/warm swapped 0.076 | correct share of all drawn 0.396
+   orientation rule, open <0.40    right 0.582 cover 0.84 typed right 0.697 | recall cold 0.68 occl 0.69 stat 0.25 warm 0.56 | precision 0.70 0.75 0.53 0.74 | cold/warm swapped 0.068 | correct share of all drawn 0.373
+   orientation rule, open <0.45    right 0.533 cover 0.73 typed right 0.728 | recall cold 0.63 occl 0.65 stat 0.17 warm 0.52 | precision 0.72 0.77 0.58 0.77 | cold/warm swapped 0.058 | correct share of all drawn 0.343
+nor SYSTEMS occlusions | point by point right 0.627 cover 1.00 typed right 0.627 | recall cold 0.67 occl 0.75 stat 0.34 warm 0.63 | precision 0.66 0.67 0.48 0.68 | cold/warm swapped 0.098 | correct share of all drawn 0.406
+   + time, line, sequence          right 0.650 cover 1.00 typed right 0.650 | recall cold 0.74 occl 0.73 stat 0.36 warm 0.63 | precision 0.67 0.72 0.49 0.69 | cold/warm swapped 0.096 | correct share of all drawn 0.418
+   orientation rule, open <0.00    right 0.645 cover 0.98 typed right 0.656 | recall cold 0.74 occl 0.73 stat 0.36 warm 0.61 | precision 0.68 0.72 0.49 0.69 | cold/warm swapped 0.086 | correct share of all drawn 0.413
+   orientation rule, open <0.35    right 0.616 cover 0.91 typed right 0.677 | recall cold 0.71 occl 0.72 stat 0.31 warm 0.58 | precision 0.69 0.73 0.51 0.73 | cold/warm swapped 0.075 | correct share of all drawn 0.397
+   orientation rule, open <0.40    right 0.579 cover 0.83 typed right 0.698 | recall cold 0.68 occl 0.69 stat 0.24 warm 0.56 | precision 0.71 0.75 0.54 0.75 | cold/warm swapped 0.068 | correct share of all drawn 0.375
+   orientation rule, open <0.45    right 0.532 cover 0.73 typed right 0.728 | recall cold 0.64 occl 0.65 stat 0.15 warm 0.52 | precision 0.72 0.78 0.58 0.77 | cold/warm swapped 0.059 | correct share of all drawn 0.344
+stability new (each step from its own neighbours) 0.872

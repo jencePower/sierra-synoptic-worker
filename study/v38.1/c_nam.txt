@@ -1,0 +1,7 @@
+nam.jl 240
+V38 types (in sample)              right 0.597 cover 0.85 typed right 0.701 | recall cold 0.68 occl 0.16 stat 0.63 warm 0.27 | precision 0.74 0.70 0.66 0.70 | cold/warm swapped 0.041 | correct share of all drawn 0.357
+SYSTEMS labels                     right 0.313 cover 1.00 typed right 0.313 | recall cold 0.47 occl 0.12 stat 0.13 warm 0.47 | precision 0.75 0.51 0.54 0.21 | cold/warm swapped 0.159 | correct share of all drawn 0.195
+only comb                          right 0.375 cover 0.62 typed right 0.608 | recall cold 0.51 occl 0.00 stat 0.26 warm 0.42 | precision 0.72 0.00 0.60 0.35 | cold/warm swapped 0.081 | correct share of all drawn 0.230
+only trk                           right 0.384 cover 0.62 typed right 0.616 | recall cold 0.52 occl 0.00 stat 0.27 warm 0.42 | precision 0.73 0.00 0.62 0.35 | cold/warm swapped 0.085 | correct share of all drawn 0.236
+only old                           right 0.337 cover 0.63 typed right 0.533 | recall cold 0.53 occl 0.00 stat 0.14 warm 0.46 | precision 0.72 0.00 0.56 0.24 | cold/warm swapped 0.136 | correct share of all drawn 0.208
+only sfc                           right 0.311 cover 0.62 typed right 0.501 | recall cold 0.47 occl 0.00 stat 0.13 warm 0.47 | precision 0.74 0.00 0.53 0.21 | cold/warm swapped 0.160 | correct share of all drawn 0.192

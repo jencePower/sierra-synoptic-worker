@@ -1,0 +1,9 @@
+nat {np.str_('occl'): np.int64(2392), np.str_('stat'): np.int64(1338), np.str_('warm'): np.int64(1591), np.str_('cold'): np.int64(2297)}
+ rare types weighted ^0.00         right 0.631 cover 0.93 typed right 0.675 | recall cold 0.70 occl 0.71 stat 0.38 warm 0.61 | precision 0.70 0.74 0.54 0.69 | cold/warm swapped 0.089 | correct share of all drawn 0.406
+    mean recall 0.602, mean F 0.631
+ rare types weighted ^0.25         right 0.625 cover 0.93 typed right 0.670 | recall cold 0.69 occl 0.69 stat 0.42 warm 0.61 | precision 0.70 0.75 0.51 0.69 | cold/warm swapped 0.086 | correct share of all drawn 0.402
+    mean recall 0.601, mean F 0.629
+ rare types weighted ^0.50         right 0.621 cover 0.93 typed right 0.667 | recall cold 0.67 occl 0.67 stat 0.46 warm 0.61 | precision 0.71 0.75 0.50 0.68 | cold/warm swapped 0.089 | correct share of all drawn 0.398
+    mean recall 0.602, mean F 0.629
+ rare types weighted ^0.75         right 0.618 cover 0.94 typed right 0.661 | recall cold 0.66 occl 0.65 stat 0.50 warm 0.61 | precision 0.71 0.76 0.48 0.68 | cold/warm swapped 0.088 | correct share of all drawn 0.396
+    mean recall 0.605, mean F 0.629

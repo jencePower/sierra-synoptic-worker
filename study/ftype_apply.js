@@ -1,0 +1,3 @@
+// types of V38.1 for stored features (ftype_data.js). node study/ftype_apply.js data.jsonl region out.json
+const fs=require('fs'),FT=require('../fusetype.js'),J=JSON.parse(fs.readFileSync(__dirname+'/../ftype_model.json')),[f,r,of]=process.argv.slice(2),out=[];for(const s of fs.readFileSync(f,'utf8').split('\n')){if(!s)continue;const o=JSON.parse(s),L=o.X.map(S=>S.filter(l=>l.length>1).map(l=>({pts:l.map(q=>({p:[q[0],q[1]],wx:q[8],wy:q[9],nx:q[8],ny:q[9]})),x:l.map(q=>q[11].map(v=>v==null?NaN:v))}))),P=L.map(S=>FT.stepP(S,S.map(l=>l.x),J,r)),at=i=>i<0||i>2?null:{lines:L[i],P:P[i]};out.push([0,1,2].map(i=>L[i].length?FT.decide(at(i),L[i].map(l=>l.x),at(i-1),at(i+1),J).map(l=>l.map(q=>q.ty)):[]));}
+fs.writeFileSync(of,JSON.stringify(out));
