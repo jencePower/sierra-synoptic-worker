@@ -1,5 +1,5 @@
 {
- "note": "European and North Atlantic validation dates, fixed before any chart was compared: every fifth day of the DWD archive (March to September 2026), 00 and 12 UTC in turn, whatever the weather. Fields: one ECMWF run, started 12 h before the chart, steps 0, 6, 9, 12, 15 h (the chart is valid at +12 h). eutune: may be looked at. eu61: one-time validation of stage 6.1. eu7: sealed for the stage after.",
+ "note": "European and North Atlantic validation dates, fixed before any chart was compared: every fifth day of the DWD archive (March to September 2026), 00 and 12 UTC in turn, whatever the weather. Fields: one ECMWF run, started 12 h before the chart, steps 0, 6, 9, 12, 15 h (the chart is valid at +12 h). eutune: may be looked at. eu61: one-time validation of stage 6.1. eu7: sealed for the stage after. eurev: 42 further dates (2nd, 7th, ... 27th, 00 and 12 UTC in turn), added 31 Dec 2026 for the V37 review with every algorithm frozen at v36.6: independent dates for the comparison of products.",
  "steps": [
   0,
   6,
@@ -218,6 +218,216 @@
    "id": "v20260929",
    "valid": "2026-09-29T12:00Z",
    "split": "eu7"
+  },
+  {
+   "id": "v20260302",
+   "valid": "2026-03-02T00:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260307",
+   "valid": "2026-03-07T12:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260312",
+   "valid": "2026-03-12T00:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260317",
+   "valid": "2026-03-17T12:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260322",
+   "valid": "2026-03-22T00:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260327",
+   "valid": "2026-03-27T12:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260402",
+   "valid": "2026-04-02T00:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260407",
+   "valid": "2026-04-07T12:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260412",
+   "valid": "2026-04-12T00:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260417",
+   "valid": "2026-04-17T12:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260422",
+   "valid": "2026-04-22T00:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260427",
+   "valid": "2026-04-27T12:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260502",
+   "valid": "2026-05-02T00:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260507",
+   "valid": "2026-05-07T12:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260512",
+   "valid": "2026-05-12T00:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260517",
+   "valid": "2026-05-17T12:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260522",
+   "valid": "2026-05-22T00:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260527",
+   "valid": "2026-05-27T12:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260602",
+   "valid": "2026-06-02T00:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260607",
+   "valid": "2026-06-07T12:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260612",
+   "valid": "2026-06-12T00:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260617",
+   "valid": "2026-06-17T12:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260622",
+   "valid": "2026-06-22T00:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260627",
+   "valid": "2026-06-27T12:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260702",
+   "valid": "2026-07-02T00:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260707",
+   "valid": "2026-07-07T12:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260712",
+   "valid": "2026-07-12T00:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260717",
+   "valid": "2026-07-17T12:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260722",
+   "valid": "2026-07-22T00:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260727",
+   "valid": "2026-07-27T12:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260802",
+   "valid": "2026-08-02T00:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260807",
+   "valid": "2026-08-07T12:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260812",
+   "valid": "2026-08-12T00:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260817",
+   "valid": "2026-08-17T12:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260822",
+   "valid": "2026-08-22T00:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260827",
+   "valid": "2026-08-27T12:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260902",
+   "valid": "2026-09-02T00:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260907",
+   "valid": "2026-09-07T12:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260912",
+   "valid": "2026-09-12T00:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260917",
+   "valid": "2026-09-17T12:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260922",
+   "valid": "2026-09-22T00:00Z",
+   "split": "eurev"
+  },
+  {
+   "id": "v20260927",
+   "valid": "2026-09-27T12:00Z",
+   "split": "eurev"
   }
  ]
 }
