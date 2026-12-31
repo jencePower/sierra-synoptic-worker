@@ -103,13 +103,21 @@ def do_step(run, s, work, stage, constf):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--out"); ap.add_argument("--work", default="work"); ap.add_argument("--check", action="store_true"); ap.add_argument("--feed", default="")
-    ap.add_argument("--run"); ap.add_argument("--steps"); ap.add_argument("--frozen", action="store_true"); ap.add_argument("--jobs", type=int, default=5); ap.add_argument("--force", action="store_true")
+    ap.add_argument("--run"); ap.add_argument("--steps"); ap.add_argument("--frozen", action="store_true"); ap.add_argument("--jobs", type=int, default=5); ap.add_argument("--force", action="store_true"); ap.add_argument("--wait", type=int, default=0)
     o = ap.parse_args(); t0 = time.time(); steps = [int(s) for s in o.steps.split(",")] if o.steps else STEPS
     run = datetime.datetime.strptime(o.run, "%Y%m%d%H") if o.run else newest(); rid = run.strftime("%Y%m%d%H")
     if o.check:
         try:
             with urllib.request.urlopen(o.feed + "?t=%d" % time.time(), timeout=30) as r: have = published(r.read())
         except Exception as e: have = ""; log("feed not readable:", e)
+        # GitHub starts scheduled jobs late or not at all. A start that comes before the next run is complete therefore waits for it instead of leaving.
+        end = time.time() + 60 * o.wait; nx = datetime.datetime.strptime(rid, "%Y%m%d%H") + datetime.timedelta(hours=12)
+        if not o.force and rid <= have and o.wait and datetime.datetime.utcnow() + datetime.timedelta(minutes=o.wait) > nx + datetime.timedelta(hours=7):
+            log("published", have, "| waiting for", nx.strftime("%Y%m%d%H"), "until", datetime.datetime.utcfromtimestamp(end).strftime("%H:%M UTC"))
+            while rid <= have and time.time() < end:
+                time.sleep(600)
+                try: rid = newest().strftime("%Y%m%d%H")
+                except BaseException as e: log("source not readable:", e)
         need = o.force or rid > have; log("newest complete run", rid, "| published", have or "none", "| build:", need); output(need=str(bool(need)).lower(), run=rid); return
     os.makedirs(o.out, exist_ok=True); shutil.rmtree(o.work, ignore_errors=True); stage = os.path.join(o.work, "stage"); os.makedirs(stage)
     lj = os.path.join(o.out, "latest.json"); have = published(open(lj).read()) if os.path.exists(lj) else ""

@@ -1,0 +1,27 @@
+# Clock for the IFS feed. GitHub's schedule is best effort (30/31 Dec 2026: 3 of 26 planned starts a day happened, hours late).
+# Each tick asks ifs-synoptic to look for a new run and orders the next tick. The pause between ticks is the wait timer of the environment
+# "ifs-clock" (repository Settings > Environments > ifs-clock > Wait timer: 30 minutes). No machine runs while it waits, no extra password or
+# service is needed: the job's own short-lived token may start workflows of this repository. A tick that did not wait orders nothing (no endless loop).
+name: ifs-clock
+on:
+  schedule: [{ cron: "27 */3 * * *" }]     # only restarts the clock if it ever stopped
+  push:
+    branches: [main]
+    paths: [.github/workflows/ifs-clock.yml]
+  workflow_dispatch: {}
+concurrency: { group: ifs-clock, cancel-in-progress: false }     # one tick at a time, at most one waiting behind it
+permissions: { actions: write, contents: read }
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: { name: ifs-clock, deployment: false }
+    env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}" }
+    steps:
+      - name: Look for a new run
+        run: gh workflow run ifs-synoptic.yml -R "$R" --ref main -f force=false
+      - name: Order the next tick
+        run: |
+          A=$(( $(date +%s) - $(date -d "$(gh api "repos/$R/actions/runs/$GITHUB_RUN_ID" --jq .created_at)" +%s) ))
+          echo "this tick waited $A s"
+          if [ "$A" -ge 900 ]; then gh workflow run ifs-clock.yml -R "$R" --ref main; else echo "::notice::Clock not running: set the wait timer of environment ifs-clock to 30 minutes"; fi

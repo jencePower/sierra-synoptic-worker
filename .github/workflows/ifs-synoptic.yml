@@ -1,15 +1,16 @@
 # Live IFS feed for Sierra Hotel -> branch gh-pages, folder ifs/ (one commit, no history growth).
-# Looks every hour in the windows after the 00 and 12 UTC runs and stops within seconds when the newest complete run is
-# already published. A failed or incomplete run changes nothing: the last good forecast stays online.
+# Started by ifs-clock.yml (every 30 min, reliable once its timer is set) and by GitHub's own schedule, which starts late or not at all:
+# a scheduled start that comes up to 5 h before the next run is complete waits for it. Otherwise it stops within seconds when nothing is new. A failed or incomplete run changes nothing: the last good forecast stays online.
 name: ifs-synoptic
 on:
   schedule:
-    - cron: "23,53 6-12 * * *"
-    - cron: "23,53 18-23 * * *"
+    - cron: "11 * * * *"
+    - cron: "41 * * * *"
   push:
     branches: [main]
     paths: [run_pipeline.py, ifs_build.js, ifs_levels.py, publish.js, zones.js, zonetrack.js, types.js, typing.js, geometry.js, .github/workflows/ifs-synoptic.yml]
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs: { force: { description: "rebuild even when nothing is new", type: boolean, default: false } }
 concurrency: { group: ifs-synoptic, cancel-in-progress: false }
 permissions: { contents: write }
 env:
@@ -17,13 +18,13 @@ env:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - id: check
-        run: python3 run_pipeline.py --check --feed "$FEED/latest.json" ${{ github.event_name != 'schedule' && '--force' || '' }}
+        run: python3 run_pipeline.py --check --feed "$FEED/latest.json" ${{ (github.event_name == 'push' || inputs.force) && '--force' || '' }} ${{ github.event_name == 'schedule' && '--wait 300' || '' }}
       - name: Current publication (keeps the last complete runs)
         if: steps.check.outputs.need == 'true'
         run: git clone -q --depth 1 --branch gh-pages "https://github.com/${{ github.repository }}.git" site || mkdir -p site; rm -rf site/.git
@@ -34,7 +35,7 @@ jobs:
         run: pip install -q eccodes cfgrib xarray numpy contourpy
       - id: build
         if: steps.check.outputs.need == 'true'
-        run: mkdir -p site/ifs && python3 run_pipeline.py --out site/ifs --work work --run ${{ steps.check.outputs.run }} ${{ github.event_name != 'schedule' && '--force' || '' }}
+        run: mkdir -p site/ifs && python3 run_pipeline.py --out site/ifs --work work --run ${{ steps.check.outputs.run }} ${{ (github.event_name == 'push' || inputs.force) && '--force' || '' }}
       - name: Publish (all files in one step)
         id: pub
         if: steps.build.outputs.published == 'true'
