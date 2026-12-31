@@ -24,4 +24,6 @@ o.mlf={version:Q.version,opt:Q.opt,lines:Q.lines.flatMap(l=>crop(l.id,l.pts,l.pt
 /* cyclones and occlusions (SYS-0.1): a failure leaves only this part out */
 try{const SY=require('./systems.js'),LS={deep:'D',low:'L',elevated:'E',single:'S',terrain:'T',amb:'A','amb-up':'B'},fr=Object.fromEntries(ML.LV3.map(k=>[k,M.D[k].fronts.map((f,i)=>({pts:f.pts,st:k==='850'?M.cls850[i].map(c=>LS[c]).join(''):''}))])),OB=ML.objects(fr,M.links),deep=OB.list.filter(x=>ML.structure(x.m,fr)==='deep').flatMap(x=>x.m.filter(m=>m[0]!=='700').flatMap(([k,i])=>fr[k][i].pts.map(q=>q.p)));
   o.sys=SY.pack(SY.diagnose(M,L.fields.msl,deep),M,Q.lines,inD);}catch(e){console.error('systems: '+(e&&e.message||e));}
+/* fields for the occlusions of the whole run (occbuild.js), removed before publication */
+try{require('./occbuild.js').save(of.replace(/\.vert$/,'')+'.ev',M,L.fields.msl,{run:o.run,step_h:o.step_h,domain:D});}catch(e){console.error('occlusion fields: '+(e&&e.message||e));}
 const body=JSON.stringify(o);fs.writeFileSync(of,body);console.log(JSON.stringify({bytes:body.length,fronts:Object.fromEntries(Object.entries(lev).map(([k,v])=>[k,v.length])),links:links.length,sfc:o.sfc.length}));

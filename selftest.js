@@ -73,4 +73,15 @@ const q=synFilter([{pts,cls:pts.map(()=>'cold'),diag:[]}],{nR,nC,la,lo,tw},{},{m
  G=SY.diagnose(run(k=>(x,y)=>284-6*Math.tanh((y+.4*x)/200)),msl,deep);assert(!G.occ.some(o=>o.ok),'one-sided contrast is an ordinary front, however curved the flow');
  G=SY.diagnose(run(k=>(x,y)=>280+3*Math.exp(-((y+.4*x)**2)/2e4)*(x>-50?1:0)),msl,[]);assert(!G.occ.some(o=>o.ok),'without a deep front nothing is diagnosed');
  const q=(h,x,m)=>({h,sys:{lows:[{i:0,p:[x,50],msl:m},{i:1,p:[x+20,50],msl:1000}],occ:[],sec:[],as:[]}}),R=[q(0,-30,990),q(3,-28,987),q(6,-26,984)];SY.trackRun(R);assert(R[2].sys.lows[0].lid===R[0].sys.lows[0].lid&&R[1].sys.lows[0].stage==='deepening'&&R[2].sys.lows[0].hist.length===3);}
+/* occlusions 6.1: an open trough counts, no closed low is needed; one kind of line alone, a one-sided contrast, or evidence that does not last do not confirm */
+{const OC=require('./occlude.js'),OB=require('./occbuild.js'),SY=require('./systems.js'),V=require('./vertical.js'),nR=90,nC=110,lat=Array.from({length:nR},(_,i)=>72.875-i*.5),lon=Array.from({length:nC},(_,i)=>-55+i*.5),lc=[-30,52];
+ const mk=f=>{const a=new Float64Array(nR*nC);for(let r=0;r<nR;r++)for(let c=0;c<nC;c++){const d=SY.kmv(lc,[lon[c],lat[r]]);a[r*nC+c]=f(d[0],d[1]);}return a;},L=(x,y)=>Math.exp(-(y*y)/3e4)*(1/(1+Math.exp((Math.abs(x)-500)/60)));
+ const M=(tw,z)=>{const LV={nR,nC,lat,lon},D={};for(const k of['925','850','700'])D[k]={A:{tw:mk(tw)}};const zf=mk((x,y)=>z*1e-5*L(x,y));return{LV,D,X:{ZETA:{925:zf,850:zf,700:zf},LAPP:mk((x,y)=>1.6e-10*L(x,y))},at:V.smp(LV)};};
+ const open=mk((x,y)=>100000+.9*y-600*Math.exp(-(y*y)/3e4)/(1+Math.exp((Math.abs(x)-500)/200))+1.2*x),ridge=(x,y)=>280+2.5*Math.exp(-(y*y)/2e4),A=M(ridge,9);
+ let G=OC.diagnose(A,open,A,A);assert(G.lows.length===0,'open trough: no closed low');const s=G.occ.filter(x=>x.v==='supported');assert(s.length===1&&s[0].Q.length>=8&&s[0].Q.every(q=>Math.abs(SY.kmv(lc,q.p)[1])<80),'occlusion in an open trough, on the trough');
+ G=OC.diagnose(A,open,A,M(ridge,0));assert(!G.occ.some(x=>x.v==='supported')&&G.occ.some(x=>x.why.includes('evidence not held 3 h later')),'evidence has to last');
+ G=OC.diagnose(A,open,null,null);assert(!G.occ.some(x=>x.v==='supported'),'a single step confirms nothing');
+ G=OC.diagnose(A,mk((x,y)=>100000+.9*y+1.2*x),A,A);assert(!G.occ.some(x=>x.v==='supported'),'vorticity without a trough is not enough');
+ const W=M((x,y)=>284-7*Math.tanh(y/150),5);G=OC.diagnose(W,open,W,W);assert(!G.occ.some(x=>x.v==='supported'),'one-sided contrast is an ordinary front');
+ assert(OB.check({occ:[{i:0,v:'supported',why:[],found:{trough:.4,vorticity:1},held:[1,1],pts:[1,2,3]}]}).length===1,'an unproven line is caught');}
 console.log('selftest ok');

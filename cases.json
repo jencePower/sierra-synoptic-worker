@@ -2805,6 +2805,60 @@
    "split": "fresh7",
    "levels": true,
    "regime": ""
+  },
+  {
+   "id": "bench30_f030",
+   "date": "20261230",
+   "time": 0,
+   "step": 30,
+   "kind": "benchmark",
+   "split": "benchmark",
+   "regime": "permanent frontal benchmark, IFS run 2026-12-30 00Z"
+  },
+  {
+   "id": "bench30_f036",
+   "date": "20261230",
+   "time": 0,
+   "step": 36,
+   "kind": "benchmark",
+   "split": "benchmark",
+   "regime": "permanent frontal benchmark, IFS run 2026-12-30 00Z"
+  },
+  {
+   "id": "bench30_f042",
+   "date": "20261230",
+   "time": 0,
+   "step": 42,
+   "kind": "benchmark",
+   "split": "benchmark",
+   "regime": "permanent frontal benchmark, IFS run 2026-12-30 00Z"
+  },
+  {
+   "id": "bench30_f051",
+   "date": "20261230",
+   "time": 0,
+   "step": 51,
+   "kind": "benchmark",
+   "split": "benchmark",
+   "regime": "permanent frontal benchmark, IFS run 2026-12-30 00Z"
+  },
+  {
+   "id": "bench30_f063",
+   "date": "20261230",
+   "time": 0,
+   "step": 63,
+   "kind": "benchmark",
+   "split": "benchmark",
+   "regime": "permanent frontal benchmark, IFS run 2026-12-30 00Z"
+  },
+  {
+   "id": "bench30_f069",
+   "date": "20261230",
+   "time": 0,
+   "step": 69,
+   "kind": "benchmark",
+   "split": "benchmark",
+   "regime": "permanent frontal benchmark, IFS run 2026-12-30 00Z"
   }
  ]
 }
