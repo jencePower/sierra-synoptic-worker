@@ -48,3 +48,8 @@ SYSTEMS v36.6 labels at the same points: .446 / .293 / .481. Correctly typed sha
 - Below 3 K contrast types are weak everywhere (.36 to .56). Shallow fronts (925 hPa only) in the W Atlantic got worse (.65 → .52, few points).
 - DWD and NOAA agree on the type of the same front in 58 % of the length (49 development charts); the target itself is uncertain.
 - fresh8 and eu39 are spent. The next independent set is DWD October–December 2026.
+
+## In the feed and in Front Lab (app v38.1)
+`v.fus.lines[]` keeps `ty`/`tp` (V38) and adds `t2` type, `b2` best guess, `s2` second, `p2` chances, `w2` evidence best against second per group, `x2` measured values, `n2` neighbouring steps used, `h2` no reliable warm side, `f2` warm side opposite to the stored normal. If the new types fail, the lines are still published.
+FUSION opens first in Front Lab / IFS (developer switch). Types can be switched V38.1 / V38, DIFFERENT marks and lists stretches where they disagree, WHY THIS TYPE explains the selected point.
+Live check on the 31 Dec 2026 00Z run: lines, evidence and V38 types identical in 147 of 147 files.
