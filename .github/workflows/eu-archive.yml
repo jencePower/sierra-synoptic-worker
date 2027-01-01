@@ -1,8 +1,8 @@
 # European and North Atlantic validation archive (DWD surface analyses + matching ECMWF fields) -> branch eu-archive.
-# DWD publishes a quarter at a time and removes it after about half a year: one look a month is enough and polite.
+# DWD publishes a quarter at a time and removes it after about half a year: three short looks a month are enough and polite.
 name: eu-archive
 on:
-  schedule: [{ cron: "17 14 9 * *" }, { cron: "47 5,17 * * *" }]     # monthly: the quarter files; twice a day: charts that DWD deletes after 48 h
+  schedule: [{ cron: "17 14 9,16,23 * *" }, { cron: "47 5,17 * * *" }]     # three looks a month for the quarter files (a file is fetched once); twice a day: charts that DWD deletes after 48 h
   push:
     branches: [main]
     paths: [archive.py, push_branch.sh, eu_archive.py, eu_cases.json, dwd_fronts.py, .github/workflows/eu-archive.yml]
