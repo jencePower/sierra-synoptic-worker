@@ -53,3 +53,6 @@ SYSTEMS v36.6 labels at the same points: .446 / .293 / .481. Correctly typed sha
 `v.fus.lines[]` keeps `ty`/`tp` (V38) and adds `t2` type, `b2` best guess, `s2` second, `p2` chances, `w2` evidence best against second per group, `x2` measured values, `n2` neighbouring steps used, `h2` no reliable warm side, `f2` warm side opposite to the stored normal. If the new types fail, the lines are still published.
 FUSION opens first in Front Lab / IFS (developer switch). Types can be switched V38.1 / V38, DIFFERENT marks and lists stretches where they disagree, WHY THIS TYPE explains the selected point.
 Live check on the 31 Dec 2026 00Z run: lines, evidence and V38 types identical in 147 of 147 files.
+
+## Correction 1 January 2027
+The 00Z run was refused by the feed check in every attempt from 07:48 UTC: three closed fronts (start and end at the same place) carried different types at the two ends, and `typing.js` looked vertices up by place only. Vertices are now settled by their neighbours along the line. In the 31 Dec 12Z run this changes the older-type evidence at the end of 17 closed fronts and nothing else; earlier runs passed because both ends happened to have the same type.

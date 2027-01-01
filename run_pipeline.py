@@ -151,7 +151,7 @@ def main():
     json.dump(stats, open(os.path.join(o.work, "stats.json"), "w")); fz = ["--frozen"] if o.frozen else []
     def chk(a):
         r = subprocess.run(["node"] + a, cwd=HERE, capture_output=True, text=True); print(r.stdout, end="", flush=True)
-        if r.returncode: raise RuntimeError("%s: %s" % (a[0], (r.stdout[-300:] + " " + "\n".join(l for l in r.stderr.splitlines() if "Error" in l)[:500]).strip()))
+        if r.returncode: raise RuntimeError("%s: %s" % (a[0], (" | ".join([l for l in r.stdout.splitlines() if l.startswith("ERROR")][:6])[:500] + " " + r.stdout[-120:] + " " + "\n".join(l for l in r.stderr.splitlines() if "Error" in l)[:500]).strip()))
     # build the whole new publication next to the old one, verify it, then swap
     new = o.out.rstrip("/") + ".new"; shutil.rmtree(new, ignore_errors=True); os.makedirs(new)
     old = sorted(d for d in os.listdir(o.out) if d.isdigit() and len(d) == 10 and d != rid)

@@ -99,4 +99,6 @@ const q=synFilter([{pts,cls:pts.map(()=>'cold'),diag:[]}],{nR,nC,la,lo,tw},{},{m
  const L=[{pts:wav,ty:'c'.repeat(18)+'w'.repeat(wav.length-18)}],A=RD.chart(L)[0],u=RD.runs(A,L[0].ty),k=u[0].e;assert(u.length===2&&A.d[k]<=4.01&&Math.abs(A.u[k]-17.5)<.3,'type change stays where it is');
  const S=RD.sides(A,wav.map(()=>[0,-1])),y=RD.symbols([{P:A.pts.map(p=>[p[0]*40,-p[1]*60]),runs:u,warm:S.s,move:S.s,w:1}],1);assert(y.length>8&&y.every(q=>q.kind==='c'?q.ny>0:q.ny<0),'triangles point to the warm side, semicircles to the cold side, whatever the drawing direction');
  const rev=RD.chart([{pts:wav.slice().reverse(),ty:[...L[0].ty].reverse().join('')}])[0],S2=RD.sides(rev,wav.map(()=>[0,-1]));assert(RD.symbols([{P:rev.pts.map(p=>[p[0]*40,-p[1]*60]),runs:RD.runs(rev,[...L[0].ty].reverse().join('')),warm:S2.s,move:S2.s,w:1}],1).every(q=>q.kind==='c'?q.ny>0:q.ny<0),'same with the line reversed');}
+/* closed front: start and end are one place but two vertices */
+{const {vertices}=require('./typing.js'),h=n=>[0,n],ring=[[h(0),h(5)],[h(1)],[h(2)],[h(3)],[h(4)],[h(0),h(5)]],n=H=>vertices(H,'f0').map(x=>x[1]).join('');assert(n(ring)==='012345'&&n(ring.slice(0,3))==='012'&&n(ring.slice(3))==='345','each end of a closed front keeps its own vertex');}
 console.log('selftest ok');
