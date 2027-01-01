@@ -8,7 +8,7 @@ on:
     - cron: "41 * * * *"
   push:
     branches: [main]
-    paths: [fusetrack.js, frontfile.js, render.js, vertbuild.js, vertical.js, multilevel.js, systems.js, occlude.js, fusion_model.json, run_pipeline.py, ifs_build.js, ifs_levels.py, publish.js, zones.js, zonetrack.js, types.js, typing.js, geometry.js, fusion.js, fusebuild.js, fusetype.js, ftype_model.json, .github/workflows/ifs-synoptic.yml]
+    paths: [push_branch.sh, verify_feed.js, fusetrack.js, frontfile.js, render.js, vertbuild.js, vertical.js, multilevel.js, systems.js, occlude.js, fusion_model.json, run_pipeline.py, ifs_build.js, ifs_levels.py, publish.js, zones.js, zonetrack.js, types.js, typing.js, geometry.js, fusion.js, fusebuild.js, fusetype.js, ftype_model.json, .github/workflows/ifs-synoptic.yml]
   workflow_dispatch:
     inputs: { force: { description: "rebuild even when nothing is new", type: boolean, default: false } }
 permissions: { contents: write }
@@ -50,12 +50,11 @@ jobs:
       - name: Publish (all files in one step)
         id: pub
         if: steps.build.outputs.published == 'true'
+        env: { URL: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git", GH_TOKEN: "${{ github.token }}" }
         run: |
-          cd site && touch .nojekyll && git init -q -b gh-pages
-          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A && git commit -qm "IFS run ${{ steps.build.outputs.run }}"
-          for i in 1 2 3; do git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages && break; [ $i = 3 ] && exit 1; sleep 20; done
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          touch site/.nojekyll
+          python3 health.py note site/ifs || echo "::warning::size report failed (the forecast is published all the same)"
+          ./push_branch.sh site gh-pages "IFS run ${{ steps.build.outputs.run }}"     # one commit, the two newest runs; only the new run is sent
       - name: Verify what is really online
         if: steps.build.outputs.published == 'true'
         run: node verify_feed.js "https://raw.githubusercontent.com/${{ github.repository }}/${{ steps.pub.outputs.sha }}/ifs" --expect-run ${{ steps.build.outputs.run }} --sample 7

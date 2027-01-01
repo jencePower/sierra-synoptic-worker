@@ -1,0 +1,19 @@
+# Permanent benchmarks: large files of every branch benchmark-* named in archives.txt go to the release data-<branch>; the branch keeps the index.
+name: benchmarks
+on:
+  push: { branches: [main], paths: [archives.txt, .github/workflows/benchmarks.yml] }
+  workflow_dispatch: {}
+concurrency: { group: benchmarks, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: { GH_TOKEN: "${{ github.token }}", URL: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for b in $(grep '^benchmark-' archives.txt); do
+            git clone -q --depth 1 --branch "$b" "https://github.com/$GITHUB_REPOSITORY.git" "b/$b"; rm -rf "b/$b/.git"
+            python3 archive.py store "$b" "b/$b" && ./push_branch.sh "b/$b" "$b" "Benchmark $b" && python3 archive.py check "$b" || exit 1
+          done

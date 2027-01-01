@@ -10,7 +10,8 @@ Rules
   * every GRIB message is checked: same run, same step, same valid time, right level, decodes, plausible values
   * a run is published only when EVERY step of EVERY region is downloaded, checked, built and verified. Otherwise the program
     stops with an error, the output folder stays as it was and the previous run remains the published forecast
-  * latest.json is written last (publish.js); the newest KEEP runs are kept"""
+  * latest.json is written last (publish.js)
+  * the feed holds the newest KEEP complete runs and nothing else; the level files are checked here and not published (no chart reads them)"""
 import os, sys, json, time, shutil, argparse, subprocess, datetime, hashlib, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -96,6 +97,32 @@ def built(text):
     try: return json.loads(text).get("stats", {}).get("code", "")
     except Exception: return ""
 
+def whole(d):
+    """a kept run must have every step of every region, readable"""
+    try:
+        for R in REGIONS:
+            for s in STEPS:
+                if os.path.getsize(os.path.join(d, "%s_f%03d.json" % (R, s))) < 1000: return False
+            json.load(open(os.path.join(d, R + "_series.json")))
+        return True
+    except (OSError, ValueError): return False
+def slim(feed):
+    """level files (half of the feed) leave after the check: 925/700 hPa fields, used only while the fronts are built"""
+    n = 0
+    for p, _, fs in os.walk(feed):
+        for f in fs:
+            if f.endswith(".lev.gz"): n += os.path.getsize(os.path.join(p, f)); os.remove(os.path.join(p, f))
+    q = os.path.join(feed, "latest.json"); M = json.load(open(q)); M["levels"] = "checked before publication, not published"
+    for G in M["regions"].values():
+        for e in G["steps"]: e.pop("levels", None)
+    with open(q + ".tmp", "w") as f: json.dump(M, f, indent=1, ensure_ascii=False)
+    os.replace(q + ".tmp", q); return n
+def tidy(feed, rid):
+    """exactly the newest KEEP runs, latest.json and health.json"""
+    runs = sorted(d for d in os.listdir(feed) if os.path.isdir(os.path.join(feed, d))); other = [f for f in os.listdir(feed) if os.path.isfile(os.path.join(feed, f)) and f not in ("latest.json", "health.json")]
+    if len(runs) > KEEP or rid not in runs or other: raise RuntimeError("feed folder holds %s %s" % (runs, other))
+    return runs
+
 def do_step(run, s, work, stage, constf):
     import ifs_levels as LV
     d = os.path.join(work, "s%03d" % s); os.makedirs(d, exist_ok=True); f = lambda n: os.path.join(d, n); t0 = time.time()
@@ -155,10 +182,14 @@ def main():
     # build the whole new publication next to the old one, verify it, then swap
     new = o.out.rstrip("/") + ".new"; shutil.rmtree(new, ignore_errors=True); os.makedirs(new)
     old = sorted(d for d in os.listdir(o.out) if d.isdigit() and len(d) == 10 and d != rid)
-    for d in old[len(old) - KEEP + 1:]: shutil.copytree(os.path.join(o.out, d), os.path.join(new, d))
+    good = [d for d in old if o.steps or whole(os.path.join(o.out, d))]
+    if good != old: print("::warning::incomplete older runs left out: %s" % sorted(set(old) - set(good)))
+    for d in good[max(0, len(good) - KEEP + 1):]: shutil.copytree(os.path.join(o.out, d), os.path.join(new, d), ignore=shutil.ignore_patterns("*.lev.gz"))
+    if os.path.exists(os.path.join(o.out, "health.json")): shutil.copy(os.path.join(o.out, "health.json"), new)
     shutil.move(os.path.join(stage, rid), os.path.join(new, rid)); W = os.path.abspath
     chk(["publish.js", W(new), rid, "--stats", W(os.path.join(o.work, "stats.json")), "--expect", "%d" % len(steps), "--regions", ",".join(REGIONS)] + fz)
     chk(["verify_feed.js", W(new)] + (["--expect-run", rid]))
+    cut = slim(new); log("runs in the feed", tidy(new, rid), "| level files left out: %.0f MB" % (cut / 1e6))
     bak = o.out.rstrip("/") + ".old"; shutil.rmtree(bak, ignore_errors=True); os.replace(o.out, bak); os.replace(new, o.out); shutil.rmtree(bak)
     size = sum(os.path.getsize(os.path.join(p, f)) for p, _, fs in os.walk(o.out) for f in fs)
     log("ready", rid, "| downloaded %.0f MB | feed folder %.0f MB | total %.0f s" % (nb / 1e6, size / 1e6, time.time() - t0)); output(published="true", run=rid)

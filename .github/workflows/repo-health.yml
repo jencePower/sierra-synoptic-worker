@@ -1,0 +1,15 @@
+# Once a day: repository size, number of runs, age of the newest run, MB per visitor, archives complete. Fails (GitHub's usual mail) only when something needs attention.
+name: repo-health
+on:
+  schedule: [{ cron: "23 10 * * *" }]
+  push: { branches: [main], paths: [health.py, .github/workflows/repo-health.yml] }
+  workflow_dispatch: {}
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 health.py check

@@ -47,7 +47,9 @@ def live(out, rep):
 def case(c, out, steps, reg):
     import run_pipeline as RP, mirror as MI, build_library as BL, ifs_levels as LV
     v = datetime.datetime.strptime(c["valid"], "%Y-%m-%dT%H:%MZ"); run = v - datetime.timedelta(hours=12); o = os.path.join(out, c["id"]); nm = lambda h, e: "%s/%s.h%d.%s.gz" % (o, reg, h, e)
-    todo = [h for h in steps if not (os.path.exists(nm(h, "json")) and os.path.exists(nm(h, "lev")))]
+    # finished files are stored in the release data-eu-archive (archive.py) and listed in index.json
+    st = json.load(open(out + "/index.json"))["files"] if os.path.exists(out + "/index.json") else {}; has = lambda p: os.path.exists(p) or os.path.relpath(p, out) in st
+    todo = [h for h in steps if not (has(nm(h, "json")) and has(nm(h, "lev")))]
     if not todo: return "kept"
     try:
         os.makedirs(o, exist_ok=True)
