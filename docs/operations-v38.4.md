@@ -43,6 +43,19 @@ Clock since 31 Dec 12:38: every 30 min, no gap after the first hour.
 | +48 h | .21 .37 .44 .55 | .04 .17 .27 .43 | .44 .55 .59 .66 | .12 .33 .85 .89 (RAW) |
 Single charts of a forecast, so forecast error is included. FUSION is ahead in N America at every step; in the W Atlantic it is closer where it hits (50–100 km) but misses more at 150–250 km at +45 and +48 h. +66 h follows when NOAA's analysis of 1 Jan 18Z is there.
 
+### Against DWD charts (Atlantic and W Europe, added 1 January 2027, `benchmark-dwd-fusion.json`)
+Four charts: 31 Dec 06, 12, 18Z and 1 Jan 00Z = +30, +36, +42, +48 h. Pooled CSI within 50/100/150/250 km, forecast error included:
+
+| | 50 | 100 | 150 | 250 |
+|---|---|---|---|---|
+| RAW | .18 | .36 | .44 | .48 |
+| SYN-0.1 | .20 | .39 | .49 | .51 |
+| ZONE-AWARE | .21 | .42 | .53 | .56 |
+| CONTINUOUS | .20 | .41 | .52 | .57 |
+| FUSION | .19 | .37 | .49 | .57 |
+
+FUSION at 250 km is ahead at +30, +36 and +42 h (.35, .62, .64) and behind at +48 h (.65 against .79 for CONTINUOUS). Together no clear winner; four charts of one situation decide nothing. With the newest run instead of the benchmark run FUSION is the most exact within 50 km (.26 against .16 for the next).
+
 ## 6 Winter validation, fixed on 1 January 2027 before DWD published the quarter
 45 dates, every second day from 1 October to 29 December 2026, 00 and 12 UTC in turn: winterA (23) for one test of FUSION-0.1 and FTYPE-0.1 as they are, winterB (22) sealed for the next revision. The European models were made from March to September only. 9 dates are also clear of all NOAA cases (`atl_clean`), for statements about the Atlantic.
 
