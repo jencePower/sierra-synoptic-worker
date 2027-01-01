@@ -41,3 +41,6 @@ These charts were already spent for detection and types; here they only show tha
 - A 300 km wave loses 6–24 % of its height depending on its phase to the grid, a 400 km wave about 9 %, a 600 km wave 1–4 %.
 - Short type sections at small scales have no room for a symbol; only the colour shows.
 - Two lines may still share a stretch; both are drawn, on top of each other.
+
+## App v38.3: one front product for all charts
+Until v38.2 FUSION, SYSTEMS and MULTI-LEVEL counted as active only while Front Lab was open; other charts silently used SYN-0.1. The choice now belongs to the IFS mode: MSLP, 850 hPa temperature, 850 hPa theta-w, Composite, the satellite overlay, the low inspector and the WHY text read the same front objects, types and drawing settings. Checked in three regions on desktop and phone: coordinates, types and normals identical to Front Lab. The banner and the FRONTS panel name the product that is really drawn, including loading, missing file and runs without FUSION (then SYN-0.1, stated). MULTI-LEVEL shows its surface estimate outside Front Lab. No change to detection, types, feed or the public engine.
