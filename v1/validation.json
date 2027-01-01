@@ -1,0 +1,31 @@
+{
+ "schema": "sierra-hotel/aviation-validation",
+ "schema_version": "1.0.0",
+ "updated_utc": "2027-01-01T21:47:30Z",
+ "days": [
+  "2026-12-26",
+  "2026-12-27",
+  "2026-12-28",
+  "2026-12-29",
+  "2026-12-30",
+  "2026-12-31"
+ ],
+ "phase": "initial technical and meteorological validation; not proof of operational accuracy",
+ "packing": "all IFS forecasts here are from after ECMWF's packing change of 20 October 2026 (temperatures in 0.25 K steps)",
+ "reading": [
+  "hours_after_publication counts from the time the feed put the forecast online, not from the model run",
+  "origin issued: stored when published. origin backfill: the same public files, fetched later; publication time estimated",
+  "METAR temperatures are whole degrees and winds whole knots: about 0.3 K and 0.15 m/s of every mean absolute error are rounding",
+  "Gusts are in a METAR only when they clearly exceed the mean wind; compared where reported, and IFS only for the last hour before each step",
+  "Visibility of 10 km or more counts as 10 km",
+  "Fog is FG or FZFG in any report of the hour; patches, shallow and partial fog do not count",
+  "Precipitation: any report of the period with precipitation; forecast yes from 0.3 mm (IFS, 3 h) and 0.1 mm (MOSMIX, 1 h)",
+  "Overlapping forecasts of the same hours are not independent cases"
+ ],
+ "by_lead_time": [],
+ "by_airport": [],
+ "records": [
+  "https://github.com/jencePower/sierra-synoptic-worker/releases/tag/aviation-test-2026-12",
+  "https://github.com/jencePower/sierra-synoptic-worker/releases/tag/aviation-test-2027-01"
+ ]
+}
