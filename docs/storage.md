@@ -36,3 +36,6 @@ Any one of: HTTP 429 seen by real visitors; FUSION becomes part of the public we
 ## Limits
 Old versions disappear only when GitHub cleans up; no date is promised and it cannot be started from outside. If the size does not fall, GitHub Support can do it on request.
 Releases belong to the repository: deleting the repository deletes them.
+
+## Aviation Feed (added 1 January 2027)
+Branch `aviation-feed`: one commit, about 0.3 MB, only the current forecast. Forecasts as issued, METAR reports and comparison records lie in the releases `aviation-verification-YYYY-MM` (about 7 files a day, 60 KB), outside Git. GRIB and KMZ files are never written to the repository. Guide: `aviation/README.md`.

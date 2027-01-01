@@ -45,6 +45,11 @@ def check():
         say(age < AGE_H, "Newest run %s, %.0f h old (normal: 8 to 20)" % (M["run"], age)); v = start_mb(lambda f: A.web(raw + "gh-pages/ifs/" + f), M); w = max(x["start"] for x in v.values())
         L.append("One visitor loads " + ", ".join("%s %.1f MB" % (k, x["start"]) for k, x in v.items()) + " at the start; a full step in Front Lab up to %.1f MB. 1,000 visitors a day on one region: about %.0f GB a month" % (max(x["full_step"] for x in v.values()), w * 30))
     except Exception as e: say(False, "Feed not readable: %s" % e)
+    try:      # Aviation Feed: one mail a day at most, the feed itself ends quietly with warnings
+        V = json.loads(A.web(raw + "aviation-feed/v1/index.json")); now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        for k, e in V["sources"].items(): t = e.get("run_utc") or e.get("issued_utc"); say(bool(t) and now < e["stale_after_utc"], "Aviation Feed, %s: %s" % (k, t or "no data"))
+        W = json.loads(A.web(raw + "aviation-feed/v1/validation.json")); d = W["days"][-1] if W["days"] else "none"; say(d >= time.strftime("%Y-%m-%d", time.gmtime(time.time() - 3 * 86400)), "Aviation Feed, newest day compared with METAR: %s" % d)
+    except Exception as e: say(False, "Aviation Feed not readable: %s" % e)
     for n in [x.strip() for x in open(os.path.join(HERE, "archives.txt")) if x.strip() and x[0] != "#"]:
         try: I = json.loads(A.web(raw + n + "/index.json")); m = A.missing(n, I); say(not m, "Archive %s: %d files, %.0f MB in %d bundles%s" % (n, len(I["files"]), sum(e["bytes"] for e in I["bundles"].values()) / 1e6, len(I["bundles"]), ", MISSING " + ", ".join(m) if m else ", all online with the right checksum"))
         except Exception as e: say(False, "Archive %s not readable: %s" % (n, e))
