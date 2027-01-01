@@ -47,7 +47,9 @@ Single charts of a forecast, so forecast error is included. FUSION is ahead in N
 45 dates, every second day from 1 October to 29 December 2026, 00 and 12 UTC in turn: winterA (23) for one test of FUSION-0.1 and FTYPE-0.1 as they are, winterB (22) sealed for the next revision. The European models were made from March to September only. 9 dates are also clear of all NOAA cases (`atl_clean`), for statements about the Atlantic.
 
 ## 7 Hosting recommendation
-Now: GitHub Actions builds, branch `gh-pages` read through raw.githubusercontent.com. Good for development, not for the public: GitHub limits unauthenticated raw downloads; repository storage is 2.5 GB after three days because every publication leaves about 150 MB behind (recommended maximum 10 GB); the raw address caches for some minutes, so a rebuilt run can mix old manifest and new files.
+**Postponed by Jens on 1 January 2027: GitHub and Netlify stay. See `storage.md` for what was done instead and when to look at this again.**
+
+Now: GitHub Actions builds, branch `gh-pages` read through raw.githubusercontent.com. Good for development, not for the public: GitHub limits unauthenticated raw downloads; repository storage is 2.75 GB (corrected: nearly all of it validation archives, not publications; moved out since, see `storage.md`); the raw address caches for some minutes, so a rebuilt run can mix old manifest and new files.
 Proposed:
 1. Build stays on GitHub Actions.
 2. Files go to object storage without traffic fees (Cloudflare R2: 10 GB storage, 1 million writes and 10 million reads a month free, no egress fees) under an own address such as feed.sierrahotel.app. The domain has to be managed as a zone in the same Cloudflare account; the r2.dev address is rate limited and for development only.
