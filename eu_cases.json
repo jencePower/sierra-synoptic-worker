@@ -1,5 +1,5 @@
 {
- "note": "European and North Atlantic validation dates, fixed before any chart was compared: every fifth day of the DWD archive (March to September 2026), 00 and 12 UTC in turn, whatever the weather. Fields: one ECMWF run, started 12 h before the chart, steps 0, 6, 9, 12, 15 h (the chart is valid at +12 h). eutune: may be looked at. eu61: one-time validation of stage 6.1. eu7: sealed for the stage after. eurev: 42 further dates (2nd, 7th, ... 27th, 00 and 12 UTC in turn), added 31 Dec 2026 for the V37 review with every algorithm frozen at v36.6: independent dates for the comparison of products. eu38: 6 more September dates, added 31 Dec 2026 before V38 was written. The one-time European test of V38 is eu7 + eu38 (12 September dates); every September date, also those of eurev, stays out of its development. eu39: 12 further September dates for the one-time test of V38.1 (front types). September stays out of every development; neighbours of eu7/eu38 by one or two days.",
+ "note": "European and North Atlantic validation dates, fixed before any chart was compared: every fifth day of the DWD archive (March to September 2026), 00 and 12 UTC in turn, whatever the weather. Fields: one ECMWF run, started 12 h before the chart, steps 0, 6, 9, 12, 15 h (the chart is valid at +12 h). eutune: may be looked at. eu61: one-time validation of stage 6.1. eu7: sealed for the stage after. eurev: 42 further dates (2nd, 7th, ... 27th, 00 and 12 UTC in turn), added 31 Dec 2026 for the V37 review with every algorithm frozen at v36.6: independent dates for the comparison of products. eu38: 6 more September dates, added 31 Dec 2026 before V38 was written. The one-time European test of V38 is eu7 + eu38 (12 September dates); every September date, also those of eurev, stays out of its development. eu39: 12 further September dates for the one-time test of V38.1 (front types). September stays out of every development; neighbours of eu7/eu38 by one or two days. winterA and winterB: every second day from 1 October to 29 December 2026, 00 and 12 UTC in turn, alternately to A and B, fixed on 1 Jan 2027 before DWD published the quarter. The European models were made from March to September only, so all dates are independent for Europe; atl_clean marks those more than a day away from any NOAA case, for the Atlantic. winterA: one-time test of FUSION-0.1 and FTYPE-0.1 as they are. winterB stays sealed for the next revision.",
  "steps": [
   0,
   6,
@@ -518,6 +518,276 @@
    "id": "v20260930",
    "valid": "2026-09-30T12:00Z",
    "split": "eu39"
+  },
+  {
+   "id": "v20261001",
+   "valid": "2026-10-01T00:00Z",
+   "split": "winterA",
+   "atl_clean": true
+  },
+  {
+   "id": "v20261003",
+   "valid": "2026-10-03T00:00Z",
+   "split": "winterB",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261005",
+   "valid": "2026-10-05T12:00Z",
+   "split": "winterA",
+   "atl_clean": true
+  },
+  {
+   "id": "v20261007",
+   "valid": "2026-10-07T12:00Z",
+   "split": "winterB",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261009",
+   "valid": "2026-10-09T00:00Z",
+   "split": "winterA",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261011",
+   "valid": "2026-10-11T00:00Z",
+   "split": "winterB",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261013",
+   "valid": "2026-10-13T12:00Z",
+   "split": "winterA",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261015",
+   "valid": "2026-10-15T12:00Z",
+   "split": "winterB",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261017",
+   "valid": "2026-10-17T00:00Z",
+   "split": "winterA",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261019",
+   "valid": "2026-10-19T00:00Z",
+   "split": "winterB",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261021",
+   "valid": "2026-10-21T12:00Z",
+   "split": "winterA",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261023",
+   "valid": "2026-10-23T12:00Z",
+   "split": "winterB",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261025",
+   "valid": "2026-10-25T00:00Z",
+   "split": "winterA",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261027",
+   "valid": "2026-10-27T00:00Z",
+   "split": "winterB",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261029",
+   "valid": "2026-10-29T12:00Z",
+   "split": "winterA",
+   "atl_clean": true
+  },
+  {
+   "id": "v20261031",
+   "valid": "2026-10-31T12:00Z",
+   "split": "winterB",
+   "atl_clean": true
+  },
+  {
+   "id": "v20261102",
+   "valid": "2026-11-02T00:00Z",
+   "split": "winterA",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261104",
+   "valid": "2026-11-04T00:00Z",
+   "split": "winterB",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261106",
+   "valid": "2026-11-06T12:00Z",
+   "split": "winterA",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261108",
+   "valid": "2026-11-08T12:00Z",
+   "split": "winterB",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261110",
+   "valid": "2026-11-10T00:00Z",
+   "split": "winterA",
+   "atl_clean": true
+  },
+  {
+   "id": "v20261112",
+   "valid": "2026-11-12T00:00Z",
+   "split": "winterB",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261114",
+   "valid": "2026-11-14T12:00Z",
+   "split": "winterA",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261116",
+   "valid": "2026-11-16T12:00Z",
+   "split": "winterB",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261118",
+   "valid": "2026-11-18T00:00Z",
+   "split": "winterA",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261120",
+   "valid": "2026-11-20T00:00Z",
+   "split": "winterB",
+   "atl_clean": true
+  },
+  {
+   "id": "v20261122",
+   "valid": "2026-11-22T12:00Z",
+   "split": "winterA",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261124",
+   "valid": "2026-11-24T12:00Z",
+   "split": "winterB",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261126",
+   "valid": "2026-11-26T00:00Z",
+   "split": "winterA",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261128",
+   "valid": "2026-11-28T00:00Z",
+   "split": "winterB",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261130",
+   "valid": "2026-11-30T12:00Z",
+   "split": "winterA",
+   "atl_clean": true
+  },
+  {
+   "id": "v20261202",
+   "valid": "2026-12-02T12:00Z",
+   "split": "winterB",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261204",
+   "valid": "2026-12-04T00:00Z",
+   "split": "winterA",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261206",
+   "valid": "2026-12-06T00:00Z",
+   "split": "winterB",
+   "atl_clean": true
+  },
+  {
+   "id": "v20261208",
+   "valid": "2026-12-08T12:00Z",
+   "split": "winterA",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261210",
+   "valid": "2026-12-10T12:00Z",
+   "split": "winterB",
+   "atl_clean": true
+  },
+  {
+   "id": "v20261212",
+   "valid": "2026-12-12T00:00Z",
+   "split": "winterA",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261214",
+   "valid": "2026-12-14T00:00Z",
+   "split": "winterB",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261216",
+   "valid": "2026-12-16T12:00Z",
+   "split": "winterA",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261218",
+   "valid": "2026-12-18T12:00Z",
+   "split": "winterB",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261220",
+   "valid": "2026-12-20T00:00Z",
+   "split": "winterA",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261222",
+   "valid": "2026-12-22T00:00Z",
+   "split": "winterB",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261224",
+   "valid": "2026-12-24T12:00Z",
+   "split": "winterA",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261226",
+   "valid": "2026-12-26T12:00Z",
+   "split": "winterB",
+   "atl_clean": false
+  },
+  {
+   "id": "v20261228",
+   "valid": "2026-12-28T00:00Z",
+   "split": "winterA",
+   "atl_clean": false
   }
  ]
 }

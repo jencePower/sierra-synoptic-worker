@@ -82,7 +82,7 @@ def code():
     """fingerprint of everything that shapes the feed: the programs started here and all files they load. It is stored with the feed,
     so a rebuild that got lost in the queue is noticed and made up for by the next check"""
     import re, hashlib
-    todo, seen = ["run_pipeline.py", "ifs_levels.py", "ifs_build.js", "vertbuild.js", "publish.js", "fusebuild.js", "fusetype.js", "fusion_model.json", "ftype_model.json"], {"cases.json", "eu_cases.json"}   # the case lists belong to the tests
+    todo, seen = ["run_pipeline.py", "ifs_levels.py", "ifs_build.js", "vertbuild.js", "publish.js", "fusetrack.js", "frontfile.js", "fusebuild.js", "fusetype.js", "fusion_model.json", "ftype_model.json"], {"cases.json", "eu_cases.json"}   # the case lists belong to the tests
     while todo:
         f = todo.pop(); q = os.path.join(HERE, f)
         if f in seen or not os.path.exists(q): continue

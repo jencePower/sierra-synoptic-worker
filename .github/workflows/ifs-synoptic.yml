@@ -8,7 +8,7 @@ on:
     - cron: "41 * * * *"
   push:
     branches: [main]
-    paths: [vertbuild.js, vertical.js, multilevel.js, systems.js, occlude.js, fusion_model.json, run_pipeline.py, ifs_build.js, ifs_levels.py, publish.js, zones.js, zonetrack.js, types.js, typing.js, geometry.js, fusion.js, fusebuild.js, fusetype.js, ftype_model.json, .github/workflows/ifs-synoptic.yml]
+    paths: [fusetrack.js, frontfile.js, render.js, vertbuild.js, vertical.js, multilevel.js, systems.js, occlude.js, fusion_model.json, run_pipeline.py, ifs_build.js, ifs_levels.py, publish.js, zones.js, zonetrack.js, types.js, typing.js, geometry.js, fusion.js, fusebuild.js, fusetype.js, ftype_model.json, .github/workflows/ifs-synoptic.yml]
   workflow_dispatch:
     inputs: { force: { description: "rebuild even when nothing is new", type: boolean, default: false } }
 permissions: { contents: write }
