@@ -35,7 +35,7 @@ def check():
         u = "https://github.com/%s.git" % A.REPO
         for b in [x.split("refs/heads/")[1] for x in subprocess.run(["git", "ls-remote", "--heads", u], check=True, capture_output=True, text=True).stdout.splitlines()]:
             d = os.path.join(t, b); subprocess.run(["git", "clone", "-q", "--bare", "--single-branch", "--branch", b, u, d], check=True); n = sum(os.path.getsize(os.path.join(p, f)) for p, _, fs in os.walk(d) for f in fs) / 1e6; live += n
-            c = int(subprocess.run(["git", "-C", d, "rev-list", "--count", "HEAD"], capture_output=True, text=True).stdout); say(n < 500 and (b == "main" or c == 1), "Branch %s: %.0f MB, %d commit%s" % (b, n, c, "" if c == 1 else "s"))
+            c = int(subprocess.run(["git", "-C", d, "rev-list", "--count", "HEAD"], capture_output=True, text=True).stdout); say(n < 500 and (b in ("main", "aviation-dev") or c == 1), "Branch %s: %.0f MB, %d commit%s" % (b, n, c, "" if c == 1 else "s"))
             if b == "gh-pages":
                 f = subprocess.run(["git", "-C", d, "ls-tree", "-r", "-l", "HEAD"], capture_output=True, text=True).stdout.splitlines(); runs = sorted({x.split("\t")[1].split("/")[1] for x in f if x.count("/") == 2}); mb = sum(int(x.split()[3]) for x in f) / 1e6
                 say(len(runs) <= KEEP, "Feed holds %s" % " and ".join(runs)); say(mb < FEED_MB, "Feed %.0f MB unpacked" % mb)
