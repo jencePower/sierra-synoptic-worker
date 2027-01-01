@@ -39,7 +39,7 @@ def check():
             if b == "gh-pages":
                 f = subprocess.run(["git", "-C", d, "ls-tree", "-r", "-l", "HEAD"], capture_output=True, text=True).stdout.splitlines(); runs = sorted({x.split("\t")[1].split("/")[1] for x in f if x.count("/") == 2}); mb = sum(int(x.split()[3]) for x in f) / 1e6
                 say(len(runs) <= KEEP, "Feed holds %s" % " and ".join(runs)); say(mb < FEED_MB, "Feed %.0f MB unpacked" % mb)
-    L.append("In use now %.2f GB; the rest is old versions that GitHub removes on its own schedule" % (live / 1000))
+    L.append("In use now %.2f GB; anything above that is old versions, which GitHub removes on its own schedule" % (live / 1000))
     try:
         M = json.loads(A.web(raw + "gh-pages/ifs/latest.json")); age = (time.time() - datetime.datetime.strptime(M["run"][:13], "%Y-%m-%dT%H").replace(tzinfo=datetime.timezone.utc).timestamp()) / 3600
         say(age < AGE_H, "Newest run %s, %.0f h old (normal: 8 to 20)" % (M["run"], age)); v = start_mb(lambda f: A.web(raw + "gh-pages/ifs/" + f), M); w = max(x["start"] for x in v.values())
