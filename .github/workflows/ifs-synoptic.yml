@@ -55,6 +55,11 @@ jobs:
           touch site/.nojekyll
           python3 health.py note site/ifs || echo "::warning::size report failed (the forecast is published all the same)"
           ./push_branch.sh site gh-pages "IFS run ${{ steps.build.outputs.run }}"     # one commit, the two newest runs; only the new run is sent
+      - name: Airport values for the Aviation Feed (small, two days; never stops this job)
+        if: steps.build.outputs.published == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with: { name: "aviation-points-${{ steps.build.outputs.run }}", path: work/points, retention-days: 2, if-no-files-found: warn, overwrite: true }
       - name: Verify what is really online
         if: steps.build.outputs.published == 'true'
         run: node verify_feed.js "https://raw.githubusercontent.com/${{ github.repository }}/${{ steps.pub.outputs.sha }}/ifs" --expect-run ${{ steps.build.outputs.run }} --sample 7

@@ -20,6 +20,9 @@ jobs:
     steps:
       - name: Look for a new run
         run: gh workflow run ifs-synoptic.yml -R "$R" --ref main -f force=false
+      - name: Look for new airport data (Aviation Feed; cannot stop the clock)
+        continue-on-error: true
+        run: gh workflow run aviation-feed.yml -R "$R" --ref main || echo "::warning::aviation-feed not started"
       - name: Order the next tick
         run: |
           A=$(( $(date +%s) - $(date -d "$(gh api "repos/$R/actions/runs/$GITHUB_RUN_ID" --jq .created_at)" +%s) ))

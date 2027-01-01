@@ -1,0 +1,58 @@
+# Aviation Feed: one small JSON file per airport on the branch aviation-feed (one commit, only the current forecast). Documentation: aviation/README.md
+# Started by every tick of ifs-clock.yml, 30 minutes apart; stops within seconds when neither a published IFS run nor a MOSMIX issue is new.
+# It reads the published front feed and never writes to it. Nothing waits for this workflow. Short failures of a source end as warnings and are
+# repeated at the next tick; the daily repo-health check reports a feed that stays old.
+name: aviation-feed
+on:
+  workflow_dispatch: {}
+  schedule: [{ cron: "52 */3 * * *" }]      # reserve, should the clock stand still
+  push: { branches: [main, aviation-dev], paths: ["aviation/**", .github/workflows/aviation-feed.yml] }
+concurrency: { group: "aviation-feed-${{ github.ref_name }}", cancel-in-progress: false }
+permissions: { contents: write, actions: read }
+env:
+  GH_TOKEN: ${{ github.token }}
+  URL: "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+  AVIATION_BRANCH: ${{ github.ref_name == 'main' && 'aviation-feed' || 'aviation-feed-test' }}
+  VERIFY_TAG: ${{ github.ref_name == 'main' && 'aviation-verification-' || 'aviation-test-' }}
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: What is online now
+        run: git clone -q --depth 1 --branch "$AVIATION_BRANCH" "https://github.com/$GITHUB_REPOSITORY.git" site || mkdir -p site; rm -rf site/.git; mkdir -p work
+      - id: check
+        run: python3 aviation/feed.py check site
+      - if: steps.check.outputs.need == 'true' || github.event_name == 'push'
+        uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - if: steps.check.outputs.need == 'true' || github.event_name == 'push'
+        run: pip install -q eccodes numpy jsonschema
+      - if: github.event_name == 'push'
+        run: python3 aviation/test.py
+      - name: Airport values left by the front build
+        if: steps.check.outputs.ifs == 'true'
+        continue-on-error: true
+        run: |
+          RUN=$(curl -s "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/gh-pages/ifs/latest.json" | python3 -c "import json,sys;print(''.join(c for c in json.load(sys.stdin)['run'][:13] if c.isdigit()))")
+          ID=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=aviation-points-$RUN" --jq '[.artifacts[]|select(.expired|not)]|sort_by(.created_at)|last|.id // empty')
+          if [ -n "$ID" ]; then gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ID/zip" > work/p.zip && mkdir -p work/points && unzip -q -o work/p.zip -d work/points && ls work/points | wc -l; else echo "none for $RUN: they are downloaded here"; fi
+      - id: build
+        if: steps.check.outputs.need == 'true'
+        run: python3 aviation/feed.py build site work
+      - name: Publish
+        if: steps.build.outputs.built == 'true'
+        run: ./push_branch.sh site "$AVIATION_BRANCH" "Aviation Feed $(date -u +%Y-%m-%dT%H:%MZ)"
+      - name: Keep the forecasts as issued
+        if: steps.build.outputs.built == 'true'
+        run: python3 aviation/verify.py keep site || echo "::warning::forecasts not stored for verification"
+      - name: Recent forecasts for a first comparison (after a program change; does nothing when they are there)
+        if: github.event_name == 'push'
+        run: python3 aviation/verify.py backfill work || echo "::warning::backfill incomplete"
+      - name: Yesterday against METAR
+        id: day
+        run: python3 aviation/verify.py day site || echo "::warning::verification failed, next try in 30 minutes"
+      - name: Publish the summary
+        if: steps.day.outputs.changed == 'true'
+        run: ./push_branch.sh site "$AVIATION_BRANCH" "Aviation Feed, verification $(date -u +%Y-%m-%dT%H:%MZ)"

@@ -1,0 +1,10 @@
+{
+ "about": "One entry per airport. grid: the 0.25 deg IFS point used for every IFS value (nearest point with at least half land; model height and land share from ECMWF orography and land-sea mask). mosmix: DWD station number.",
+ "airports": [
+  {"icao": "EDDF", "iata": "FRA", "name": "Frankfurt Airport", "lat": 50.0333, "lon": 8.5706, "elevation_m": 111, "grid": {"lat": 50.0, "lon": 8.5, "elevation_m": 86, "land_fraction": 0.98}, "mosmix": {"id": "10637", "name": "FRANKFURT/M", "lat": 50.05, "lon": 8.6, "elevation_m": 111}},
+  {"icao": "EDDH", "iata": "HAM", "name": "Hamburg Airport", "lat": 53.6304, "lon": 9.9882, "elevation_m": 16, "grid": {"lat": 53.75, "lon": 10.0, "elevation_m": 31, "land_fraction": 0.99}, "mosmix": {"id": "10147", "name": "HAMBURG-FU.", "lat": 53.63, "lon": 10.0, "elevation_m": 16}},
+  {"icao": "EGKK", "iata": "LGW", "name": "London Gatwick Airport", "lat": 51.1481, "lon": -0.1903, "elevation_m": 62, "grid": {"lat": 51.25, "lon": -0.25, "elevation_m": 109, "land_fraction": 1.0}, "mosmix": {"id": "03776", "name": "LONDON/GATWICK", "lat": 51.15, "lon": -0.18, "elevation_m": 62}},
+  {"icao": "EGLL", "iata": "LHR", "name": "London Heathrow Airport", "lat": 51.4706, "lon": -0.4619, "elevation_m": 25, "grid": {"lat": 51.5, "lon": -0.5, "elevation_m": 21, "land_fraction": 0.95}, "mosmix": {"id": "03772", "name": "LONDON", "lat": 51.48, "lon": -0.45, "elevation_m": 24}},
+  {"icao": "EHAM", "iata": "AMS", "name": "Amsterdam Airport Schiphol", "lat": 52.3086, "lon": 4.7639, "elevation_m": -3, "grid": {"lat": 52.25, "lon": 4.75, "elevation_m": -2, "land_fraction": 0.98}, "mosmix": {"id": "06240", "name": "AMSTERDAM", "lat": 52.3, "lon": 4.77, "elevation_m": -4}}
+ ]
+}

@@ -130,6 +130,9 @@ def do_step(run, s, work, stage, constf):
     valid = run + datetime.timedelta(hours=s); iso = lambda t: t.strftime("%Y-%m-%dT%H:%MZ")
     prov = dict(centre="ecmf", run=iso(run), step_h=s, valid=iso(valid), native_grid="1440x721 (0.25 deg)", checked="every GRIB message carries this run, step and valid time", messages=p1 + p2)
     json.dump(prov, open(f("prov.json"), "w")); out = []; F = LV.read([f("pl.grib2"), f("sfc.grib2"), f("lev.grib2")])
+    try:      # Aviation Feed: airport values from the fields in memory. It can never stop the front build; what is missing is downloaded later by aviation/feed.py
+        from aviation import points; points.save(F, run, s, os.path.join(work, "points"))
+    except Exception as e: print("::warning::airport values f%03d: %s" % (s, e), flush=True)
     for k in ("t850", "q850", "u850", "v850", "gh850"): F.pop(k)   # already in the bundle
     for R in REGIONS:
         r = subprocess.run([sys.executable, os.path.join(HERE, "ifs_prepare.py"), f("pl.grib2"), f("sfc.grib2"), constf, R, f("prep")], capture_output=True, text=True)
