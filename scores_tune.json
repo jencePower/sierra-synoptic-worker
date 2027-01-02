@@ -1,0 +1,274 @@
+{
+ "split": "tune",
+ "regions": {
+  "NAM": {
+   "LIVE": {
+    "cases": 24,
+    "truth_km": 151642,
+    "detected_km": 188523,
+    "R50": {
+     "POD": 0.159,
+     "SR": 0.126,
+     "CSI": 0.076
+    },
+    "R100": {
+     "POD": 0.321,
+     "SR": 0.244,
+     "CSI": 0.161
+    },
+    "R150": {
+     "POD": 0.457,
+     "SR": 0.347,
+     "CSI": 0.246
+    },
+    "R250": {
+     "POD": 0.649,
+     "SR": 0.506,
+     "CSI": 0.398
+    },
+    "median_offset_km": 102,
+    "unmatched_on_trough": 0.1,
+    "type": {
+     "cold": {
+      "truth_km": 69808,
+      "POD": 0.492,
+      "SR": 0.432,
+      "CSI": 0.299,
+      "drawn_as": {
+       "cold": 0.68,
+       "warm": 0.13,
+       "stat": 0.19
+      }
+     },
+     "warm": {
+      "truth_km": 10128,
+      "POD": 0.668,
+      "SR": 0.108,
+      "CSI": 0.102,
+      "drawn_as": {
+       "stat": 0.15,
+       "warm": 0.65,
+       "cold": 0.2
+      }
+     },
+     "stat": {
+      "truth_km": 66261,
+      "POD": 0.158,
+      "SR": 0.26,
+      "CSI": 0.109,
+      "drawn_as": {
+       "warm": 0.55,
+       "cold": 0.26,
+       "stat": 0.19
+      }
+     },
+     "occl": {
+      "truth_km": 5445,
+      "POD": 0,
+      "SR": null,
+      "CSI": null,
+      "drawn_as": {
+       "cold": 0.72,
+       "warm": 0.24,
+       "stat": 0.04
+      }
+     }
+    }
+   },
+   "RAW": {
+    "cases": 24,
+    "truth_km": 151642,
+    "detected_km": 173762,
+    "R50": {
+     "POD": 0.195,
+     "SR": 0.167,
+     "CSI": 0.099
+    },
+    "R100": {
+     "POD": 0.387,
+     "SR": 0.324,
+     "CSI": 0.214
+    },
+    "R150": {
+     "POD": 0.539,
+     "SR": 0.448,
+     "CSI": 0.324
+    },
+    "R250": {
+     "POD": 0.693,
+     "SR": 0.569,
+     "CSI": 0.455
+    },
+    "median_offset_km": 89,
+    "unmatched_on_trough": 0.141,
+    "type": {
+     "cold": {
+      "truth_km": 69808,
+      "POD": 0.604,
+      "SR": 0.527,
+      "CSI": 0.391,
+      "drawn_as": {
+       "warm": 0.13,
+       "cold": 0.75,
+       "stat": 0.12
+      }
+     },
+     "warm": {
+      "truth_km": 10128,
+      "POD": 0.675,
+      "SR": 0.132,
+      "CSI": 0.124,
+      "drawn_as": {
+       "warm": 0.79,
+       "cold": 0.2,
+       "stat": 0.01
+      }
+     },
+     "stat": {
+      "truth_km": 66261,
+      "POD": 0.158,
+      "SR": 0.297,
+      "CSI": 0.115,
+      "drawn_as": {
+       "warm": 0.55,
+       "cold": 0.28,
+       "stat": 0.17
+      }
+     },
+     "occl": {
+      "truth_km": 5445,
+      "POD": 0,
+      "SR": null,
+      "CSI": null,
+      "drawn_as": {
+       "cold": 0.83,
+       "warm": 0.17
+      }
+     }
+    }
+   },
+   "SYN": {
+    "cases": 24,
+    "truth_km": 151642,
+    "detected_km": 148322,
+    "R50": {
+     "POD": 0.177,
+     "SR": 0.179,
+     "CSI": 0.098
+    },
+    "R100": {
+     "POD": 0.344,
+     "SR": 0.341,
+     "CSI": 0.207
+    },
+    "R150": {
+     "POD": 0.48,
+     "SR": 0.468,
+     "CSI": 0.311
+    },
+    "R250": {
+     "POD": 0.618,
+     "SR": 0.588,
+     "CSI": 0.432
+    },
+    "median_offset_km": 89,
+    "unmatched_on_trough": 0.13,
+    "type": {
+     "cold": {
+      "truth_km": 69808,
+      "POD": 0.524,
+      "SR": 0.534,
+      "CSI": 0.36,
+      "drawn_as": {
+       "warm": 0.14,
+       "cold": 0.74,
+       "stat": 0.12
+      }
+     },
+     "warm": {
+      "truth_km": 10128,
+      "POD": 0.575,
+      "SR": 0.137,
+      "CSI": 0.125,
+      "drawn_as": {
+       "warm": 0.76,
+       "cold": 0.23,
+       "stat": 0.01
+      }
+     },
+     "stat": {
+      "truth_km": 66261,
+      "POD": 0.143,
+      "SR": 0.322,
+      "CSI": 0.11,
+      "drawn_as": {
+       "warm": 0.54,
+       "cold": 0.29,
+       "stat": 0.17
+      }
+     },
+     "occl": {
+      "truth_km": 5445,
+      "POD": 0,
+      "SR": null,
+      "CSI": null,
+      "drawn_as": {
+       "cold": 0.83,
+       "warm": 0.17
+      }
+     }
+    }
+   }
+  }
+ },
+ "skipped": [
+  "eowyn NAT: no chart",
+  "eowyn EU: no chart",
+  "eowyn_occ NAT: no chart",
+  "eowyn_occ EU: no chart",
+  "amy NAT: no chart",
+  "amy EU: no chart",
+  "arctic_jan25 NAT: no chart",
+  "arctic_jan25 EU: no chart",
+  "gloom NAT: no chart",
+  "gloom EU: no chart",
+  "boris NAT: no chart",
+  "boris EU: no chart",
+  "m202403 NAT: no chart",
+  "m202403 EU: no chart",
+  "m202405 NAT: no chart",
+  "m202405 EU: no chart",
+  "m202408 NAT: no chart",
+  "m202408 EU: no chart",
+  "m202410 NAT: no chart",
+  "m202410 EU: no chart",
+  "m202411 NAT: no chart",
+  "m202411 EU: no chart",
+  "m202501 NAT: no chart",
+  "m202501 EU: no chart",
+  "m202504 NAT: no chart",
+  "m202504 EU: no chart",
+  "m202506 NAT: no chart",
+  "m202506 EU: no chart",
+  "m202507 NAT: no chart",
+  "m202507 EU: no chart",
+  "m202509 NAT: no chart",
+  "m202509 EU: no chart",
+  "m202512 NAT: no chart",
+  "m202512 EU: no chart",
+  "m202602 NAT: no chart",
+  "m202602 EU: no chart",
+  "m202603 NAT: no chart",
+  "m202603 EU: no chart",
+  "m202605 NAT: no chart",
+  "m202605 EU: no chart",
+  "m202608 NAT: no chart",
+  "m202608 EU: no chart",
+  "m202610 NAT: no chart",
+  "m202610 EU: no chart",
+  "m202611 NAT: no chart",
+  "m202611 EU: no chart",
+  "current_18dec NAT: no chart",
+  "current_18dec EU: no chart"
+ ]
+}
