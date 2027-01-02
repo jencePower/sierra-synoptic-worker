@@ -1,0 +1,2759 @@
+{
+ "schema": "sierra-hotel/aviation-validation",
+ "schema_version": "1.0.0",
+ "updated_utc": "2027-01-02T02:17:31Z",
+ "days": [
+  "2026-12-26",
+  "2026-12-27",
+  "2026-12-28",
+  "2026-12-29",
+  "2026-12-30",
+  "2026-12-31",
+  "2027-01-01"
+ ],
+ "phase": "initial technical and meteorological validation; not proof of operational accuracy",
+ "packing": "all IFS forecasts here are from after ECMWF's packing change of 20 October 2026 (temperatures in 0.25 K steps)",
+ "reading": [
+  "hours_after_publication counts from the time the feed put the forecast online, not from the model run",
+  "origin issued: stored when published. origin backfill: the same public files, fetched later; publication time estimated",
+  "METAR temperatures are whole degrees and winds whole knots: about 0.3 K and 0.15 m/s of every mean absolute error are rounding",
+  "Gusts are in a METAR only when they clearly exceed the mean wind; compared where reported, and IFS only for the last hour before each step",
+  "Visibility of 10 km or more counts as 10 km",
+  "Fog is FG or FZFG in any report of the hour; patches, shallow and partial fog do not count",
+  "Precipitation: any report of the period with precipitation; forecast yes from 0.3 mm (IFS, 3 h) and 0.1 mm (MOSMIX, 1 h)",
+  "Overlapping forecasts of the same hours are not independent cases"
+ ],
+ "by_lead_time": [
+  {
+   "source": "ifs",
+   "origin": "backfill",
+   "hours_after_publication": [
+    0,
+    12
+   ],
+   "pairs": 275,
+   "valid_times": 55,
+   "forecasts": 14,
+   "temperature": {
+    "n": 275,
+    "mean_error": -0.75,
+    "mean_absolute_error": 0.92,
+    "unit": "K"
+   },
+   "dew_point": {
+    "n": 275,
+    "mean_error": -0.27,
+    "mean_absolute_error": 0.65,
+    "unit": "K"
+   },
+   "wind_speed": {
+    "n": 275,
+    "mean_error": -0.74,
+    "mean_absolute_error": 1.25,
+    "unit": "m/s"
+   },
+   "gust_where_reported": {
+    "n": 20,
+    "mean_error": 0.61,
+    "mean_absolute_error": 1.82,
+    "unit": "m/s"
+   },
+   "wind_vector": {
+    "n": 274,
+    "rms_error": 2.02,
+    "unit": "m/s"
+   },
+   "wind_direction_above_5kt": {
+    "n": 266,
+    "mean_absolute_error": 11,
+    "unit": "deg"
+   },
+   "precipitation_occurrence": {
+    "n": 275,
+    "observed": 121,
+    "hits": 72,
+    "misses": 49,
+    "false_alarms": 10
+   }
+  },
+  {
+   "source": "ifs",
+   "origin": "backfill",
+   "hours_after_publication": [
+    12,
+    24
+   ],
+   "pairs": 280,
+   "valid_times": 56,
+   "forecasts": 15,
+   "temperature": {
+    "n": 280,
+    "mean_error": -0.83,
+    "mean_absolute_error": 1.02,
+    "unit": "K"
+   },
+   "dew_point": {
+    "n": 280,
+    "mean_error": -0.37,
+    "mean_absolute_error": 0.79,
+    "unit": "K"
+   },
+   "wind_speed": {
+    "n": 280,
+    "mean_error": -0.69,
+    "mean_absolute_error": 1.27,
+    "unit": "m/s"
+   },
+   "gust_where_reported": {
+    "n": 20,
+    "mean_error": -0.04,
+    "mean_absolute_error": 1.37,
+    "unit": "m/s"
+   },
+   "wind_vector": {
+    "n": 279,
+    "rms_error": 2.12,
+    "unit": "m/s"
+   },
+   "wind_direction_above_5kt": {
+    "n": 271,
+    "mean_absolute_error": 12,
+    "unit": "deg"
+   },
+   "precipitation_occurrence": {
+    "n": 280,
+    "observed": 124,
+    "hits": 67,
+    "misses": 57,
+    "false_alarms": 18
+   }
+  },
+  {
+   "source": "ifs",
+   "origin": "backfill",
+   "hours_after_publication": [
+    24,
+    36
+   ],
+   "pairs": 280,
+   "valid_times": 56,
+   "forecasts": 15,
+   "temperature": {
+    "n": 280,
+    "mean_error": -0.82,
+    "mean_absolute_error": 1.01,
+    "unit": "K"
+   },
+   "dew_point": {
+    "n": 280,
+    "mean_error": -0.38,
+    "mean_absolute_error": 0.82,
+    "unit": "K"
+   },
+   "wind_speed": {
+    "n": 280,
+    "mean_error": -0.67,
+    "mean_absolute_error": 1.33,
+    "unit": "m/s"
+   },
+   "gust_where_reported": {
+    "n": 20,
+    "mean_error": -0.23,
+    "mean_absolute_error": 1.26,
+    "unit": "m/s"
+   },
+   "wind_vector": {
+    "n": 279,
+    "rms_error": 2.21,
+    "unit": "m/s"
+   },
+   "wind_direction_above_5kt": {
+    "n": 271,
+    "mean_absolute_error": 13,
+    "unit": "deg"
+   },
+   "precipitation_occurrence": {
+    "n": 280,
+    "observed": 124,
+    "hits": 71,
+    "misses": 53,
+    "false_alarms": 10
+   }
+  },
+  {
+   "source": "ifs",
+   "origin": "backfill",
+   "hours_after_publication": [
+    36,
+    48
+   ],
+   "pairs": 265,
+   "valid_times": 53,
+   "forecasts": 14,
+   "temperature": {
+    "n": 265,
+    "mean_error": -0.81,
+    "mean_absolute_error": 1.06,
+    "unit": "K"
+   },
+   "dew_point": {
+    "n": 265,
+    "mean_error": -0.34,
+    "mean_absolute_error": 0.89,
+    "unit": "K"
+   },
+   "wind_speed": {
+    "n": 265,
+    "mean_error": -0.72,
+    "mean_absolute_error": 1.28,
+    "unit": "m/s"
+   },
+   "gust_where_reported": {
+    "n": 20,
+    "mean_error": -0.08,
+    "mean_absolute_error": 1.73,
+    "unit": "m/s"
+   },
+   "wind_vector": {
+    "n": 264,
+    "rms_error": 2.39,
+    "unit": "m/s"
+   },
+   "wind_direction_above_5kt": {
+    "n": 258,
+    "mean_absolute_error": 14,
+    "unit": "deg"
+   },
+   "precipitation_occurrence": {
+    "n": 265,
+    "observed": 114,
+    "hits": 61,
+    "misses": 53,
+    "false_alarms": 17
+   }
+  },
+  {
+   "source": "ifs",
+   "origin": "backfill",
+   "hours_after_publication": [
+    48,
+    78
+   ],
+   "pairs": 360,
+   "valid_times": 49,
+   "forecasts": 13,
+   "temperature": {
+    "n": 360,
+    "mean_error": -0.88,
+    "mean_absolute_error": 1.07,
+    "unit": "K"
+   },
+   "dew_point": {
+    "n": 360,
+    "mean_error": -0.35,
+    "mean_absolute_error": 0.88,
+    "unit": "K"
+   },
+   "wind_speed": {
+    "n": 360,
+    "mean_error": -0.69,
+    "mean_absolute_error": 1.4,
+    "unit": "m/s"
+   },
+   "gust_where_reported": {
+    "n": 23,
+    "mean_error": -1.07,
+    "mean_absolute_error": 2.1,
+    "unit": "m/s"
+   },
+   "wind_vector": {
+    "n": 358,
+    "rms_error": 2.53,
+    "unit": "m/s"
+   },
+   "wind_direction_above_5kt": {
+    "n": 348,
+    "mean_absolute_error": 16,
+    "unit": "deg"
+   },
+   "precipitation_occurrence": {
+    "n": 360,
+    "observed": 158,
+    "hits": 91,
+    "misses": 67,
+    "false_alarms": 28
+   }
+  },
+  {
+   "source": "mosmix",
+   "origin": "issued",
+   "hours_after_publication": [
+    0,
+    12
+   ],
+   "pairs": 15,
+   "valid_times": 2,
+   "forecasts": 2,
+   "temperature": {
+    "n": 15,
+    "mean_error": -0.16,
+    "mean_absolute_error": 0.35,
+    "unit": "K"
+   },
+   "dew_point": {
+    "n": 15,
+    "mean_error": -0.11,
+    "mean_absolute_error": 0.5,
+    "unit": "K"
+   },
+   "wind_speed": {
+    "n": 15,
+    "mean_error": -1.09,
+    "mean_absolute_error": 1.69,
+    "unit": "m/s"
+   },
+   "wind_vector": {
+    "n": 15,
+    "rms_error": 2.34,
+    "unit": "m/s"
+   },
+   "wind_direction_above_5kt": {
+    "n": 15,
+    "mean_absolute_error": 8,
+    "unit": "deg"
+   },
+   "precipitation_occurrence": {
+    "n": 15,
+    "observed": 9,
+    "hits": 9,
+    "misses": 0,
+    "false_alarms": 0
+   },
+   "visibility_below_5000m": {
+    "n": 15,
+    "observed": 0,
+    "hits": 0,
+    "misses": 0,
+    "false_alarms": 0
+   },
+   "visibility_below_1000m": {
+    "n": 15,
+    "observed": 0,
+    "hits": 0,
+    "misses": 0,
+    "false_alarms": 0
+   },
+   "probability_visibility_below_1000m": {
+    "n": 15,
+    "observed": 0,
+    "mean_probability_pct": 1.1,
+    "brier": 0.0004,
+    "brier_of_observed_frequency": 0.0
+   },
+   "probability_fog": {
+    "n": 15,
+    "observed": 0,
+    "mean_probability_pct": 2.6,
+    "brier": 0.003,
+    "brier_of_observed_frequency": 0.0
+   },
+   "probability_precipitation": {
+    "n": 15,
+    "observed": 9,
+    "mean_probability_pct": 47.3,
+    "brier": 0.0366,
+    "brier_of_observed_frequency": 0.24
+   },
+   "probability_solid_precipitation": {
+    "n": 15,
+    "observed": 0,
+    "mean_probability_pct": 3.8,
+    "brier": 0.0052,
+    "brier_of_observed_frequency": 0.0
+   }
+  },
+  {
+   "source": "mosmix",
+   "origin": "backfill",
+   "hours_after_publication": [
+    0,
+    12
+   ],
+   "pairs": 420,
+   "valid_times": 48,
+   "forecasts": 7,
+   "temperature": {
+    "n": 420,
+    "mean_error": -0.17,
+    "mean_absolute_error": 0.55,
+    "unit": "K"
+   },
+   "dew_point": {
+    "n": 420,
+    "mean_error": 0.05,
+    "mean_absolute_error": 0.54,
+    "unit": "K"
+   },
+   "wind_speed": {
+    "n": 420,
+    "mean_error": -0.19,
+    "mean_absolute_error": 0.96,
+    "unit": "m/s"
+   },
+   "gust_where_reported": {
+    "n": 31,
+    "mean_error": -1.93,
+    "mean_absolute_error": 2.0,
+    "unit": "m/s"
+   },
+   "wind_vector": {
+    "n": 420,
+    "rms_error": 2.15,
+    "unit": "m/s"
+   },
+   "wind_direction_above_5kt": {
+    "n": 413,
+    "mean_absolute_error": 13,
+    "unit": "deg"
+   },
+   "precipitation_occurrence": {
+    "n": 420,
+    "observed": 171,
+    "hits": 144,
+    "misses": 27,
+    "false_alarms": 94
+   },
+   "visibility_below_5000m": {
+    "n": 420,
+    "observed": 2,
+    "hits": 0,
+    "misses": 2,
+    "false_alarms": 3
+   },
+   "visibility_below_1000m": {
+    "n": 420,
+    "observed": 0,
+    "hits": 0,
+    "misses": 0,
+    "false_alarms": 0
+   },
+   "probability_visibility_below_1000m": {
+    "n": 420,
+    "observed": 0,
+    "mean_probability_pct": 0.4,
+    "brier": 0.0002,
+    "brier_of_observed_frequency": 0.0
+   },
+   "probability_fog": {
+    "n": 420,
+    "observed": 0,
+    "mean_probability_pct": 0.2,
+    "brier": 0.0001,
+    "brier_of_observed_frequency": 0.0
+   },
+   "probability_precipitation": {
+    "n": 420,
+    "observed": 171,
+    "mean_probability_pct": 47.1,
+    "brier": 0.176,
+    "brier_of_observed_frequency": 0.2414
+   },
+   "probability_solid_precipitation": {
+    "n": 420,
+    "observed": 16,
+    "mean_probability_pct": 1.3,
+    "brier": 0.0379,
+    "brier_of_observed_frequency": 0.0366
+   }
+  },
+  {
+   "source": "mosmix",
+   "origin": "backfill",
+   "hours_after_publication": [
+    12,
+    24
+   ],
+   "pairs": 340,
+   "valid_times": 37,
+   "forecasts": 7,
+   "temperature": {
+    "n": 340,
+    "mean_error": -0.28,
+    "mean_absolute_error": 0.6,
+    "unit": "K"
+   },
+   "dew_point": {
+    "n": 340,
+    "mean_error": -0.12,
+    "mean_absolute_error": 0.61,
+    "unit": "K"
+   },
+   "wind_speed": {
+    "n": 340,
+    "mean_error": -0.38,
+    "mean_absolute_error": 1.07,
+    "unit": "m/s"
+   },
+   "gust_where_reported": {
+    "n": 24,
+    "mean_error": -2.29,
+    "mean_absolute_error": 2.34,
+    "unit": "m/s"
+   },
+   "wind_vector": {
+    "n": 340,
+    "rms_error": 2.23,
+    "unit": "m/s"
+   },
+   "wind_direction_above_5kt": {
+    "n": 334,
+    "mean_absolute_error": 13,
+    "unit": "deg"
+   },
+   "precipitation_occurrence": {
+    "n": 340,
+    "observed": 152,
+    "hits": 125,
+    "misses": 27,
+    "false_alarms": 62
+   },
+   "visibility_below_5000m": {
+    "n": 340,
+    "observed": 2,
+    "hits": 0,
+    "misses": 2,
+    "false_alarms": 3
+   },
+   "visibility_below_1000m": {
+    "n": 340,
+    "observed": 0,
+    "hits": 0,
+    "misses": 0,
+    "false_alarms": 0
+   },
+   "probability_visibility_below_1000m": {
+    "n": 340,
+    "observed": 0,
+    "mean_probability_pct": 0.5,
+    "brier": 0.0002,
+    "brier_of_observed_frequency": 0.0
+   },
+   "probability_fog": {
+    "n": 340,
+    "observed": 0,
+    "mean_probability_pct": 0.2,
+    "brier": 0.0001,
+    "brier_of_observed_frequency": 0.0
+   },
+   "probability_precipitation": {
+    "n": 340,
+    "observed": 152,
+    "mean_probability_pct": 48.8,
+    "brier": 0.1639,
+    "brier_of_observed_frequency": 0.2472
+   },
+   "probability_solid_precipitation": {
+    "n": 340,
+    "observed": 13,
+    "mean_probability_pct": 2.8,
+    "brier": 0.0371,
+    "brier_of_observed_frequency": 0.0368
+   }
+  },
+  {
+   "source": "mosmix",
+   "origin": "backfill",
+   "hours_after_publication": [
+    24,
+    36
+   ],
+   "pairs": 220,
+   "valid_times": 25,
+   "forecasts": 5,
+   "temperature": {
+    "n": 220,
+    "mean_error": -0.15,
+    "mean_absolute_error": 0.55,
+    "unit": "K"
+   },
+   "dew_point": {
+    "n": 220,
+    "mean_error": -0.03,
+    "mean_absolute_error": 0.7,
+    "unit": "K"
+   },
+   "wind_speed": {
+    "n": 220,
+    "mean_error": -0.46,
+    "mean_absolute_error": 1.26,
+    "unit": "m/s"
+   },
+   "gust_where_reported": {
+    "n": 15,
+    "mean_error": -1.5,
+    "mean_absolute_error": 1.57,
+    "unit": "m/s"
+   },
+   "wind_vector": {
+    "n": 220,
+    "rms_error": 2.46,
+    "unit": "m/s"
+   },
+   "wind_direction_above_5kt": {
+    "n": 215,
+    "mean_absolute_error": 14,
+    "unit": "deg"
+   },
+   "precipitation_occurrence": {
+    "n": 220,
+    "observed": 116,
+    "hits": 105,
+    "misses": 11,
+    "false_alarms": 49
+   },
+   "visibility_below_5000m": {
+    "n": 220,
+    "observed": 0,
+    "hits": 0,
+    "misses": 0,
+    "false_alarms": 3
+   },
+   "visibility_below_1000m": {
+    "n": 220,
+    "observed": 0,
+    "hits": 0,
+    "misses": 0,
+    "false_alarms": 0
+   },
+   "probability_visibility_below_1000m": {
+    "n": 220,
+    "observed": 0,
+    "mean_probability_pct": 1.0,
+    "brier": 0.0006,
+    "brier_of_observed_frequency": 0.0
+   },
+   "probability_fog": {
+    "n": 220,
+    "observed": 0,
+    "mean_probability_pct": 0.4,
+    "brier": 0.0001,
+    "brier_of_observed_frequency": 0.0
+   },
+   "probability_precipitation": {
+    "n": 220,
+    "observed": 116,
+    "mean_probability_pct": 56.1,
+    "brier": 0.1489,
+    "brier_of_observed_frequency": 0.2493
+   },
+   "probability_solid_precipitation": {
+    "n": 220,
+    "observed": 9,
+    "mean_probability_pct": 2.9,
+    "brier": 0.0383,
+    "brier_of_observed_frequency": 0.0392
+   }
+  },
+  {
+   "source": "mosmix",
+   "origin": "backfill",
+   "hours_after_publication": [
+    36,
+    48
+   ],
+   "pairs": 100,
+   "valid_times": 13,
+   "forecasts": 3,
+   "temperature": {
+    "n": 100,
+    "mean_error": -0.2,
+    "mean_absolute_error": 0.55,
+    "unit": "K"
+   },
+   "dew_point": {
+    "n": 100,
+    "mean_error": -0.27,
+    "mean_absolute_error": 0.75,
+    "unit": "K"
+   },
+   "wind_speed": {
+    "n": 100,
+    "mean_error": -0.76,
+    "mean_absolute_error": 1.34,
+    "unit": "m/s"
+   },
+   "gust_where_reported": {
+    "n": 9,
+    "mean_error": -0.86,
+    "mean_absolute_error": 1.08,
+    "unit": "m/s"
+   },
+   "wind_vector": {
+    "n": 100,
+    "rms_error": 2.6,
+    "unit": "m/s"
+   },
+   "wind_direction_above_5kt": {
+    "n": 100,
+    "mean_absolute_error": 15,
+    "unit": "deg"
+   },
+   "precipitation_occurrence": {
+    "n": 100,
+    "observed": 57,
+    "hits": 49,
+    "misses": 8,
+    "false_alarms": 5
+   },
+   "visibility_below_5000m": {
+    "n": 100,
+    "observed": 0,
+    "hits": 0,
+    "misses": 0,
+    "false_alarms": 8
+   },
+   "visibility_below_1000m": {
+    "n": 100,
+    "observed": 0,
+    "hits": 0,
+    "misses": 0,
+    "false_alarms": 0
+   },
+   "probability_visibility_below_1000m": {
+    "n": 100,
+    "observed": 0,
+    "mean_probability_pct": 2.1,
+    "brier": 0.002,
+    "brier_of_observed_frequency": 0.0
+   },
+   "probability_fog": {
+    "n": 100,
+    "observed": 0,
+    "mean_probability_pct": 1.1,
+    "brier": 0.0011,
+    "brier_of_observed_frequency": 0.0
+   },
+   "probability_precipitation": {
+    "n": 100,
+    "observed": 57,
+    "mean_probability_pct": 51.9,
+    "brier": 0.0839,
+    "brier_of_observed_frequency": 0.2451
+   },
+   "probability_solid_precipitation": {
+    "n": 100,
+    "observed": 3,
+    "mean_probability_pct": 3.7,
+    "brier": 0.0282,
+    "brier_of_observed_frequency": 0.0291
+   }
+  },
+  {
+   "source": "mosmix",
+   "origin": "backfill",
+   "hours_after_publication": [
+    48,
+    78
+   ],
+   "pairs": 5,
+   "valid_times": 1,
+   "forecasts": 1,
+   "temperature": {
+    "n": 5,
+    "mean_error": 0.12,
+    "mean_absolute_error": 0.24,
+    "unit": "K"
+   },
+   "dew_point": {
+    "n": 5,
+    "mean_error": -0.28,
+    "mean_absolute_error": 0.4,
+    "unit": "K"
+   },
+   "wind_speed": {
+    "n": 5,
+    "mean_error": -1.12,
+    "mean_absolute_error": 1.92,
+    "unit": "m/s"
+   },
+   "wind_vector": {
+    "n": 5,
+    "rms_error": 2.82,
+    "unit": "m/s"
+   },
+   "wind_direction_above_5kt": {
+    "n": 5,
+    "mean_absolute_error": 14,
+    "unit": "deg"
+   },
+   "precipitation_occurrence": {
+    "n": 5,
+    "observed": 3,
+    "hits": 3,
+    "misses": 0,
+    "false_alarms": 0
+   },
+   "visibility_below_5000m": {
+    "n": 5,
+    "observed": 0,
+    "hits": 0,
+    "misses": 0,
+    "false_alarms": 0
+   },
+   "visibility_below_1000m": {
+    "n": 5,
+    "observed": 0,
+    "hits": 0,
+    "misses": 0,
+    "false_alarms": 0
+   },
+   "probability_visibility_below_1000m": {
+    "n": 5,
+    "observed": 0,
+    "mean_probability_pct": 1.4,
+    "brier": 0.0003,
+    "brier_of_observed_frequency": 0.0
+   },
+   "probability_fog": {
+    "n": 5,
+    "observed": 0,
+    "mean_probability_pct": 2.2,
+    "brier": 0.0017,
+    "brier_of_observed_frequency": 0.0
+   },
+   "probability_precipitation": {
+    "n": 5,
+    "observed": 3,
+    "mean_probability_pct": 46.4,
+    "brier": 0.0409,
+    "brier_of_observed_frequency": 0.24
+   },
+   "probability_solid_precipitation": {
+    "n": 5,
+    "observed": 0,
+    "mean_probability_pct": 4.0,
+    "brier": 0.0043,
+    "brier_of_observed_frequency": 0.0
+   }
+  }
+ ],
+ "by_airport": [
+  {
+   "icao": "EDDF",
+   "results": [
+    {
+     "source": "ifs",
+     "origin": "backfill",
+     "hours_after_publication": [
+      0,
+      12
+     ],
+     "pairs": 55,
+     "valid_times": 55,
+     "forecasts": 14,
+     "temperature": {
+      "n": 55,
+      "mean_error": -0.39,
+      "mean_absolute_error": 0.82,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 55,
+      "mean_error": 0.28,
+      "mean_absolute_error": 0.46,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 55,
+      "mean_error": -1.0,
+      "mean_absolute_error": 1.14,
+      "unit": "m/s"
+     },
+     "gust_where_reported": {
+      "n": 4,
+      "mean_error": 0.72,
+      "mean_absolute_error": 1.68,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 54,
+      "rms_error": 2.08,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 53,
+      "mean_absolute_error": 16,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 55,
+      "observed": 25,
+      "hits": 13,
+      "misses": 12,
+      "false_alarms": 1
+     }
+    },
+    {
+     "source": "ifs",
+     "origin": "backfill",
+     "hours_after_publication": [
+      12,
+      24
+     ],
+     "pairs": 56,
+     "valid_times": 56,
+     "forecasts": 15,
+     "temperature": {
+      "n": 56,
+      "mean_error": -0.44,
+      "mean_absolute_error": 0.91,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 56,
+      "mean_error": 0.15,
+      "mean_absolute_error": 0.76,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 56,
+      "mean_error": -0.86,
+      "mean_absolute_error": 1.16,
+      "unit": "m/s"
+     },
+     "gust_where_reported": {
+      "n": 4,
+      "mean_error": 0.42,
+      "mean_absolute_error": 1.43,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 55,
+      "rms_error": 2.08,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 54,
+      "mean_absolute_error": 17,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 56,
+      "observed": 26,
+      "hits": 10,
+      "misses": 16,
+      "false_alarms": 3
+     }
+    },
+    {
+     "source": "mosmix",
+     "origin": "issued",
+     "hours_after_publication": [
+      0,
+      12
+     ],
+     "pairs": 3,
+     "valid_times": 2,
+     "forecasts": 2,
+     "temperature": {
+      "n": 3,
+      "mean_error": -0.03,
+      "mean_absolute_error": 0.57,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 3,
+      "mean_error": 0.53,
+      "mean_absolute_error": 0.53,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 3,
+      "mean_error": -1.53,
+      "mean_absolute_error": 1.53,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 3,
+      "rms_error": 2.34,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 3,
+      "mean_absolute_error": 9,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 3,
+      "observed": 3,
+      "hits": 3,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "visibility_below_5000m": {
+      "n": 3,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "visibility_below_1000m": {
+      "n": 3,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "probability_visibility_below_1000m": {
+      "n": 3,
+      "observed": 0,
+      "mean_probability_pct": 2.7,
+      "brier": 0.001,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_fog": {
+      "n": 3,
+      "observed": 0,
+      "mean_probability_pct": 10.7,
+      "brier": 0.0145,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_precipitation": {
+      "n": 3,
+      "observed": 3,
+      "mean_probability_pct": 82.7,
+      "brier": 0.0301,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_solid_precipitation": {
+      "n": 3,
+      "observed": 0,
+      "mean_probability_pct": 2.0,
+      "brier": 0.0004,
+      "brier_of_observed_frequency": 0.0
+     }
+    },
+    {
+     "source": "mosmix",
+     "origin": "backfill",
+     "hours_after_publication": [
+      0,
+      12
+     ],
+     "pairs": 84,
+     "valid_times": 48,
+     "forecasts": 7,
+     "temperature": {
+      "n": 84,
+      "mean_error": 0.02,
+      "mean_absolute_error": 0.54,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 84,
+      "mean_error": 0.34,
+      "mean_absolute_error": 0.67,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 84,
+      "mean_error": 0.07,
+      "mean_absolute_error": 0.98,
+      "unit": "m/s"
+     },
+     "gust_where_reported": {
+      "n": 12,
+      "mean_error": -1.79,
+      "mean_absolute_error": 1.79,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 84,
+      "rms_error": 1.91,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 84,
+      "mean_absolute_error": 10,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 84,
+      "observed": 39,
+      "hits": 35,
+      "misses": 4,
+      "false_alarms": 31
+     },
+     "visibility_below_5000m": {
+      "n": 84,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "visibility_below_1000m": {
+      "n": 84,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "probability_visibility_below_1000m": {
+      "n": 84,
+      "observed": 0,
+      "mean_probability_pct": 0.1,
+      "brier": 0.0,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_fog": {
+      "n": 84,
+      "observed": 0,
+      "mean_probability_pct": 0.4,
+      "brier": 0.0002,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_precipitation": {
+      "n": 84,
+      "observed": 39,
+      "mean_probability_pct": 67.4,
+      "brier": 0.2899,
+      "brier_of_observed_frequency": 0.2487
+     },
+     "probability_solid_precipitation": {
+      "n": 84,
+      "observed": 0,
+      "mean_probability_pct": 1.7,
+      "brier": 0.0007,
+      "brier_of_observed_frequency": 0.0
+     }
+    },
+    {
+     "source": "mosmix",
+     "origin": "backfill",
+     "hours_after_publication": [
+      12,
+      24
+     ],
+     "pairs": 68,
+     "valid_times": 37,
+     "forecasts": 7,
+     "temperature": {
+      "n": 68,
+      "mean_error": -0.19,
+      "mean_absolute_error": 0.66,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 68,
+      "mean_error": 0.21,
+      "mean_absolute_error": 0.75,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 68,
+      "mean_error": -0.25,
+      "mean_absolute_error": 1.03,
+      "unit": "m/s"
+     },
+     "gust_where_reported": {
+      "n": 12,
+      "mean_error": -1.99,
+      "mean_absolute_error": 1.99,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 68,
+      "rms_error": 1.92,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 68,
+      "mean_absolute_error": 10,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 68,
+      "observed": 35,
+      "hits": 29,
+      "misses": 6,
+      "false_alarms": 20
+     },
+     "visibility_below_5000m": {
+      "n": 68,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "visibility_below_1000m": {
+      "n": 68,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "probability_visibility_below_1000m": {
+      "n": 68,
+      "observed": 0,
+      "mean_probability_pct": 0.3,
+      "brier": 0.0001,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_fog": {
+      "n": 68,
+      "observed": 0,
+      "mean_probability_pct": 0.5,
+      "brier": 0.0002,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_precipitation": {
+      "n": 68,
+      "observed": 35,
+      "mean_probability_pct": 67.8,
+      "brier": 0.2307,
+      "brier_of_observed_frequency": 0.2498
+     },
+     "probability_solid_precipitation": {
+      "n": 68,
+      "observed": 0,
+      "mean_probability_pct": 2.6,
+      "brier": 0.0011,
+      "brier_of_observed_frequency": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "icao": "EDDH",
+   "results": [
+    {
+     "source": "ifs",
+     "origin": "backfill",
+     "hours_after_publication": [
+      0,
+      12
+     ],
+     "pairs": 55,
+     "valid_times": 55,
+     "forecasts": 14,
+     "temperature": {
+      "n": 55,
+      "mean_error": -0.7,
+      "mean_absolute_error": 0.83,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 55,
+      "mean_error": -0.27,
+      "mean_absolute_error": 0.62,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 55,
+      "mean_error": 0.1,
+      "mean_absolute_error": 0.87,
+      "unit": "m/s"
+     },
+     "gust_where_reported": {
+      "n": 2,
+      "mean_error": 1.75,
+      "mean_absolute_error": 2.15,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 55,
+      "rms_error": 1.52,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 52,
+      "mean_absolute_error": 8,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 55,
+      "observed": 34,
+      "hits": 19,
+      "misses": 15,
+      "false_alarms": 4
+     }
+    },
+    {
+     "source": "ifs",
+     "origin": "backfill",
+     "hours_after_publication": [
+      12,
+      24
+     ],
+     "pairs": 56,
+     "valid_times": 56,
+     "forecasts": 15,
+     "temperature": {
+      "n": 56,
+      "mean_error": -0.76,
+      "mean_absolute_error": 0.89,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 56,
+      "mean_error": -0.31,
+      "mean_absolute_error": 0.74,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 56,
+      "mean_error": 0.14,
+      "mean_absolute_error": 0.86,
+      "unit": "m/s"
+     },
+     "gust_where_reported": {
+      "n": 2,
+      "mean_error": 0.65,
+      "mean_absolute_error": 1.15,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 56,
+      "rms_error": 1.54,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 53,
+      "mean_absolute_error": 8,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 56,
+      "observed": 35,
+      "hits": 19,
+      "misses": 16,
+      "false_alarms": 5
+     }
+    },
+    {
+     "source": "mosmix",
+     "origin": "issued",
+     "hours_after_publication": [
+      0,
+      12
+     ],
+     "pairs": 3,
+     "valid_times": 2,
+     "forecasts": 2,
+     "temperature": {
+      "n": 3,
+      "mean_error": 0.03,
+      "mean_absolute_error": 0.1,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 3,
+      "mean_error": 0.37,
+      "mean_absolute_error": 0.37,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 3,
+      "mean_error": 0.17,
+      "mean_absolute_error": 0.17,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 3,
+      "rms_error": 0.39,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 3,
+      "mean_absolute_error": 3,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 3,
+      "observed": 3,
+      "hits": 3,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "visibility_below_5000m": {
+      "n": 3,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "visibility_below_1000m": {
+      "n": 3,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "probability_visibility_below_1000m": {
+      "n": 3,
+      "observed": 0,
+      "mean_probability_pct": 2.7,
+      "brier": 0.0009,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_fog": {
+      "n": 3,
+      "observed": 0,
+      "mean_probability_pct": 2.0,
+      "brier": 0.0006,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_precipitation": {
+      "n": 3,
+      "observed": 3,
+      "mean_probability_pct": 85.0,
+      "brier": 0.0226,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_solid_precipitation": {
+      "n": 3,
+      "observed": 0,
+      "mean_probability_pct": 15.7,
+      "brier": 0.0252,
+      "brier_of_observed_frequency": 0.0
+     }
+    },
+    {
+     "source": "mosmix",
+     "origin": "backfill",
+     "hours_after_publication": [
+      0,
+      12
+     ],
+     "pairs": 84,
+     "valid_times": 48,
+     "forecasts": 7,
+     "temperature": {
+      "n": 84,
+      "mean_error": -0.08,
+      "mean_absolute_error": 0.47,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 84,
+      "mean_error": 0.21,
+      "mean_absolute_error": 0.36,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 84,
+      "mean_error": 0.17,
+      "mean_absolute_error": 0.58,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 84,
+      "rms_error": 1.19,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 83,
+      "mean_absolute_error": 7,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 84,
+      "observed": 26,
+      "hits": 19,
+      "misses": 7,
+      "false_alarms": 22
+     },
+     "visibility_below_5000m": {
+      "n": 84,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "visibility_below_1000m": {
+      "n": 84,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "probability_visibility_below_1000m": {
+      "n": 84,
+      "observed": 0,
+      "mean_probability_pct": 0.2,
+      "brier": 0.0,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_fog": {
+      "n": 84,
+      "observed": 0,
+      "mean_probability_pct": 0.3,
+      "brier": 0.0001,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_precipitation": {
+      "n": 84,
+      "observed": 26,
+      "mean_probability_pct": 46.5,
+      "brier": 0.2038,
+      "brier_of_observed_frequency": 0.2137
+     },
+     "probability_solid_precipitation": {
+      "n": 84,
+      "observed": 0,
+      "mean_probability_pct": 0.9,
+      "brier": 0.0004,
+      "brier_of_observed_frequency": 0.0
+     }
+    },
+    {
+     "source": "mosmix",
+     "origin": "backfill",
+     "hours_after_publication": [
+      12,
+      24
+     ],
+     "pairs": 68,
+     "valid_times": 37,
+     "forecasts": 7,
+     "temperature": {
+      "n": 68,
+      "mean_error": -0.03,
+      "mean_absolute_error": 0.45,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 68,
+      "mean_error": 0.05,
+      "mean_absolute_error": 0.37,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 68,
+      "mean_error": 0.24,
+      "mean_absolute_error": 0.69,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 68,
+      "rms_error": 1.35,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 68,
+      "mean_absolute_error": 8,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 68,
+      "observed": 22,
+      "hits": 16,
+      "misses": 6,
+      "false_alarms": 17
+     },
+     "visibility_below_5000m": {
+      "n": 68,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "visibility_below_1000m": {
+      "n": 68,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "probability_visibility_below_1000m": {
+      "n": 68,
+      "observed": 0,
+      "mean_probability_pct": 0.1,
+      "brier": 0.0,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_fog": {
+      "n": 68,
+      "observed": 0,
+      "mean_probability_pct": 0.1,
+      "brier": 0.0,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_precipitation": {
+      "n": 68,
+      "observed": 22,
+      "mean_probability_pct": 47.4,
+      "brier": 0.2001,
+      "brier_of_observed_frequency": 0.2189
+     },
+     "probability_solid_precipitation": {
+      "n": 68,
+      "observed": 0,
+      "mean_probability_pct": 2.5,
+      "brier": 0.0024,
+      "brier_of_observed_frequency": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "icao": "EGKK",
+   "results": [
+    {
+     "source": "ifs",
+     "origin": "backfill",
+     "hours_after_publication": [
+      0,
+      12
+     ],
+     "pairs": 55,
+     "valid_times": 55,
+     "forecasts": 14,
+     "temperature": {
+      "n": 55,
+      "mean_error": -1.33,
+      "mean_absolute_error": 1.36,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 55,
+      "mean_error": -0.74,
+      "mean_absolute_error": 0.89,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 55,
+      "mean_error": 0.23,
+      "mean_absolute_error": 1.0,
+      "unit": "m/s"
+     },
+     "gust_where_reported": {
+      "n": 4,
+      "mean_error": 1.17,
+      "mean_absolute_error": 2.67,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 55,
+      "rms_error": 2.0,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 51,
+      "mean_absolute_error": 13,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 55,
+      "observed": 13,
+      "hits": 8,
+      "misses": 5,
+      "false_alarms": 1
+     }
+    },
+    {
+     "source": "ifs",
+     "origin": "backfill",
+     "hours_after_publication": [
+      12,
+      24
+     ],
+     "pairs": 56,
+     "valid_times": 56,
+     "forecasts": 15,
+     "temperature": {
+      "n": 56,
+      "mean_error": -1.41,
+      "mean_absolute_error": 1.42,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 56,
+      "mean_error": -0.84,
+      "mean_absolute_error": 1.0,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 56,
+      "mean_error": 0.33,
+      "mean_absolute_error": 1.02,
+      "unit": "m/s"
+     },
+     "gust_where_reported": {
+      "n": 4,
+      "mean_error": 0.52,
+      "mean_absolute_error": 1.32,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 56,
+      "rms_error": 2.18,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 52,
+      "mean_absolute_error": 16,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 56,
+      "observed": 13,
+      "hits": 7,
+      "misses": 6,
+      "false_alarms": 3
+     }
+    },
+    {
+     "source": "mosmix",
+     "origin": "issued",
+     "hours_after_publication": [
+      0,
+      12
+     ],
+     "pairs": 3,
+     "valid_times": 2,
+     "forecasts": 2,
+     "temperature": {
+      "n": 3,
+      "mean_error": -0.17,
+      "mean_absolute_error": 0.37,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 3,
+      "mean_error": -0.73,
+      "mean_absolute_error": 0.73,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 3,
+      "mean_error": -1.5,
+      "mean_absolute_error": 1.5,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 3,
+      "rms_error": 1.63,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 3,
+      "mean_absolute_error": 10,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 3,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "visibility_below_5000m": {
+      "n": 3,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "visibility_below_1000m": {
+      "n": 3,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "probability_visibility_below_1000m": {
+      "n": 3,
+      "observed": 0,
+      "mean_probability_pct": 0.0,
+      "brier": 0.0,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_fog": {
+      "n": 3,
+      "observed": 0,
+      "mean_probability_pct": 0.0,
+      "brier": 0.0,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_precipitation": {
+      "n": 3,
+      "observed": 0,
+      "mean_probability_pct": 1.0,
+      "brier": 0.0001,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_solid_precipitation": {
+      "n": 3,
+      "observed": 0,
+      "mean_probability_pct": 0.0,
+      "brier": 0.0,
+      "brier_of_observed_frequency": 0.0
+     }
+    },
+    {
+     "source": "mosmix",
+     "origin": "backfill",
+     "hours_after_publication": [
+      0,
+      12
+     ],
+     "pairs": 84,
+     "valid_times": 48,
+     "forecasts": 7,
+     "temperature": {
+      "n": 84,
+      "mean_error": -0.45,
+      "mean_absolute_error": 0.6,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 84,
+      "mean_error": -0.35,
+      "mean_absolute_error": 0.57,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 84,
+      "mean_error": -0.15,
+      "mean_absolute_error": 1.02,
+      "unit": "m/s"
+     },
+     "gust_where_reported": {
+      "n": 6,
+      "mean_error": -1.78,
+      "mean_absolute_error": 2.18,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 84,
+      "rms_error": 2.65,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 78,
+      "mean_absolute_error": 21,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 84,
+      "observed": 26,
+      "hits": 22,
+      "misses": 4,
+      "false_alarms": 8
+     },
+     "visibility_below_5000m": {
+      "n": 84,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 1
+     },
+     "visibility_below_1000m": {
+      "n": 84,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "probability_visibility_below_1000m": {
+      "n": 84,
+      "observed": 0,
+      "mean_probability_pct": 0.5,
+      "brier": 0.0001,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_fog": {
+      "n": 84,
+      "observed": 0,
+      "mean_probability_pct": 0.3,
+      "brier": 0.0001,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_precipitation": {
+      "n": 84,
+      "observed": 26,
+      "mean_probability_pct": 28.5,
+      "brier": 0.068,
+      "brier_of_observed_frequency": 0.2137
+     },
+     "probability_solid_precipitation": {
+      "n": 84,
+      "observed": 6,
+      "mean_probability_pct": 2.7,
+      "brier": 0.071,
+      "brier_of_observed_frequency": 0.0663
+     }
+    },
+    {
+     "source": "mosmix",
+     "origin": "backfill",
+     "hours_after_publication": [
+      12,
+      24
+     ],
+     "pairs": 68,
+     "valid_times": 37,
+     "forecasts": 7,
+     "temperature": {
+      "n": 68,
+      "mean_error": -0.59,
+      "mean_absolute_error": 0.73,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 68,
+      "mean_error": -0.48,
+      "mean_absolute_error": 0.72,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 68,
+      "mean_error": -0.57,
+      "mean_absolute_error": 1.19,
+      "unit": "m/s"
+     },
+     "gust_where_reported": {
+      "n": 4,
+      "mean_error": -2.17,
+      "mean_absolute_error": 2.47,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 68,
+      "rms_error": 2.62,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 62,
+      "mean_absolute_error": 18,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 68,
+      "observed": 26,
+      "hits": 23,
+      "misses": 3,
+      "false_alarms": 4
+     },
+     "visibility_below_5000m": {
+      "n": 68,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 2
+     },
+     "visibility_below_1000m": {
+      "n": 68,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "probability_visibility_below_1000m": {
+      "n": 68,
+      "observed": 0,
+      "mean_probability_pct": 0.7,
+      "brier": 0.0001,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_fog": {
+      "n": 68,
+      "observed": 0,
+      "mean_probability_pct": 0.3,
+      "brier": 0.0001,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_precipitation": {
+      "n": 68,
+      "observed": 26,
+      "mean_probability_pct": 33.5,
+      "brier": 0.0824,
+      "brier_of_observed_frequency": 0.2362
+     },
+     "probability_solid_precipitation": {
+      "n": 68,
+      "observed": 6,
+      "mean_probability_pct": 6.5,
+      "brier": 0.0824,
+      "brier_of_observed_frequency": 0.0804
+     }
+    }
+   ]
+  },
+  {
+   "icao": "EGLL",
+   "results": [
+    {
+     "source": "ifs",
+     "origin": "backfill",
+     "hours_after_publication": [
+      0,
+      12
+     ],
+     "pairs": 55,
+     "valid_times": 55,
+     "forecasts": 14,
+     "temperature": {
+      "n": 55,
+      "mean_error": -0.87,
+      "mean_absolute_error": 0.96,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 55,
+      "mean_error": -0.39,
+      "mean_absolute_error": 0.67,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 55,
+      "mean_error": -1.61,
+      "mean_absolute_error": 1.79,
+      "unit": "m/s"
+     },
+     "gust_where_reported": {
+      "n": 5,
+      "mean_error": 0.4,
+      "mean_absolute_error": 1.76,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 55,
+      "rms_error": 2.28,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 55,
+      "mean_absolute_error": 9,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 55,
+      "observed": 18,
+      "hits": 7,
+      "misses": 11,
+      "false_alarms": 1
+     }
+    },
+    {
+     "source": "ifs",
+     "origin": "backfill",
+     "hours_after_publication": [
+      12,
+      24
+     ],
+     "pairs": 56,
+     "valid_times": 56,
+     "forecasts": 15,
+     "temperature": {
+      "n": 56,
+      "mean_error": -0.98,
+      "mean_absolute_error": 1.04,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 56,
+      "mean_error": -0.45,
+      "mean_absolute_error": 0.74,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 56,
+      "mean_error": -1.6,
+      "mean_absolute_error": 1.8,
+      "unit": "m/s"
+     },
+     "gust_where_reported": {
+      "n": 5,
+      "mean_error": -0.8,
+      "mean_absolute_error": 1.48,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 56,
+      "rms_error": 2.4,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 56,
+      "mean_absolute_error": 10,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 56,
+      "observed": 18,
+      "hits": 7,
+      "misses": 11,
+      "false_alarms": 3
+     }
+    },
+    {
+     "source": "mosmix",
+     "origin": "issued",
+     "hours_after_publication": [
+      0,
+      12
+     ],
+     "pairs": 3,
+     "valid_times": 2,
+     "forecasts": 2,
+     "temperature": {
+      "n": 3,
+      "mean_error": -0.3,
+      "mean_absolute_error": 0.3,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 3,
+      "mean_error": 0.03,
+      "mean_absolute_error": 0.1,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 3,
+      "mean_error": -3.93,
+      "mean_absolute_error": 3.93,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 3,
+      "rms_error": 3.95,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 3,
+      "mean_absolute_error": 2,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 3,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "visibility_below_5000m": {
+      "n": 3,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "visibility_below_1000m": {
+      "n": 3,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "probability_visibility_below_1000m": {
+      "n": 3,
+      "observed": 0,
+      "mean_probability_pct": 0.3,
+      "brier": 0.0,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_fog": {
+      "n": 3,
+      "observed": 0,
+      "mean_probability_pct": 0.3,
+      "brier": 0.0,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_precipitation": {
+      "n": 3,
+      "observed": 0,
+      "mean_probability_pct": 2.7,
+      "brier": 0.0007,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_solid_precipitation": {
+      "n": 3,
+      "observed": 0,
+      "mean_probability_pct": 0.0,
+      "brier": 0.0,
+      "brier_of_observed_frequency": 0.0
+     }
+    },
+    {
+     "source": "mosmix",
+     "origin": "backfill",
+     "hours_after_publication": [
+      0,
+      12
+     ],
+     "pairs": 84,
+     "valid_times": 48,
+     "forecasts": 7,
+     "temperature": {
+      "n": 84,
+      "mean_error": -0.31,
+      "mean_absolute_error": 0.54,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 84,
+      "mean_error": 0.08,
+      "mean_absolute_error": 0.63,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 84,
+      "mean_error": -1.06,
+      "mean_absolute_error": 1.23,
+      "unit": "m/s"
+     },
+     "gust_where_reported": {
+      "n": 9,
+      "mean_error": -2.2,
+      "mean_absolute_error": 2.2,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 84,
+      "rms_error": 2.38,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 84,
+      "mean_absolute_error": 13,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 84,
+      "observed": 28,
+      "hits": 20,
+      "misses": 8,
+      "false_alarms": 4
+     },
+     "visibility_below_5000m": {
+      "n": 84,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 2
+     },
+     "visibility_below_1000m": {
+      "n": 84,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "probability_visibility_below_1000m": {
+      "n": 84,
+      "observed": 0,
+      "mean_probability_pct": 0.8,
+      "brier": 0.0006,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_fog": {
+      "n": 84,
+      "observed": 0,
+      "mean_probability_pct": 0.0,
+      "brier": 0.0,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_precipitation": {
+      "n": 84,
+      "observed": 28,
+      "mean_probability_pct": 28.7,
+      "brier": 0.1156,
+      "brier_of_observed_frequency": 0.2222
+     },
+     "probability_solid_precipitation": {
+      "n": 84,
+      "observed": 0,
+      "mean_probability_pct": 0.2,
+      "brier": 0.0001,
+      "brier_of_observed_frequency": 0.0
+     }
+    },
+    {
+     "source": "mosmix",
+     "origin": "backfill",
+     "hours_after_publication": [
+      12,
+      24
+     ],
+     "pairs": 68,
+     "valid_times": 37,
+     "forecasts": 7,
+     "temperature": {
+      "n": 68,
+      "mean_error": -0.31,
+      "mean_absolute_error": 0.6,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 68,
+      "mean_error": -0.09,
+      "mean_absolute_error": 0.69,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 68,
+      "mean_error": -1.33,
+      "mean_absolute_error": 1.47,
+      "unit": "m/s"
+     },
+     "gust_where_reported": {
+      "n": 5,
+      "mean_error": -2.72,
+      "mean_absolute_error": 2.72,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 68,
+      "rms_error": 2.88,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 68,
+      "mean_absolute_error": 16,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 68,
+      "observed": 26,
+      "hits": 17,
+      "misses": 9,
+      "false_alarms": 4
+     },
+     "visibility_below_5000m": {
+      "n": 68,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 1
+     },
+     "visibility_below_1000m": {
+      "n": 68,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "probability_visibility_below_1000m": {
+      "n": 68,
+      "observed": 0,
+      "mean_probability_pct": 0.4,
+      "brier": 0.0001,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_fog": {
+      "n": 68,
+      "observed": 0,
+      "mean_probability_pct": 0.1,
+      "brier": 0.0,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_precipitation": {
+      "n": 68,
+      "observed": 26,
+      "mean_probability_pct": 32.2,
+      "brier": 0.1221,
+      "brier_of_observed_frequency": 0.2362
+     },
+     "probability_solid_precipitation": {
+      "n": 68,
+      "observed": 0,
+      "mean_probability_pct": 0.3,
+      "brier": 0.0001,
+      "brier_of_observed_frequency": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "icao": "EHAM",
+   "results": [
+    {
+     "source": "ifs",
+     "origin": "backfill",
+     "hours_after_publication": [
+      0,
+      12
+     ],
+     "pairs": 55,
+     "valid_times": 55,
+     "forecasts": 14,
+     "temperature": {
+      "n": 55,
+      "mean_error": -0.48,
+      "mean_absolute_error": 0.65,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 55,
+      "mean_error": -0.24,
+      "mean_absolute_error": 0.6,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 55,
+      "mean_error": -1.43,
+      "mean_absolute_error": 1.44,
+      "unit": "m/s"
+     },
+     "gust_where_reported": {
+      "n": 5,
+      "mean_error": -0.16,
+      "mean_absolute_error": 1.2,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 55,
+      "rms_error": 2.16,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 55,
+      "mean_absolute_error": 10,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 55,
+      "observed": 31,
+      "hits": 25,
+      "misses": 6,
+      "false_alarms": 3
+     }
+    },
+    {
+     "source": "ifs",
+     "origin": "backfill",
+     "hours_after_publication": [
+      12,
+      24
+     ],
+     "pairs": 56,
+     "valid_times": 56,
+     "forecasts": 15,
+     "temperature": {
+      "n": 56,
+      "mean_error": -0.56,
+      "mean_absolute_error": 0.82,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 56,
+      "mean_error": -0.41,
+      "mean_absolute_error": 0.73,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 56,
+      "mean_error": -1.46,
+      "mean_absolute_error": 1.5,
+      "unit": "m/s"
+     },
+     "gust_where_reported": {
+      "n": 5,
+      "mean_error": -0.38,
+      "mean_absolute_error": 1.34,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 56,
+      "rms_error": 2.3,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 56,
+      "mean_absolute_error": 11,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 56,
+      "observed": 32,
+      "hits": 24,
+      "misses": 8,
+      "false_alarms": 4
+     }
+    },
+    {
+     "source": "mosmix",
+     "origin": "issued",
+     "hours_after_publication": [
+      0,
+      12
+     ],
+     "pairs": 3,
+     "valid_times": 2,
+     "forecasts": 2,
+     "temperature": {
+      "n": 3,
+      "mean_error": -0.33,
+      "mean_absolute_error": 0.4,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 3,
+      "mean_error": -0.77,
+      "mean_absolute_error": 0.77,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 3,
+      "mean_error": 1.33,
+      "mean_absolute_error": 1.33,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 3,
+      "rms_error": 1.85,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 3,
+      "mean_absolute_error": 17,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 3,
+      "observed": 3,
+      "hits": 3,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "visibility_below_5000m": {
+      "n": 3,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "visibility_below_1000m": {
+      "n": 3,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "probability_visibility_below_1000m": {
+      "n": 3,
+      "observed": 0,
+      "mean_probability_pct": 0.0,
+      "brier": 0.0,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_fog": {
+      "n": 3,
+      "observed": 0,
+      "mean_probability_pct": 0.0,
+      "brier": 0.0,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_precipitation": {
+      "n": 3,
+      "observed": 3,
+      "mean_probability_pct": 65.0,
+      "brier": 0.1297,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_solid_precipitation": {
+      "n": 3,
+      "observed": 0,
+      "mean_probability_pct": 1.3,
+      "brier": 0.0002,
+      "brier_of_observed_frequency": 0.0
+     }
+    },
+    {
+     "source": "mosmix",
+     "origin": "backfill",
+     "hours_after_publication": [
+      0,
+      12
+     ],
+     "pairs": 84,
+     "valid_times": 48,
+     "forecasts": 7,
+     "temperature": {
+      "n": 84,
+      "mean_error": -0.03,
+      "mean_absolute_error": 0.59,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 84,
+      "mean_error": -0.04,
+      "mean_absolute_error": 0.47,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 84,
+      "mean_error": 0.02,
+      "mean_absolute_error": 1.0,
+      "unit": "m/s"
+     },
+     "gust_where_reported": {
+      "n": 4,
+      "mean_error": -1.92,
+      "mean_absolute_error": 1.92,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 84,
+      "rms_error": 2.31,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 84,
+      "mean_absolute_error": 13,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 84,
+      "observed": 52,
+      "hits": 48,
+      "misses": 4,
+      "false_alarms": 29
+     },
+     "visibility_below_5000m": {
+      "n": 84,
+      "observed": 2,
+      "hits": 0,
+      "misses": 2,
+      "false_alarms": 0
+     },
+     "visibility_below_1000m": {
+      "n": 84,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "probability_visibility_below_1000m": {
+      "n": 84,
+      "observed": 0,
+      "mean_probability_pct": 0.6,
+      "brier": 0.0002,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_fog": {
+      "n": 84,
+      "observed": 0,
+      "mean_probability_pct": 0.1,
+      "brier": 0.0,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_precipitation": {
+      "n": 84,
+      "observed": 52,
+      "mean_probability_pct": 64.5,
+      "brier": 0.2027,
+      "brier_of_observed_frequency": 0.2358
+     },
+     "probability_solid_precipitation": {
+      "n": 84,
+      "observed": 10,
+      "mean_probability_pct": 1.1,
+      "brier": 0.1175,
+      "brier_of_observed_frequency": 0.1049
+     }
+    },
+    {
+     "source": "mosmix",
+     "origin": "backfill",
+     "hours_after_publication": [
+      12,
+      24
+     ],
+     "pairs": 68,
+     "valid_times": 37,
+     "forecasts": 7,
+     "temperature": {
+      "n": 68,
+      "mean_error": -0.27,
+      "mean_absolute_error": 0.56,
+      "unit": "K"
+     },
+     "dew_point": {
+      "n": 68,
+      "mean_error": -0.3,
+      "mean_absolute_error": 0.54,
+      "unit": "K"
+     },
+     "wind_speed": {
+      "n": 68,
+      "mean_error": 0.0,
+      "mean_absolute_error": 0.95,
+      "unit": "m/s"
+     },
+     "gust_where_reported": {
+      "n": 3,
+      "mean_error": -2.9,
+      "mean_absolute_error": 2.9,
+      "unit": "m/s"
+     },
+     "wind_vector": {
+      "n": 68,
+      "rms_error": 2.06,
+      "unit": "m/s"
+     },
+     "wind_direction_above_5kt": {
+      "n": 68,
+      "mean_absolute_error": 12,
+      "unit": "deg"
+     },
+     "precipitation_occurrence": {
+      "n": 68,
+      "observed": 43,
+      "hits": 40,
+      "misses": 3,
+      "false_alarms": 17
+     },
+     "visibility_below_5000m": {
+      "n": 68,
+      "observed": 2,
+      "hits": 0,
+      "misses": 2,
+      "false_alarms": 0
+     },
+     "visibility_below_1000m": {
+      "n": 68,
+      "observed": 0,
+      "hits": 0,
+      "misses": 0,
+      "false_alarms": 0
+     },
+     "probability_visibility_below_1000m": {
+      "n": 68,
+      "observed": 0,
+      "mean_probability_pct": 1.1,
+      "brier": 0.0006,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_fog": {
+      "n": 68,
+      "observed": 0,
+      "mean_probability_pct": 0.1,
+      "brier": 0.0,
+      "brier_of_observed_frequency": 0.0
+     },
+     "probability_precipitation": {
+      "n": 68,
+      "observed": 43,
+      "mean_probability_pct": 63.0,
+      "brier": 0.1844,
+      "brier_of_observed_frequency": 0.2325
+     },
+     "probability_solid_precipitation": {
+      "n": 68,
+      "observed": 7,
+      "mean_probability_pct": 1.9,
+      "brier": 0.0996,
+      "brier_of_observed_frequency": 0.0923
+     }
+    }
+   ]
+  }
+ ],
+ "records": [
+  "https://github.com/jencePower/sierra-synoptic-worker/releases/tag/aviation-verification-2026-12",
+  "https://github.com/jencePower/sierra-synoptic-worker/releases/tag/aviation-verification-2027-01"
+ ]
+}

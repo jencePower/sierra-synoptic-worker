@@ -1,0 +1,159 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://raw.githubusercontent.com/jencePower/sierra-synoptic-worker/aviation-feed/v1/schema/index.schema.json",
+ "title": "Sierra Hotel Aviation Feed: manifest",
+ "type": "object",
+ "properties": {
+  "schema": {
+   "const": "sierra-hotel/aviation-index"
+  },
+  "feed_version": {
+   "type": "string"
+  },
+  "schema_version": {
+   "type": "string",
+   "pattern": "^1\\."
+  },
+  "published_utc": {
+   "type": "string",
+   "format": "date-time",
+   "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$"
+  },
+  "airports": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "icao": {
+      "type": "string",
+      "pattern": "^[A-Z]{4}$"
+     },
+     "iata": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+     },
+     "name": {
+      "type": "string"
+     },
+     "lat": {
+      "type": "number"
+     },
+     "lon": {
+      "type": "number"
+     },
+     "file": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string"
+     },
+     "bytes": {
+      "type": "integer"
+     },
+     "sources": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "icao",
+     "iata",
+     "name",
+     "lat",
+     "lon",
+     "file",
+     "url",
+     "bytes",
+     "sources"
+    ]
+   }
+  },
+  "sources": {
+   "type": "object",
+   "required": [
+    "ecmwf_ifs",
+    "dwd_mosmix",
+    "sierra_fronts"
+   ],
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "name",
+     "kind",
+     "grid",
+     "time_step_h",
+     "updates",
+     "stale_after_h",
+     "limits",
+     "status"
+    ]
+   }
+  },
+  "schemas": {
+   "type": "object"
+  },
+  "documentation": {
+   "type": "string"
+  },
+  "validation": {
+   "type": "string"
+  },
+  "units": {
+   "type": "object",
+   "description": "Unit, meaning of the time stamp and text of every variable, by source."
+  },
+  "attribution": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "source": {
+      "type": "string"
+     },
+     "licence": {
+      "type": "string"
+     },
+     "licence_url": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "source",
+     "licence",
+     "licence_url",
+     "text"
+    ]
+   }
+  },
+  "notice": {
+   "type": "string"
+  },
+  "warnings": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "cost": {
+   "type": "object"
+  }
+ },
+ "required": [
+  "schema",
+  "feed_version",
+  "schema_version",
+  "published_utc",
+  "airports",
+  "sources",
+  "schemas",
+  "documentation",
+  "validation",
+  "units",
+  "attribution",
+  "notice",
+  "warnings",
+  "cost"
+ ]
+}

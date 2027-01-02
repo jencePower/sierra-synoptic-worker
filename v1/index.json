@@ -1,0 +1,577 @@
+{
+ "schema": "sierra-hotel/aviation-index",
+ "feed_version": "1.0.0",
+ "schema_version": "1.0.0",
+ "published_utc": "2027-01-02T20:03:49Z",
+ "airports": [
+  {
+   "icao": "EDDF",
+   "iata": "FRA",
+   "name": "Frankfurt Airport",
+   "lat": 50.0333,
+   "lon": 8.5706,
+   "file": "airports/EDDF.json",
+   "url": "https://raw.githubusercontent.com/jencePower/sierra-synoptic-worker/aviation-feed/v1/airports/EDDF.json",
+   "bytes": 25021,
+   "sources": {
+    "ecmwf_ifs": {
+     "status": "ok",
+     "run_utc": "2027-01-02T12:00:00Z",
+     "stale_after_utc": "2027-01-03T10:00:00Z",
+     "valid_until_utc": "2027-01-05T12:00:00Z"
+    },
+    "dwd_mosmix": {
+     "status": "ok",
+     "issued_utc": "2027-01-02T15:00:00Z",
+     "stale_after_utc": "2027-01-03T01:00:00Z",
+     "valid_until_utc": "2027-01-05T21:00:00Z"
+    },
+    "sierra_fronts": {
+     "status": "ok",
+     "run_utc": "2027-01-02T12:00:00Z",
+     "stale_after_utc": "2027-01-03T10:00:00Z",
+     "valid_until_utc": "2027-01-05T12:00:00Z"
+    }
+   }
+  },
+  {
+   "icao": "EDDH",
+   "iata": "HAM",
+   "name": "Hamburg Airport",
+   "lat": 53.6304,
+   "lon": 9.9882,
+   "file": "airports/EDDH.json",
+   "url": "https://raw.githubusercontent.com/jencePower/sierra-synoptic-worker/aviation-feed/v1/airports/EDDH.json",
+   "bytes": 25389,
+   "sources": {
+    "ecmwf_ifs": {
+     "status": "ok",
+     "run_utc": "2027-01-02T12:00:00Z",
+     "stale_after_utc": "2027-01-03T10:00:00Z",
+     "valid_until_utc": "2027-01-05T12:00:00Z"
+    },
+    "dwd_mosmix": {
+     "status": "ok",
+     "issued_utc": "2027-01-02T15:00:00Z",
+     "stale_after_utc": "2027-01-03T01:00:00Z",
+     "valid_until_utc": "2027-01-05T21:00:00Z"
+    },
+    "sierra_fronts": {
+     "status": "ok",
+     "run_utc": "2027-01-02T12:00:00Z",
+     "stale_after_utc": "2027-01-03T10:00:00Z",
+     "valid_until_utc": "2027-01-05T12:00:00Z"
+    }
+   }
+  },
+  {
+   "icao": "EGKK",
+   "iata": "LGW",
+   "name": "London Gatwick Airport",
+   "lat": 51.1481,
+   "lon": -0.1903,
+   "file": "airports/EGKK.json",
+   "url": "https://raw.githubusercontent.com/jencePower/sierra-synoptic-worker/aviation-feed/v1/airports/EGKK.json",
+   "bytes": 28522,
+   "sources": {
+    "ecmwf_ifs": {
+     "status": "ok",
+     "run_utc": "2027-01-02T12:00:00Z",
+     "stale_after_utc": "2027-01-03T10:00:00Z",
+     "valid_until_utc": "2027-01-05T12:00:00Z"
+    },
+    "dwd_mosmix": {
+     "status": "ok",
+     "issued_utc": "2027-01-02T15:00:00Z",
+     "stale_after_utc": "2027-01-03T01:00:00Z",
+     "valid_until_utc": "2027-01-05T21:00:00Z"
+    },
+    "sierra_fronts": {
+     "status": "ok",
+     "run_utc": "2027-01-02T12:00:00Z",
+     "stale_after_utc": "2027-01-03T10:00:00Z",
+     "valid_until_utc": "2027-01-05T12:00:00Z"
+    }
+   }
+  },
+  {
+   "icao": "EGLL",
+   "iata": "LHR",
+   "name": "London Heathrow Airport",
+   "lat": 51.4706,
+   "lon": -0.4619,
+   "file": "airports/EGLL.json",
+   "url": "https://raw.githubusercontent.com/jencePower/sierra-synoptic-worker/aviation-feed/v1/airports/EGLL.json",
+   "bytes": 28494,
+   "sources": {
+    "ecmwf_ifs": {
+     "status": "ok",
+     "run_utc": "2027-01-02T12:00:00Z",
+     "stale_after_utc": "2027-01-03T10:00:00Z",
+     "valid_until_utc": "2027-01-05T12:00:00Z"
+    },
+    "dwd_mosmix": {
+     "status": "ok",
+     "issued_utc": "2027-01-02T15:00:00Z",
+     "stale_after_utc": "2027-01-03T01:00:00Z",
+     "valid_until_utc": "2027-01-05T21:00:00Z"
+    },
+    "sierra_fronts": {
+     "status": "ok",
+     "run_utc": "2027-01-02T12:00:00Z",
+     "stale_after_utc": "2027-01-03T10:00:00Z",
+     "valid_until_utc": "2027-01-05T12:00:00Z"
+    }
+   }
+  },
+  {
+   "icao": "EHAM",
+   "iata": "AMS",
+   "name": "Amsterdam Airport Schiphol",
+   "lat": 52.3086,
+   "lon": 4.7639,
+   "file": "airports/EHAM.json",
+   "url": "https://raw.githubusercontent.com/jencePower/sierra-synoptic-worker/aviation-feed/v1/airports/EHAM.json",
+   "bytes": 26906,
+   "sources": {
+    "ecmwf_ifs": {
+     "status": "ok",
+     "run_utc": "2027-01-02T12:00:00Z",
+     "stale_after_utc": "2027-01-03T10:00:00Z",
+     "valid_until_utc": "2027-01-05T12:00:00Z"
+    },
+    "dwd_mosmix": {
+     "status": "ok",
+     "issued_utc": "2027-01-02T15:00:00Z",
+     "stale_after_utc": "2027-01-03T01:00:00Z",
+     "valid_until_utc": "2027-01-05T21:00:00Z"
+    },
+    "sierra_fronts": {
+     "status": "ok",
+     "run_utc": "2027-01-02T12:00:00Z",
+     "stale_after_utc": "2027-01-03T10:00:00Z",
+     "valid_until_utc": "2027-01-05T12:00:00Z"
+    }
+   }
+  }
+ ],
+ "sources": {
+  "ecmwf_ifs": {
+   "name": "ECMWF IFS high-resolution forecast, open data",
+   "kind": "model grid point",
+   "grid": "0.25 deg (about 28 km north-south); nearest mostly-land point, not interpolated, no height correction",
+   "time_step_h": 3,
+   "updates": "runs 00 and 12 UTC, online about 7 h 50 min after the run time",
+   "stale_after_h": 22,
+   "limits": [
+    "No visibility, cloud base, runway state or lightning in this source",
+    "Since 20 October 2026 ECMWF stores temperatures in steps of 0.25 K: differences below 0.5 K (also temperature minus dew point) mean nothing",
+    "Gusts cover only the last hour before each time stamp: two of every three hours are not covered",
+    "Precipitation is stored in steps of up to 0.25 mm since the run start: 3 h amounts below about 0.3 mm are uncertain, snow on the ground comes in steps of 4 mm water",
+    "The 1000 hPa level is null whenever surface pressure is below 1000 hPa"
+   ],
+   "run_utc": "2027-01-02T12:00:00Z",
+   "stale_after_utc": "2027-01-03T10:00:00Z",
+   "valid_until_utc": "2027-01-05T12:00:00Z",
+   "status": "ok"
+  },
+  "dwd_mosmix": {
+   "name": "DWD MOSMIX-L station forecast",
+   "kind": "statistical forecast for one weather station, built from ICON and ECMWF IFS",
+   "grid": "station",
+   "time_step_h": 1,
+   "updates": "issued 03, 09, 15, 21 UTC, online about 1 h 20 min later",
+   "stale_after_h": 10,
+   "limits": [
+    "Not independent of ecmwf_ifs: that model is one of its two inputs",
+    "Visibility is not runway visual range; there is no cloud base",
+    "probability_thunderstorm is empty at all five airports, temperature_5cm outside Germany"
+   ],
+   "issued_utc": "2027-01-02T15:00:00Z",
+   "stale_after_utc": "2027-01-03T01:00:00Z",
+   "valid_until_utc": "2027-01-05T21:00:00Z",
+   "status": "ok",
+   "file_times": {
+    "EDDF": "Sat, 02 Jan 2027 16:19:35 GMT",
+    "EDDH": "Sat, 02 Jan 2027 16:19:35 GMT",
+    "EGKK": "Sat, 02 Jan 2027 16:19:36 GMT",
+    "EGLL": "Sat, 02 Jan 2027 16:19:36 GMT",
+    "EHAM": "Sat, 02 Jan 2027 16:19:36 GMT"
+   }
+  },
+  "sierra_fronts": {
+   "name": "Sierra Hotel fronts (FUSION-0.1, FTYPE-0.1, FTRACK-0.1)",
+   "kind": "experimental objective fronts near 850-925 hPa, from the same IFS run",
+   "grid": "0.5 deg analysis",
+   "time_step_h": 3,
+   "updates": "with ecmwf_ifs",
+   "stale_after_h": 22,
+   "limits": [
+    "Experimental. The European type model cannot say stationary; unclear fronts are unclassified",
+    "Compared with DWD charts of 1 January 2027, 45 to 64 % agree within 100 km and 67 to 75 % within 250 km (CSI)",
+    "Passage times have not been checked against observations and can move by several hours from one run to the next; a front can lose its identity between two steps, then no passage is reported",
+    "front_id is valid within one run only"
+   ],
+   "run_utc": "2027-01-02T12:00:00Z",
+   "stale_after_utc": "2027-01-03T10:00:00Z",
+   "valid_until_utc": "2027-01-05T12:00:00Z",
+   "status": "ok"
+  }
+ },
+ "schemas": {
+  "index": "schema/index.schema.json",
+  "airport": "schema/airport.schema.json"
+ },
+ "documentation": "README.md",
+ "validation": "validation.json",
+ "units": {
+  "ecmwf_ifs": {
+   "temperature_2m": {
+    "unit": "degC",
+    "time": "instant",
+    "text": "Air temperature at 2 m"
+   },
+   "dew_point_2m": {
+    "unit": "degC",
+    "time": "instant",
+    "text": "Dew point at 2 m"
+   },
+   "skin_temperature": {
+    "unit": "degC",
+    "time": "instant",
+    "text": "Temperature of the model's surface (average of the grid box, not a runway or aircraft surface)"
+   },
+   "wind_speed_10m": {
+    "unit": "m/s",
+    "time": "instant",
+    "text": "Mean wind speed at 10 m"
+   },
+   "wind_direction_10m": {
+    "unit": "deg",
+    "time": "instant",
+    "text": "Direction the wind comes from, true north; null when calm"
+   },
+   "wind_gust_10m": {
+    "unit": "m/s",
+    "time": "maximum over the 1 h ending at the time stamp (NOT over the 3 h between steps)",
+    "text": "Maximum gust at 10 m"
+   },
+   "pressure_msl": {
+    "unit": "hPa",
+    "time": "instant",
+    "text": "Mean sea level pressure"
+   },
+   "pressure_surface": {
+    "unit": "hPa",
+    "time": "instant",
+    "text": "Pressure at model ground height"
+   },
+   "precipitation": {
+    "unit": "mm",
+    "time": "sum over the 3 h ending at the time stamp",
+    "text": "Total precipitation as water"
+   },
+   "precipitation_convective": {
+    "unit": "mm",
+    "time": "sum over the 3 h ending at the time stamp",
+    "text": "Convective part of the precipitation"
+   },
+   "snowfall_water": {
+    "unit": "mm",
+    "time": "sum over the 3 h ending at the time stamp",
+    "text": "Snowfall as melted water"
+   },
+   "precipitation_type": {
+    "unit": "code",
+    "time": "instant",
+    "text": "0 none, 1 rain, 3 freezing rain, 5 snow, 6 wet snow, 7 rain and snow, 8 ice pellets, 12 freezing drizzle; the model may give a type with a negligible amount"
+   },
+   "snow_depth_water": {
+    "unit": "mm",
+    "time": "instant",
+    "text": "Snow on the ground as melted water"
+   },
+   "cloud_cover": {
+    "unit": "%",
+    "time": "instant",
+    "text": "Total cloud cover"
+   },
+   "cloud_cover_low": {
+    "unit": "%",
+    "time": "instant",
+    "text": "Low cloud cover (model definition, no height given)"
+   },
+   "cape": {
+    "unit": "J/kg",
+    "time": "instant",
+    "text": "CAPE of the most unstable parcel"
+   },
+   "levels_hPa": {
+    "temperature": {
+     "unit": "degC",
+     "time": "instant",
+     "text": "Temperature"
+    },
+    "specific_humidity": {
+     "unit": "g/kg",
+     "time": "instant",
+     "text": "Specific humidity"
+    },
+    "wind_speed": {
+     "unit": "m/s",
+     "time": "instant",
+     "text": "Wind speed"
+    },
+    "wind_direction": {
+     "unit": "deg",
+     "time": "instant",
+     "text": "Wind direction, true north"
+    },
+    "geopotential_height": {
+     "unit": "m",
+     "time": "instant",
+     "text": "Height of the level above sea level"
+    },
+    "vertical_velocity": {
+     "unit": "Pa/s",
+     "time": "instant",
+     "text": "Vertical motion; negative is upward"
+    }
+   }
+  },
+  "dwd_mosmix": {
+   "temperature_2m": {
+    "unit": "degC",
+    "time": "instant",
+    "text": "Air temperature at 2 m",
+    "dwd_element": "TTT"
+   },
+   "temperature_2m_error": {
+    "unit": "K",
+    "time": "instant",
+    "text": "Expected error of temperature_2m, stated by DWD",
+    "dwd_element": "E_TTT"
+   },
+   "dew_point_2m": {
+    "unit": "degC",
+    "time": "instant",
+    "text": "Dew point at 2 m",
+    "dwd_element": "Td"
+   },
+   "dew_point_2m_error": {
+    "unit": "K",
+    "time": "instant",
+    "text": "Expected error of dew_point_2m, stated by DWD",
+    "dwd_element": "E_Td"
+   },
+   "temperature_5cm": {
+    "unit": "degC",
+    "time": "instant",
+    "text": "Air temperature 5 cm above ground (German stations only)",
+    "dwd_element": "T5cm"
+   },
+   "wind_speed_10m": {
+    "unit": "m/s",
+    "time": "instant",
+    "text": "Mean wind speed",
+    "dwd_element": "FF"
+   },
+   "wind_speed_10m_error": {
+    "unit": "m/s",
+    "time": "instant",
+    "text": "Expected error of wind_speed_10m, stated by DWD",
+    "dwd_element": "E_FF"
+   },
+   "wind_direction_10m": {
+    "unit": "deg",
+    "time": "instant",
+    "text": "Direction the wind comes from, true north",
+    "dwd_element": "DD"
+   },
+   "wind_gust_10m": {
+    "unit": "m/s",
+    "time": "maximum over the 1 h ending at the time stamp",
+    "text": "Maximum gust",
+    "dwd_element": "FX1"
+   },
+   "pressure_msl": {
+    "unit": "hPa",
+    "time": "instant",
+    "text": "Pressure reduced to sea level",
+    "dwd_element": "PPPP"
+   },
+   "visibility": {
+    "unit": "m",
+    "time": "instant",
+    "text": "Horizontal visibility (not runway visual range)",
+    "dwd_element": "VV"
+   },
+   "probability_visibility_below_1000m": {
+    "unit": "%",
+    "time": "value for the 1 h ending at the time stamp",
+    "text": "Probability of visibility below 1,000 m",
+    "dwd_element": "VV10"
+   },
+   "probability_fog": {
+    "unit": "%",
+    "time": "value for the 1 h ending at the time stamp",
+    "text": "Probability of fog",
+    "dwd_element": "wwM"
+   },
+   "cloud_cover": {
+    "unit": "%",
+    "time": "instant",
+    "text": "Total cloud cover",
+    "dwd_element": "N"
+   },
+   "cloud_cover_low": {
+    "unit": "%",
+    "time": "instant",
+    "text": "Cloud cover below 2 km",
+    "dwd_element": "Nl"
+   },
+   "cloud_cover_below_500ft": {
+    "unit": "%",
+    "time": "instant",
+    "text": "Cloud cover below 500 ft",
+    "dwd_element": "N05"
+   },
+   "weather_code": {
+    "unit": "code",
+    "time": "value for the 1 h ending at the time stamp",
+    "text": "DWD significant weather, WMO table 4677",
+    "dwd_element": "ww"
+   },
+   "precipitation": {
+    "unit": "mm",
+    "time": "sum over the 1 h ending at the time stamp",
+    "text": "Total precipitation as water",
+    "dwd_element": "RR1c"
+   },
+   "snowfall_water": {
+    "unit": "mm",
+    "time": "sum over the 1 h ending at the time stamp",
+    "text": "Snowfall as melted water",
+    "dwd_element": "RRS1c"
+   },
+   "probability_precipitation": {
+    "unit": "%",
+    "time": "value for the 1 h ending at the time stamp",
+    "text": "Probability of precipitation",
+    "dwd_element": "wwP"
+   },
+   "probability_solid_precipitation": {
+    "unit": "%",
+    "time": "value for the 1 h ending at the time stamp",
+    "text": "Probability of solid precipitation",
+    "dwd_element": "wwS"
+   },
+   "probability_freezing_rain": {
+    "unit": "%",
+    "time": "value for the 1 h ending at the time stamp",
+    "text": "Probability of freezing rain",
+    "dwd_element": "wwF"
+   },
+   "probability_drizzle": {
+    "unit": "%",
+    "time": "value for the 1 h ending at the time stamp",
+    "text": "Probability of drizzle",
+    "dwd_element": "wwZ"
+   },
+   "probability_convective_precipitation": {
+    "unit": "%",
+    "time": "value for the 1 h ending at the time stamp",
+    "text": "Probability of convective precipitation",
+    "dwd_element": "wwC"
+   },
+   "probability_thunderstorm": {
+    "unit": "%",
+    "time": "value for the 1 h ending at the time stamp",
+    "text": "Probability of thunderstorms (empty at all five airports when last checked)",
+    "dwd_element": "wwT"
+   }
+  },
+  "sierra_fronts": {
+   "distance_km": {
+    "unit": "km",
+    "text": "Shortest distance from the airport"
+   },
+   "bearing_deg": {
+    "unit": "deg",
+    "text": "Direction from the airport to the nearest part of the front"
+   },
+   "airport_side": {
+    "unit": "text",
+    "text": "Air mass the airport lies in: warm or cold; null beyond the end of a front"
+   },
+   "temperature_contrast_K": {
+    "unit": "K",
+    "text": "Thermal contrast across the front over 500 km, weighted from 925, 850 and 700 hPa; below 3 K the type is often wrong"
+   },
+   "persistence_pct": {
+    "unit": "%",
+    "text": "Share of the front found again 3 h before and 3 h after; above 50 both ways is the better half"
+   },
+   "moved_km_3h": {
+    "unit": "km",
+    "text": "Movement in the last 3 h; positive towards the warm side"
+   },
+   "fits_type": {
+    "unit": "boolean",
+    "text": "Cold front with change to the cold side, or warm front to the warm side; null for occluded and stationary"
+   },
+   "estimate_utc": {
+    "unit": "time",
+    "text": "Straight-line estimate between two 3 h steps, rounded to 30 min"
+   }
+  }
+ },
+ "attribution": [
+  {
+   "source": "ecmwf_ifs",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "text": "Contains modified ECMWF open data (IFS), (c) ECMWF, CC BY 4.0"
+  },
+  {
+   "source": "dwd_mosmix",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "text": "Source: Deutscher Wetterdienst (MOSMIX-L), data extracted and converted"
+  },
+  {
+   "source": "sierra_fronts",
+   "licence": "CC BY 4.0 (derived from ECMWF open data)",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "text": "Fronts: Sierra Hotel, derived from ECMWF open data"
+  }
+ ],
+ "notice": "Weather data for information only. Not an official aviation weather product and not for flight planning or operational decisions.",
+ "warnings": [],
+ "cost": {
+  "ifs": {
+   "downloaded_mb": 129.3,
+   "steps_reused": 25,
+   "steps": 25,
+   "stored_step": {
+    "10fg": 0.0625,
+    "cp": 6.1e-05,
+    "lcc": 0.0156,
+    "mucape": 16.0,
+    "ptype": 0.000244,
+    "q1000": 6.1e-05,
+    "sd": 0.00391,
+    "sf": 1.91e-06,
+    "skt": 0.25,
+    "t1000": 0.25,
+    "tcc": 0.0156,
+    "tp": 0.000244
+   }
+  },
+  "mosmix": {
+   "downloaded_mb": 0.094,
+   "stations": 5
+  }
+ },
+ "made_by": "9cb2df61447c9aca"
+}
