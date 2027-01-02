@@ -43,6 +43,9 @@ Clock since 31 Dec 12:38: every 30 min, no gap after the first hour.
 | +48 h | .21 .37 .44 .55 | .04 .17 .27 .43 | .44 .55 .59 .66 | .12 .33 .85 .89 (RAW) |
 Single charts of a forecast, so forecast error is included. FUSION is ahead in N America at every step; in the W Atlantic it is closer where it hits (50–100 km) but misses more at 150–250 km at +45 and +48 h. +66 h follows when NOAA's analysis of 1 Jan 18Z is there.
 
+### +66 h (1 Jan 18Z, NOAA, scored 2 January 2027)
+CSI within 50/100/150/250 km, forecast error included. N America: FUSION .14/.24/.40/.57, RAW .05/.10/.16/.30, SYN-0.1 .03/.06/.10/.21, CONTINUOUS .04/.09/.16/.28. W Atlantic west of 38W: FUSION .32/.57/.64/.79, RAW 0/0/.10/.46, SYN-0.1 0/0/.09/.46, CONTINUOUS 0/0/.08/.46. All four benchmark steps are now scored: FUSION is best in N America at every step and distance; in the W Atlantic at +33 and +66 h, mixed at +45 and +48 h. One weather situation, one model run.
+
 ### Against DWD charts (Atlantic and W Europe, added 1 January 2027, `benchmark-dwd-fusion.json`)
 Four charts: 31 Dec 06, 12, 18Z and 1 Jan 00Z = +30, +36, +42, +48 h. Pooled CSI within 50/100/150/250 km, forecast error included:
 
